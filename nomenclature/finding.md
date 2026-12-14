@@ -4,7 +4,7 @@
 What the commit scan reads, and how a scan reads a text for the words a vocabulary bars: when a
 term counts as found, and what only resembles one. What each vocabulary bars, and what to say
 instead, is at its own home: the internal names in R-126 (Internal names — what committed content
-never names) [126-T2], and the words a term rules out in R-112 (Vocabulary — grades, levels, sets, evaluated options, steps and stages) [112-T2], R-140 (Boards — the names of the dashboards and their parts) [140-T3] and R-139 (UI elements — one name per
+never names) [126-T2], and the words a term rules out in R-112 (Vocabulary — grades, levels, sets, evaluated options, steps, stages and SPD) [112-T2], R-140 (Boards — the names of the dashboards and their parts) [140-T3] and R-139 (UI elements — one name per
 element) [139-T4]. When the commit scan runs and what a find blocks is in R-116 (Version-control manager) [116-T1].
 
 These rules are the admin team's Communication Clarity Officer's, set and corrected as R-141
