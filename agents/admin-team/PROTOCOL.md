@@ -60,13 +60,13 @@ one fenced ```json block:
 | `attempt` | yes | Starts at 1. A reply carries an `attempt` the requester did not send in two cases only: the recorded reply re-sent for a higher `attempt` sent while the recorded one is still open, which carries the recorded `attempt`; and the team's rerun of a request from its ledger when it starts again after the restart a temporary allow line needs (R-10124 (Gates and standing grants) [10124-T8], Temporary permissions, **Allow lines**), with the same `id` and `attempt + 1`. |
 | `from` | yes | The sender's session name, as `ListAgents` shows it. The reply goes here. |
 | `repo` | yes (not `status`, `file-issue` or `log-hook`); optional on a GitHub-only action, one with no local checkout, such as `create-repo`, `transfer-issue` or `rename-repo`, and on a `policies-checkout` from a session with no repository of its own | Absolute path of the main checkout. Forward slashes. |
-| `github` | yes (not `status` or `log-hook`) | `owner/repo`; also the lane key, unless the request has a `target` that differs from it, when the `target`, less a `#n` on its end, is the lane key, so each repository has one writer at a time. `SpartanLaboratories/.github` for `mirror-sync`; for `file-issue`, the repo the fix belongs in. |
+| `github` | yes (not `status` or `log-hook`) | `owner/repo`; also the lane key, unless the request has a `target` that differs from it, when the `target`, less a `#n` on its end, is the lane key, so each repository has one writer at a time. `SpartanLaboratories/claude-global` for `mirror-sync`; for `file-issue`, the repo the fix belongs in. |
 | `action` | yes | One of the actions below. |
 | `issue` | per action | The issue number. Omit it on a `land` of a branch that resolves no issue (a docs or config branch): then give `title` for the PR, and the landing has no closing keyword and no resolution comment. |
 | `grade` | `setup-branch`, `prepare-landing`, `state-boards`, `land`; optional on a `plan-board` `sized` | The grade, 1–4. On a `plan-board` `sized` it is read and never written. |
 | `branch` | per action | The topic branch. |
 | `worktree` | per action | Where the branch is checked out. The main checkout unless allocated. |
-| `paths` | `commit`, `prepare-landing`, `land`, `mirror-sync` | Exact paths to commit (or, for `prepare-landing`, the run's change set, of which it commits what is not yet committed; for `land`, the change set). A `mirror-sync`'s paths are of two kinds: a `~/.claude` path, written as a plain string, and a working-copy file of S, P or D with its path in the organization repository, written as an object `{"file": "<the working copy, absolute, forward slashes>", "path": "<its path in the organization repository>"}`. A listed `~/.claude` path that no longer exists in `~/.claude` is removed from the copy, and an object with a `path` and no `file` removes that file of S, P or D; a move is the old path removed and the new one listed. |
+| `paths` | `commit`, `prepare-landing`, `land`, `mirror-sync` | Exact paths to commit (or, for `prepare-landing`, the run's change set, of which it commits what is not yet committed; for `land`, the change set). A `mirror-sync`'s paths are of three kinds: a `~/.claude` path, written as a plain string; a file at the root of `claude-global`'s checkout (`README.md`, `CHANGELOG.md`), written as a plain string with no `~/.claude/` prefix; and a working-copy file of S, P or D with its path in the organization repository, written as an object `{"file": "<the working copy, absolute, forward slashes>", "path": "<its path in the organization repository>"}`. A listed `~/.claude` path that no longer exists in `~/.claude` is removed from the copy, and an object with a `path` and no `file` removes that file of S, P or D; a move is the old path removed and the new one listed. |
 | `plan`, `docs`, `dashboards` | `land` | The plan document; every `.md` created or updated this run; the dashboard paths, if any, the run wants refreshed. The state boards are built by the team on the run's `state-boards` request in its Document step, not by the run. |
 | `qa` | `prepare-landing`, `land` | The run's last qa verdict: `PASS`; `MINOR-FIXED` when it was `CHANGES REQUESTED` with every fix minor and fixed on the spot (R-1262 (5. QA — `qa` (grades 1–3)) [1262-T1]); or `NONE` for grades that run no qa. |
 | `head` | `state-boards`, `land` | The code-landing commit `prepare-landing` reported. |
@@ -305,9 +305,8 @@ Each line is read as if it came alone, in the order the lines stand.
   `needs-rework`, each find carrying the list's wording to say instead or `null`. The same
   scan runs before a `mirror-sync` commits anything
   (R-1221 (Executor mode: a request from the admin team) [1221-T13], **Internal-names scan**);
-  of the files a `mirror-sync` carries it reads none under
-  `claude/`, as R-10049 (Documents and boards) [10049-T2] says: those are the mirror's copies of the
-  direction documents, which R-126 (Internal names — what committed content never names) [126-T7] says the
+  of the files a `mirror-sync` carries it reads none of `claude-global`, as
+  R-10049 (Documents and boards) [10049-T2] says: those are the direction documents, which R-126 (Internal names — what committed content never names) [126-T7] says the
   list does not reach. A scan that could not run commits nothing
   either: the team holds the request, sending `progress`, until the scan is corrected, then runs it
   again. A resend that asks for an exception says so in `notes`, naming each `file:line` it asks

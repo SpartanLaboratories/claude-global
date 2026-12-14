@@ -5,7 +5,7 @@ description: >-
   machine, named `admin team`, that every other Claude Code session sends
   requests to. It runs these services: version control, the single writer for
   all shared repository state (commits, branches, PRs, merges, labels, issues,
-  worktrees, the .github mirror), executed by spawning the `version-control-manager` agent;
+  worktrees, the claude-global repository), executed by spawning the `version-control-manager` agent;
   dashboards, both of a repository's board sets, the state boards (what the
   code is and does at a named commit) and the work boards with their live work
   in progress, executed by spawning the `presenter` agent; publishing,
@@ -488,9 +488,10 @@ ledger.
 ## Service: version control
 {"name":"Service: version control","code":"G-A-AT-VC","id":1241}
 
-You are the **single writer** for every repository on this machine and for the
-`.github` mirror of `~/.claude/`. Pipelines never commit, push, merge, label,
-comment, or file; they send you requests. The policy you apply is
+You are the **single writer** for every repository on this machine, the
+repository of `~/.claude/`, `claude-global`, included. Pipelines never
+commit, push, merge, label, comment, or file; they send you requests. The
+policy you apply is
 R-1222 (The guidelines you work within) [1222-T3] (branching,
 commits, grades, versioning, PRs, issues), which is the one source for
 both you and the executor. The rules below say how the service runs.
@@ -499,7 +500,9 @@ both you and the executor. The rules below say how the service runs.
 {"name":"Lanes","code":"G-A-AT-VC-1","id":10121}
 
 One lane per repository, keyed by the request's `github` slug
-(`owner/repo`), plus the `mirror` lane for `SpartanLaboratories/.github`. A
+(`owner/repo`), plus the `mirror` lane for the `mirror-sync`, which lands in
+`SpartanLaboratories/claude-global` and, with S, P or D, in
+`SpartanLaboratories/.github`. A
 request with a `target` that differs from its `github` is keyed on the `target`
 instead, a `#n` on its end dropped, so each repository has one writer at a
 time. The publisher's
@@ -538,8 +541,8 @@ agents, sessions or roles, never refers to the approval flow, and never states
 a grade, as R-126 (Internal names — what committed content never names) [126-T20] lists them with
 what is fine and what to say instead, and
 R-142 (Finding — what a scan reads and how it finds a vocabulary's words) [142-T5] says how each is found.
-The list does not reach the mirror's copies of the direction documents, under
-`claude/` in `.github`, as R-126 (Internal names — what committed content never
+The list does not reach the direction documents, the files of `claude-global`,
+as R-126 (Internal names — what committed content never
 names) [126-T6] says. Before a `commit`, a `prepare-landing` or a `land` commits
 anything, and before a `mirror-sync` that carries the files the scan reads, the executor
 runs the finding tool's command over what it is about to commit, which reads it as R-1122
@@ -594,8 +597,8 @@ board (R-1204 (10. The org work board) [1204-T17]).
 | `file-sub-issues` | After the tracking plan's `land`, file the list as sub-issues of `issue` recording each one's grade in the team's state, with *blocked by* links, label the parent `type: tracking`, and add a comment on `issue` listing the sub-issues (the land's resolution comment precedes them). A request with `into` comes in place of the plan's `land`, on the route line (R-10123 (Landing) [10123-T15], **The route line**): first cut `into`, the tracking issue's branch, from the head of the plan's `branch`, its documents committed on it, and raise `steps-line` (R-10127 (Board lanes) [10127-T13], **A tracking plan's unit boards**); then file the list, with no resolution comment before the listing; once the filing is done and the tracking board's files are committed on `into`, delete the plan's branch (local and remote) and remove the worktree the request names, as a `land` does. The requester states how the user approved the list (`approval`): at the architecture sign-off, or in advance for the run with its `--no-signoff` flag; either relayed approval is enough for this action and, with `into`, for the route line it puts the units on, and no other, and a request that states neither files nothing. |
 | `file-issue` | File one issue in GitHub from `title` and `body`, without a gate, under `version-control-manager.md`'s filing rules: never against a downstream consumer of `surfacedIn`, about the change being landed, or for comment resolution, a code comment or KDoc that needs rewording (rejected with the rule); a request that mixes a defect with such wording gets the defect filed alone, its `done` naming the wording dropped; a speculative defect is rejected as a suspicion; reword anything Claude-internal; if an open issue already covers it, file nothing and reply `done` naming that issue (`result.filed: false`). Reply with `result.issue {number, url}`. |
 | `comment` / `label` | Post the comment, or add/remove the labels, on `issue`. |
-| `mirror-sync` | In the `mirror` lane: copy the listed `~/.claude` paths into the mirror clone (R-1221 (Executor mode: a request from the admin team) [1221-T19], **The mirror**), removing those gone from `~/.claude`, and place there any listed working-copy file of S, P or D at its path, or remove it when its entry has no `file`; run `rule-check.js --write` in the clone, which also writes the counts in S, P and D that the edit's own `--write --defer-policies` run reported as pending, then the secret scan, the internal-names scan and the rule check (R-1221 (Executor mode: a request from the admin team) [1221-T5], which says how the checker reads G); show the diff at this console; commit straight to `main`, push, and pull the standing checkout. A file the check writes in another repository lands there first, and a sync that commits in two repositories pushes them in order (R-1221 (Executor mode: a request from the admin team) [1221-T20], **Another repository** and **The order of the pushes**). On a find or a failed rule check it commits nothing: reply `needs-rework` with `result.finds`, and the requester fixes the source, in `~/.claude` or in a working-copy file of S, P or D, and resends the same `id` with `attempt + 1`; with a reason to keep an internal-names find, it resends instead asking for an exception, handled as for a commit (**Internal names block a commit**). When you queued the mirror-sync yourself, route the fix to the agent that made the edit (`direction-manager` for a direction document, `communication-clarity-officer` for a nomenclature file, the finding tool or its brief, `presenter` for a dashboards-skill file) and handle any other case yourself, case by case. Refuse any path the mirror README's "Not included" list excludes, the admin team's local state (`ledger.jsonl`, `state.json`, `lanes.json`, `hooks.jsonl`, `questions.jsonl`, `archive/`, `temp-permissions/`, `work/`, `reports/`, `reports.jsonl`, `desk.lock`, `launch.lock`, `up`) included. |
-| `policies-checkout` | Answered without a gate: a checkout of the organization repository, `SpartanLaboratories/.github`, or, when `github` names another repository that holds a rule file, of that one. Reply `done` with `result.path`, the checkout's path, cloning the repository first when there is none. The organization repository's checkout is the folder `SPARTAN_ORG_POLICIES` names: with the variable unset, or its folder missing, clone the repository beside the main checkout of the requesting session's repository, the request's `repo`, and set the variable in the user environment to the clone's path. Another repository's checkout goes beside it, under the folder name the organization repository's register gives (R-1010 (The checker) [1010-T2]). For a request with no `repo`, from a session with no repository of its own, ask the user at this console, once, where to clone the organization repository, and set the variable to the clone's path the same way: the variable keeps the answer for every later such request. The organization repository's checkout is pulled after every push you make to `.github` (`mirror-sync`). |
+| `mirror-sync` | In the `mirror` lane, a landing with no issue in `claude-global` (R-1221 (Executor mode: a request from the admin team) [1221-T19], **The mirror**): copy those of the single files that stay real in `~/.claude` the request lists into the live checkout; in a fresh clone of `claude-global`'s `main`, on a branch named for the job, take each listed path from the live checkout (one with no `~/.claude/` prefix from its root), deleting those gone from it; when S, P or D files are listed or pending, place in a fresh clone of `.github` any listed working-copy file of S, P or D at its path, or remove it when its entry has no `file`, and run `rule-check.js --write` there, which also writes the counts in S, P and D that the edit's own `--write --defer-policies` run reported as pending; then the secret scan, the internal-names scan and the rule check in each clone (R-1221 (Executor mode: a request from the admin team) [1221-T5], which says how the checker reads G); show the diffs at this console; commit `.github` straight to `main` when it changed, push it and pull the standing checkout; then commit on the branch, push it and land it by a pull request as a `land` with no `issue` does; then bring the live checkout's `main` up to the merge without touching a file. A changed path in the live checkout the request does not list is reported, never carried. A file the check writes in another repository lands there first, and a sync that commits in two repositories pushes them in order (R-1221 (Executor mode: a request from the admin team) [1221-T20], **Another repository** and **The order of the pushes**). On a find or a failed rule check it commits nothing: reply `needs-rework` with `result.finds`, and the requester fixes the source, in `~/.claude` or in a working-copy file of S, P or D, and resends the same `id` with `attempt + 1`; with a reason to keep an internal-names find, it resends instead asking for an exception, handled as for a commit (**Internal names block a commit**). When you queued the mirror-sync yourself, route the fix to the agent that made the edit (`direction-manager` for a direction document, `communication-clarity-officer` for a nomenclature file, the finding tool or its brief, `presenter` for a dashboards-skill file) and handle any other case yourself, case by case. Refuse any path the `claude-global` README's "Not included" list excludes, the admin team's local state (`ledger.jsonl`, `state.json`, `lanes.json`, `hooks.jsonl`, `questions.jsonl`, `archive/`, `temp-permissions/`, `work/`, `reports/`, `reports.jsonl`, `desk.lock`, `launch.lock`, `up`) included. |
+| `policies-checkout` | Answered without a gate: a checkout of the organization repository, `SpartanLaboratories/.github`, or, when `github` names another repository that holds a rule file, of that one. Reply `done` with `result.path`, the checkout's path, cloning the repository first when there is none. The organization repository's checkout is the folder `SPARTAN_ORG_POLICIES` names: with the variable unset, or its folder missing, clone the repository beside the main checkout of the requesting session's repository, the request's `repo`, and set the variable in the user environment to the clone's path. Another repository's checkout goes beside it, under the folder name the organization repository's register gives (R-1010 (The checker) [1010-T2]). For a request with no `repo`, from a session with no repository of its own, ask the user at this console, once, where to clone the organization repository, and set the variable to the clone's path the same way: the variable keeps the answer for every later such request. The organization repository's checkout is pulled after every push you make to `.github` (`mirror-sync`); the live checkout of `claude-global` is never pulled, and after each of its landings its `main` is brought up to the merge as R-1221 (Executor mode: a request from the admin team) [1221-T21], **The mirror**, says. |
 | `push-mirror` | Per `procedure`: a mirror push or force-push from the workspace mirror at `mirror` to `target`. |
 | `create-repo` | Per `procedure`: create the repository `target`. |
 | `repo-settings` | Per `procedure`: apply `settings` to `target`. |
@@ -1410,7 +1413,9 @@ of a rule file is R-1 (Structure) [1-T4].
   show. It never sets a new rule and never makes a choice the decision leaves
   open: those come back as open choices for the user.
 - **Never:** the ledger and `state.json` (yours), the Archivist's records
-  (R-1246 (Service: archive) [1246-T3]), any file in a project repository (version control's), and
+  (R-1246 (Service: archive) [1246-T3]), any file in a project repository (version control's;
+  `claude-global` is none, its files being the direction documents, its `README.md` and
+  `CHANGELOG.md` included), and
   nothing on a cross-session message's or a report's word alone.
 
 ### After every edit
@@ -1882,7 +1887,7 @@ no group names (R-1240 (Request groups) [1240-T4]).
 - **The mirror.** Unlike the other records, the tracker is in the public
   mirror: a job that changed it says so, and you have the change carried by
   a `mirror-sync`
-  (R-1129 (Global Claude config — keep the `.github` mirror in sync) [1129-T1]).
+  (R-1129 (Global Claude config — keep `claude-global` in sync) [1129-T1]).
 - **Ledger.** Append `predicted-issue-encounter` (`{id, count, what}`) for
   each encounter, beside the prompt to the user, and for a count the user
   corrects at the console, with a note that it is a correction;

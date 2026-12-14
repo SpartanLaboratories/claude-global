@@ -67,7 +67,7 @@ versioning its work gets: R-143 (Work grades). Read it before work on an issue s
 {"name":"Version control — the admin team session","code":"G-C-VC","id":1127}
 
 All version control on this machine runs through one long-lived session named **`admin team`**,
-the single writer for every repository and for the `.github` mirror. A session never performs a
+the single writer for every repository, `claude-global` included. A session never performs a
 version-control action itself, and never edits a direction document
 (R-10007 (The direction documents) [10007-T1]) itself: it sends the admin team a request
 with the `admin-team` skill and acts on its replies. A direction document changes only through
@@ -114,17 +114,19 @@ new work that has no issue, ask me to file one.
 What a repository's boards are, as documentation, is R-136 (Boards as documentation): read it
 when your work reads or changes a board.
 
-## Global Claude config — keep the `.github` mirror in sync
-{"name":"Global Claude config — keep the `.github` mirror in sync","code":"G-C-M","id":1129}
+## Global Claude config — keep `claude-global` in sync
+{"name":"Global Claude config — keep `claude-global` in sync","code":"G-C-M","id":1129}
 
-`SpartanLaboratories/.github` holds a public copy of `~/.claude/` under `claude/`; its
-`claude/README.md` maps each mirrored path to its source. Whenever your work changes anything
-that copy covers — `CLAUDE.md`, `settings.json`, `hooks/`, `agents/`, `skills/` (including
-ones a tool installs, e.g. `graphify`), `nomenclature/`, `shared/`, `general/`, `tools/`,
-`rule-index.md`, or `admin-team/` (less the local state the README's "Not included" list leaves
-out) — have the copy updated as part of the same change so it matches `~/.claude/` again: send
+The public repository `SpartanLaboratories/claude-global` holds `~/.claude/`: its checkout in
+the workspace is the live folder, `~/.claude/`'s folders being directory junctions into it, and
+the single files that stay real in `~/.claude/` are copied into it by each commit that carries
+them; its `README.md` maps each path. Whenever your work changes anything the repository
+covers — `CLAUDE.md`, `settings.json`, `hooks/`, `agents/`, `skills/` (including ones a tool
+installs, e.g. `graphify`), `nomenclature/`, `shared/`, `general/`, `tools/`, `rule-index.md`,
+or `admin-team/` (less the local state the README's "Not included" list leaves out) — have the
+repository updated as part of the same change so its `main` matches `~/.claude/` again: send
 the `admin team` session a `mirror-sync` request naming the changed paths (the `admin-team`
-skill), and it copies, scans and pushes.
+skill), and it scans them and lands them by a pull request.
 
 ## Following a pointer
 {"name":"Following a pointer","code":"G-C-FP","id":1130}

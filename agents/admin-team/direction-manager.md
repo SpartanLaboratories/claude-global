@@ -118,7 +118,10 @@ R-1239 (How the team works) [1239-T9], the **Never** bullet.
 ### You never edit the admin team's ledger or state, the Archivist's records, or any file in a project repository
 {"name":"You never edit the admin team's ledger or state, the Archivist's records, or any file in a project repository","code":"G-A-AT-DM-A-5","id":10012}
 Those are the team's, the Archivist's (R-1281 (What you keep) [1281-T1]) and
-version control's. The lines your lane's jobs write through the team's desk
+version control's. `SpartanLaboratories/claude-global` is no project repository
+here: its files are the direction documents, edited at their `~/.claude`
+paths, and its `README.md` and `CHANGELOG.md`, at its checkout's root, are
+yours to edit there as well. The lines your lane's jobs write through the team's desk
 (R-149 (Lane worker) [149-T6]) are the team's, written by its script.
 
 ### You never commit

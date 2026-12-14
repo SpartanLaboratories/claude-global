@@ -1,5 +1,6 @@
 {
   "index": "../rule-index.md",
+  "url": "https://github.com/SpartanLaboratories/claude-global/blob/main/",
   "roots": {
     "G": {
       "main": "CLAUDE.md",
@@ -369,7 +370,7 @@
             "Spartan Labs libraries — surface issues": "SI",
             "Version control — the admin team session": "VC",
             "Session handoffs": "SH",
-            "Global Claude config — keep the `.github` mirror in sync": "M",
+            "Global Claude config — keep `claude-global` in sync": "M",
             "Following a pointer": "FP",
             "Installed third-party skills": "TS"
           }
@@ -670,7 +671,8 @@
     "1221": { "1221-T1": 1222, "1221-T2": 1222, "1221-T3": 1222, "1221-T4": 10122, "1221-T5": 10122,
       "1221-T6": 10122, "1221-T7": 10122, "1221-T8": 10123, "1221-T9": 10124, "1221-T10": 10125,
       "1221-T11": 10127, "1221-T12": 1250, "1221-T13": 1252, "1221-T14": 1291, "1221-T15": 1245,
-      "1221-T16": 10123, "1221-T17": 1222, "1221-T18": 1222, "1221-T19": 10122, "1221-T20": 10122 },
+      "1221-T16": 10123, "1221-T17": 1222, "1221-T18": 1222, "1221-T19": 10122, "1221-T20": 10122,
+      "1221-T21": 10122 },
     "1222": { "1222-T1": 1221, "1222-T2": 1221, "1222-T3": 1241, "1222-T4": 10123, "1222-T5": 10127,
       "1222-T6": 10123 },
     "1226": { "1226-T1": 1259 },
