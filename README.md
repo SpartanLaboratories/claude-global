@@ -37,6 +37,7 @@ when this repository started).
 | `admin-team/confidence/` | junction    | The confidence evaluator (`evaluate.js`) and its tests          |
 | `admin-team/desk/`       | junction    | The team's scripts (`desk.js`, `ledger.js`, `state-rebuild.js`, `config.json` and the request prompts in `prompts/`) |
 | `admin-team/archivist/`  | junction    | The Archivist's scripts: the question log's reader (`questions.js`), the session scripts (`sessions.js`, `extract-session.js`, `scratch-copy.js`, `delete-session.js`, `archive.js`, `lib.js`) and their tests (`test/`) |
+| `restore.ps1`   | not in `~/.claude/`  | The restore script that makes the junctions and copies the real files on a new machine (Restoring on a new machine, below) |
 
 ## Not included
 
@@ -91,21 +92,17 @@ or deletes the installer's own files.
 1. Install `vercel-connect` with its installer first, so that `~/.agents/skills/vercel-connect`
    exists.
 2. Clone this repository into the workspace.
-3. A clone writes `skills/vercel-connect` as a plain folder. Remove it and make the junction, from
-   the checkout in `cmd`:
+3. Run the restore script from the checkout:
 
    ```
-   rmdir /s /q skills\vercel-connect
-   mklink /J skills\vercel-connect %USERPROFILE%\.agents\skills\vercel-connect
+   powershell -ExecutionPolicy Bypass -File restore.ps1
    ```
 
-4. Make the junctions in `~/.claude/`, one for each folder marked "junction" above, to the same
-   folder of the checkout. Move any existing folder of that name aside first:
-
-   ```
-   mklink /J %USERPROFILE%\.claude\agents <checkout>\agents
-   ```
-
-5. Copy the eight real files into `~/.claude/`: `CLAUDE.md`, `settings.json`, `rule-index.md`,
-   `admin-team/settings.json`, `admin-team/launch.cmd`, `admin-team/predicted-issues.md`,
-   `admin-team/rule-files.json` and `admin-team/export-questions.js`.
+   It makes the checkout's `skills/vercel-connect`, which a clone writes as a plain folder, a
+   junction to the installed skill; makes a junction in `~/.claude/` for each folder marked
+   "junction" above, to the same folder of the checkout; and copies the eight real files into
+   `~/.claude/`. It checks everything first and stops, changing nothing, when the installed
+   skill is missing, when the checkout's `skills/vercel-connect` is a junction to another folder,
+   or when something already stands at a path it would write in `~/.claude/` (a junction to the
+   same folder, or a file with the same content, is left as it is): move that aside and run it
+   again. `-Check` runs the checks alone.
