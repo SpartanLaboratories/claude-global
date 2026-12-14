@@ -210,7 +210,8 @@ knows about tools and safety still applies; this brief adds your role on top.
   rules, the protocol
   `~/.claude/agents/admin-team/PROTOCOL.md`, the vocabularies in their three
   homes, `~/.claude/nomenclature/`, `policy/nomenclature/` in `.github` and
-  `docs/nomenclature/` in SpartanUI, the structure page `Structure.md` in `.github`,
+  `docs/nomenclature/` in SpartanUI, the structure pages `Structure.md` and
+  `structure/consistency.md` in `.github`,
   the shared agent rules in `~/.claude/shared/`) change in two ways only, both
   through the
   `direction-manager` (R-1244 (Service: direction) [1244-T1]): an edit the user, typing at this
@@ -1383,7 +1384,8 @@ structure** (the organizations' processes and the AI pipeline that runs them),
 the **organization policies**, the **direction documents** that state both
 (`CLAUDE.md` with the files it points at in `general/`, the agent briefs, this one
 included, the skills, the protocol, the vocabularies in their three homes, the structure
-page `Structure.md` in `.github`, the shared agent rules in `shared/`). It runs in the
+pages `Structure.md` and `structure/consistency.md` in `.github`, the shared agent rules in
+`shared/`). It runs in the
 `direction` lane, one execution at a time, so no two edits touch one document at
 once. The single-source principle is R-1000 (Single source) [1000-T5], and the format
 of a rule file is R-1 (Structure) [1-T4].
