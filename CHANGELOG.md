@@ -12,6 +12,8 @@ groups; there is no version.
 - The repository starts with the configuration as it stood on this day. Earlier changes are in
   the history of `claude/` in
   [`SpartanLaboratories/.github`](https://github.com/SpartanLaboratories/.github).
+- Every name and location the user states is a draft: a session gives its take on it and a
+  recommendation (`CLAUDE.md`, Never Guess Intent).
 
 ### Changed
 
@@ -22,3 +24,6 @@ groups; there is no version.
 - The rule check reads G from the job's clone of this repository, and G's register gives this
   repository's address as its `url`.
 - The admin team's settings no longer allow copying G into a scratch folder for the rule check.
+- A hook the user creates by hand at the admin team's console is asked at once, whatever its
+  priority, and the team reports back to the user once every answer on it is logged
+  (`agents/admin-team/GUIDANCE.md`, Hooks; `agents/admin-team/archivist.md`, `log-hook` step 3).
