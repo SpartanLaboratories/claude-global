@@ -17,7 +17,13 @@
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
-const SKILL = path.resolve(__dirname, "..", "..");
+/* a path as it is on disk, through any junction or link: the skill is reached through ~/.claude, a junction into a checkout that may lie on
+   another drive, so a path is compared with the skill only once both are real */
+const realOf = p => { try { return fs.realpathSync(path.resolve(p)); } catch (e) { return path.resolve(p); } };
+const SKILL = realOf(path.resolve(__dirname, "..", ".."));
+/* a path's place in the skill ("templates/state/system.html"), or null for one outside it: a path on another drive is outside, never
+   taken for one inside because path.relative() gives it back absolute */
+const skillRel = p => { const r = path.relative(SKILL, realOf(p)); return r.startsWith("..") || path.isAbsolute(r) ? null : r.split(path.sep).join("/"); };
 const TEMPLATES = {
   "plan-board": { file: "dashboard.html", skill: "templates/work/dashboard.html", repo: "docs/plans/_template", block: "plan", also: ["plandoc"] },
   "work-board": { file: "board.html", skill: "templates/work/board.html", repo: "docs/plans/_template", block: "board" },
@@ -51,8 +57,8 @@ function templateFor(page, kind) {
 }
 /* The verified record of a template: verify/verified.json for the skill's, <dir>/verified.json for a repository's. */
 function recordFile(template) {
-  const inSkill = !path.relative(SKILL, template).startsWith("..");
-  return inSkill ? { file: path.join(SKILL, "verify", "verified.json"), key: path.relative(SKILL, template).split(path.sep).join("/") }
+  const inSkill = skillRel(template);
+  return inSkill != null ? { file: path.join(SKILL, "verify", "verified.json"), key: inSkill }
     : { file: path.join(path.dirname(template), "verified.json"), key: path.basename(template) };
 }
 function verified(template) {
@@ -119,8 +125,8 @@ function deviation(page) {
   else if (TEMPLATES[kind].block) { verdict = "identical"; passes = "none"; }
   else { verdict = "structure"; passes = "none"; }
   /* the template named the way a reader finds it: the skill's path, or the repository's from its root */
-  const rel = p => { const inSkill = !path.relative(SKILL, p).startsWith(".."), root = repoRootOf(page);
-    return inSkill ? "the skill's " + path.relative(SKILL, p).split(path.sep).join("/") : root ? path.relative(root, p).split(path.sep).join("/") : p; };
+  const rel = p => { const inSkill = skillRel(p), root = repoRootOf(page);
+    return inSkill != null ? "the skill's " + inSkill : root ? path.relative(root, p).split(path.sep).join("/") : p; };
   const notes = [];
   if (!v.ok) notes.push(`the template ${rel(template)} ${v.rec ? "changed since it was verified" : "has no verified record"}: run verify/verify-templates.js once to verify it`);
   differs.forEach(d => notes.push(`differs from ${rel(template)} in ${d}`));
@@ -130,4 +136,4 @@ function deviation(page) {
     : "no divergence is declared: bring the board's CSS, tabs, script before MODEL and renderer back to the template's, or declare the divergence with <meta name=\"template-divergence\" content=\"…\">");
   return { kind, template, templateVerified: v.ok, declared, differs, verdict, passes, notes, undeclared: differs.length > 0 && !declared.length };
 }
-module.exports = { deviation, emptyData, kindOf, templateFor, verified, recordFile, sha, norm, TEMPLATES, SKILL };
+module.exports = { deviation, emptyData, kindOf, templateFor, verified, recordFile, sha, norm, TEMPLATES, SKILL, skillRel };

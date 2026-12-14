@@ -32,7 +32,7 @@ const short = s => String(s || "").slice(0, 12);
 function recordOf(template) {
   const { file, key } = dev.recordFile(template);
   let rec = null; try { rec = (JSON.parse(fs.readFileSync(file, "utf8")).templates || {})[key] || null; } catch (e) { /* none */ }
-  const inSkill = !path.relative(dev.SKILL, path.resolve(template)).startsWith("..");
+  const inSkill = dev.skillRel(template) != null;
   return { file, key, dir: path.join(path.dirname(file), "history"), rec, inSkill };
 }
 /* the history file of a recorded version: its own name, else the name verify-templates.js gives one */
