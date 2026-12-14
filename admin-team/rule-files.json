@@ -80,7 +80,8 @@
           "sections": {
             "The three words": "W",
             "An evaluated option": "E",
-            "The resolve-issue pipeline": "P"
+            "The resolve-issue pipeline": "P",
+            "The rulesets": "R"
           }
         },
         "skills/dashboards/SKILL.md": {
@@ -496,7 +497,7 @@
     }
   },
   "ids": {
-    "marks": { "1": 4, "2": 38, "3": 149, "4": 1343, "5": 10186 },
+    "marks": { "1": 4, "2": 38, "3": 149, "4": 1344, "5": 10187 },
     "retired": [
       { "id": 10080, "by": null },
       { "id": 10081, "by": null },

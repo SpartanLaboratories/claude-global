@@ -1,11 +1,12 @@
-# Vocabulary — grades, levels, sets, evaluated options, steps and stages
-{"name":"Vocabulary — grades, levels, sets, evaluated options, steps and stages","code":"G-N-VO","id":112}
+# Vocabulary — grades, levels, sets, evaluated options, steps, stages and SPD
+{"name":"Vocabulary — grades, levels, sets, evaluated options, steps, stages and SPD","code":"G-N-VO","id":112}
 
 The words for three scales, how much work an issue is, where a piece of documentation sits, and
 which group a test belongs to, for how an option of a question put at the team's console fares in
-its evaluation, and for the parts of the resolve-issue pipeline. Each word names one thing and
-means what this file says wherever it is used. The rules that use a word are at the home its entry
-names; this file says what the word means and holds none of those rules (R-1000 (Single source) [1000-T2]).
+its evaluation, for the parts of the resolve-issue pipeline, and for the organization's rulesets.
+Each word names one thing and means what this file says wherever it is used. The rules that use a
+word are at the home its entry names; this file says what the word means and holds none of those
+rules (R-1000 (Single source) [1000-T2]).
 
 ## The three words
 {"name":"The three words","code":"G-N-VO-W","id":1060}
@@ -86,4 +87,17 @@ substage 2 of stage 1.
 
 ```jsonl
 {"term":"stage","not":[]}
+```
+
+## The rulesets
+{"name":"The rulesets","code":"G-N-VO-R","id":1344}
+
+### SPD
+{"name":"SPD","code":"G-N-VO-R-1","id":10187}
+The three rulesets of the organization repository, together: S (Structure), P (Policy) and D
+(Design), the roots of the rule system whose main files are that repository's pages
+(R-1 (Structure) [1-T5]). Its one long form is "SPD ruleset".
+
+```jsonl
+{"term":"SPD","not":[]}
 ```
