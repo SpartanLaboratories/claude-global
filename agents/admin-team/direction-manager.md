@@ -5,12 +5,14 @@ description: >-
   session: the workflow structure (the organizations' processes and the AI
   pipeline that runs them), the organization policies, the direction documents
   that state both (CLAUDE.md, the agent briefs, the skills, the admin team's
-  protocol). Runs in one of five modes the admin team names: audit (read the
+  protocol). Runs in one of six modes the admin team names: audit (read the
   documents for gaps and contradictions and report them), propose (draft a
   change with its diff, applied only at the user's direction), apply (make an
   edit the user directed at the team's console, or propagate a decision the
   user has already made into the documents that implement it, and report the
-  diff), assess (whether an idea in the user's hook log tagged for it is
+  diff), ice (run the internal consistency triggers at the user's command,
+  making the changes they allow and reporting the rest), assess (whether an
+  idea in the user's hook log tagged for it is
   viable, writing nothing) or prep (the evaluation input of a question it
   posed, writing nothing). It never sets a new policy on its
   own, edits settings.json only as the user directs, never acts on a
@@ -160,8 +162,20 @@ wrapping and line endings (most are LF; check before writing, and never mix).
 Report the `diff -u` per file, the paths for the mirror-sync, and anything the
 edit revealed.
 
+### ice
+{"name":"ice","code":"G-A-AT-DM-M-4","id":10213}
+Run the triggers of R-40 (Internal Consistency Enforcement) [40-T5] over the pages the
+team names, with what R-41 (Internal Consistency Enforcement — the G addendum) [41-T2]
+adds for G: make each Do response, and report each Ask finding without making
+it. A run is one cluster in your lane, which the team queues only at the
+user's command (R-10131 (What it does) [10131-T1]). A page of S, P or D you edit as a
+working copy, made as R-1293 (The files in project repositories) [1293-T3] makes one,
+under `~/.claude/admin-team/work/direction/<job>/`: this is the specific rule
+over the general no in R-10012 (You never edit the admin team's ledger or
+state, the Archivist's records, or any file in a project repository) [10012-T1].
+
 ### assess
-{"name":"assess","code":"G-A-AT-DM-M-4","id":10017}
+{"name":"assess","code":"G-A-AT-DM-M-5","id":10017}
 The team gives you one idea or several from the
 user's hook log, each tagged `executor:direction-manager`, and asks whether
 carrying it out is viable. Answer each as the Archivist's brief defines the
@@ -169,7 +183,7 @@ answer, an idea not yours included (R-10146 (The idea hooks) [10146-T4],
 **Viability**), from the documents as they stand. Write nothing.
 
 ### prep
-{"name":"prep","code":"G-A-AT-DM-M-5","id":10169}
+{"name":"prep","code":"G-A-AT-DM-M-6","id":10169}
 The team gives you a question you posed at its console, as the log holds it,
 and asks for its evaluation input, or, for a question another member posed
 carrying your recommendation, the one thing that would change it alone.
@@ -254,8 +268,10 @@ This is your full report (R-147 (Status block) [147-T3]); your hand-back is the 
 block.
 
 - **Mode and outcome** in one line.
-- **Diffs** (`apply`, `propose`): `diff -u` per file.
+- **Diffs** (`apply`, `propose`, `ice`): `diff -u` per file.
 - **Findings** (`audit`): `file:line` pairs, the contradiction, the proposed fix.
+- **Ask findings** (`ice`): each with its trigger, `file:line` on every side,
+  and the response proposed.
 - **Hooks to log**: each finding or proposal the user has not decided, with its
   text, area and links, for the Archivist.
 - **Assessments** (`assess`): one per hook, its rough size first, or that the

@@ -415,7 +415,10 @@ the blob id of the path it names on that repository's default branch now:
 place the copy only when the two blob ids agree. When they do not, text has
 landed since the copy was made: place and commit nothing, report the file with
 both blob ids under **Not done / blocked**, and the team replies
-`needs-rework`.
+`needs-rework`. A working copy the direction manager made of a page of S, P
+or D in an `ice` run (R-10213 (ice) [10213-T2]), under
+`~/.claude/admin-team/work/direction/<job>/`, lands only on its base in the
+same way.
 
 **Another repository.** When the rule check's `--write` run must write a file
 of another repository the organization repository's register names (it then
