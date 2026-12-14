@@ -78,7 +78,7 @@ The team raises the issue board's `state-boards` stage itself inside the
 that request and the `commit` after it, and `landed` itself inside `land`; the
 board's landing steps are `landing → merge → landed`. When the presenter fixes
 a defect in the `dashboards` skill during any of this, the team syncs those
-files to the `.github` mirror itself; step 8 mentions them if the `done`
+files to `claude-global` itself; step 8 mentions them if the `done`
 reply lists them.
 
 **Boards at the start of a run.** When a run is sized, the team lays its

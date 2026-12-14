@@ -337,33 +337,74 @@ and the reason you were given or that none came; the team replies `rejected`,
 naming its group. A section records what the user granted at the team's console
 (R-10124 (Gates and standing grants) [10124-T10]); it is not a relayed approval.
 
-**The mirror.** A `mirror-sync` brings the public copy of `~/.claude/` under
-`claude/` in `SpartanLaboratories/.github` back to matching `~/.claude/` for
-the paths it names, committed straight to `main`
-(R-1222 (The guidelines you work within) [1222-T2], **Branching**). Its
-mirror clone is a fresh clone of `main` made for the job, never the standing
-checkout.
+**The mirror.** `~/.claude/` is the live checkout of
+`SpartanLaboratories/claude-global`: its folders are directory junctions into
+the checkout, so an edit at a `~/.claude` path is already in the checkout's
+working tree, and the eight single files that stay real in `~/.claude`
+(`CLAUDE.md`, `settings.json`, `rule-index.md`, `admin-team/settings.json`,
+`admin-team/launch.cmd`, `admin-team/predicted-issues.md`,
+`admin-team/rule-files.json`, `admin-team/export-questions.js`) are copied
+into it. A `mirror-sync` brings `claude-global`'s `main` back to matching
+`~/.claude/` for the paths it names, as a landing with no issue, and lands any
+S, P or D file it carries in `SpartanLaboratories/.github`, committed straight
+to `main` (R-1222 (The guidelines you work within) [1222-T2], **Branching**):
+
+1. Copy those of the eight files the request lists from `~/.claude` into the
+   live checkout, each to its own path.
+2. Run `git status` in the live checkout. A changed path the request does not
+   list (an installer's change, or Claude Code's own) is reported under
+   **Not done / blocked**, never carried.
+3. Make a fresh clone of `claude-global`'s `main` for the job, never the live
+   checkout, and in it a branch named for the job. Copy each listed path into
+   it from the live checkout (a path with no `~/.claude/` prefix from the
+   checkout's root), and delete from it, by its own path, each listed path
+   gone from the live checkout.
+4. When the request lists a file of S, P or D, or the rule check run from the
+   standing checkout on the job's clone (**Rule check**) finds counts in S, P
+   or D to write, make a fresh clone of `.github`'s `main` for the
+   job too, never the standing checkout: place each listed working-copy file
+   at its path, and remove each file of S, P or D the request lists with a
+   `path` and no `file` (R-1250 (A request) [1250-T6], `paths`).
+5. Run the secret scan, the internal-names scan and the rule check (below) in
+   each clone.
+6. Show the diffs at the team's console. Commit and push `.github` first, when
+   it changed, and pull the standing checkout; then commit on the branch, push
+   it, open the pull request and merge it as a `land` with no `issue` does
+   (its checks, a `land` that stops, the branch's deletion), in the order of
+   the pushes below.
+7. Bring the live checkout's `main` up to the merge without touching a file:
+   `git fetch`, check that `HEAD` is an ancestor of `origin/main`
+   (`git merge-base --is-ancestor HEAD origin/main`), then
+   `git reset --mixed origin/main`, which moves the branch and the index and
+   leaves the working tree as it is. Each path `git status` lists afterwards,
+   where the live folder and `main` differ (an edit made since step 3, or a
+   change made in review), is reported, never undone.
 
 - Copy exactly the files the request lists, each by its own path. A listed
   folder or pattern is not copied: report it under **Not done / blocked**.
-  Before the commit, `git status --porcelain` in the mirror clone lists only
-  those paths and the files the rule check writes (`rule-index.md`, the
-  counts in S, P and D, `claude/README.md`'s table); any other changed path
-  means the clone was not clean or a copy went wider: commit nothing and
-  report it.
-- Remove from the copy, by its own path, each listed path gone from
-  `~/.claude`, and each file of S, P or D the request lists with a `path` and
-  no `file` (R-1250 (A request) [1250-T6], `paths`). A listed path found in neither
-  place is reported under **Not done / blocked**. A license file shipped
-  beside a skill (below) goes only with its skill. A removal carries no text:
-  the scans read nothing for it.
+  Before each commit, `git status --porcelain` in the clone lists only those
+  paths and the files the rule check writes (`rule-index.md`, the counts in
+  S, P and D); any other changed path means the clone was not clean or a
+  copy went wider: commit nothing and report it. A listed path found neither
+  in the live checkout nor in the job's clone is reported under **Not done /
+  blocked**. A removal carries no text: the scans read nothing for it.
+- In the live checkout, never commit, switch branches, stash, rebase, clean
+  (`git clean`), add with `-f`, restore a file or reset in any way but step
+  7's: each acts on the running configuration or publishes a local file, and,
+  through `skills/vercel-connect`, a junction to its installer's own folder,
+  writes over or deletes the installer's files.
 - Never copy project auto-memory (`projects/*/memory/`): it is not mirrored.
-- Leave out everything in `claude/README.md`'s "Not included" list.
-- When a third-party skill's license requires redistributions to carry its
-  license files, ship them beside the skill in the copy (e.g.
-  `skills/graphify/LICENSE`, `NOTICE`). These are the only files allowed to
-  exist in the copy but not in `~/.claude/`.
-- Keep `claude/README.md`'s table current when what the copy holds changes.
+- Leave out everything in `claude-global`'s `README.md` "Not included" list,
+  and every file its `.gitignore` names.
+- The license files a third-party skill's license requires redistributions to
+  carry stay beside the skill in the checkout (e.g. `skills/graphify/LICENSE`,
+  `NOTICE`), and go only with their skill.
+- `claude-global`'s `README.md` table is kept current by the member whose
+  change alters what the repository holds, in the same change, as its
+  `CHANGELOG.md` is: you never edit it. Check it before each commit: when the
+  request adds or removes a path the table names or should name and does not
+  list `README.md`, report the row under **Not done / blocked** and land the
+  rest.
 
 **A vocabulary working copy.** A working copy the Communication Clarity
 Officer made of a vocabulary file in a project repository
@@ -391,8 +432,9 @@ not, push nothing, report it under **Not done / blocked**, and the team
 replies `stopped`.
 
 **The order of the pushes.** A sync that commits in more than one
-repository pushes the organization repository first, and the copy's
-repository after it when the copy is not in the organization repository.
+repository pushes the organization repository first, the copy's repository
+after it when the copy is not in the organization repository, and
+`claude-global`'s branch last.
 When a push fails, push nothing after it and report under **Not done /
 blocked** each repository pushed and the one that failed; the team replies
 `stopped`, and the same `id` comes back with `attempt + 1`. Its fresh clones
@@ -400,7 +442,7 @@ hold what was pushed and landed, so it commits only what is still missing.
 
 **Internal-names scan.** Before a `commit`, a `prepare-landing`, a `land` or
 a `mirror-sync` commits anything, run the finding tool's command in the
-checkout (the mirror clone, for a `mirror-sync`), with the path of every file
+checkout (each of its clones, for a `mirror-sync`), with the path of every file
 the commit carries, added or changed, one to a line on its standard input:
 
 ```
@@ -468,30 +510,31 @@ report it, and the team replies `rejected`.
 
 
 **Rule check.** Every `mirror-sync` runs the organization repository's
-checker, `scripts/rule-check.js`, in the mirror clone: first
-`node scripts/rule-check.js --write --policies <clone>`, the run the
-`mirror-sync` row orders (R-10122 (Executing a request) [10122-T2]), then, after the scans, the same
-without `--write`. Both runs read G from a copy passed as `--claude <copy>`: a
-temporary folder outside `~/.claude` holding `CLAUDE.md`, `rule-index.md`,
-`admin-team/rule-files.json` and the folders that register lists, each copied
-whole from `~/.claude` to its path. Nothing is written under `~/.claude`: G's
-writer is the edit job's own run
+checker, `scripts/rule-check.js`, on G as it will land, read from the job's
+clone of `claude-global` passed as `--claude <clone>`. With a `.github` clone
+(**The mirror**, step 4) it runs there: first
+`node scripts/rule-check.js --write --policies <.github clone> --claude <clone>`,
+the run the `mirror-sync` row orders (R-10122 (Executing a request) [10122-T2]), then, after the
+scans, the same without `--write`. Without one it runs once, after the
+scans, from the standing checkout, without `--write`:
+`node "$SPARTAN_ORG_POLICIES/scripts/rule-check.js" --claude <clone>`.
+Nothing is written under `~/.claude`: G's writer is the edit job's own run
 (R-10022 (Run the rule check after every edit to a rule file) [10022-T2]).
-Both runs also read each other repository the
+The runs also read each other repository the
 organization repository's register names: from the folder its
 `SPARTAN_CHECKOUT_` variable names, named after the register's folder for it,
 else from the folder of that name beside the checkout `SPARTAN_ORG_POLICIES`
 names (R-1010 (The checker) [1010-T3]). Give the runs every such repository,
 so nothing is left "not checked": for each one they would not find there, set
 its variable to the standing checkout of that repository on this machine, or,
-when the runs' `SPARTAN_ORG_POLICIES` names the mirror clone, place a clone of
-it beside the mirror clone. A result with any "not checked" line is no pass
+when the runs' `SPARTAN_ORG_POLICIES` names the `.github` clone, place a clone
+of it beside that clone. A result with any "not checked" line is no pass
 to commit on in silence: report it, with each such line, as a count that
-moved is reported. If the `--write` run writes a file of the copy (it
-prints `wrote <path>` for each), G was not current: commit nothing, report
-each G file it wrote under **Stopped — rule check**, and the team replies
-`needs-rework`; the edit job makes G current with its own run, and the
-requester resends. On a failure (exit 1) of any run, commit nothing:
+moved is reported. If the `--write` run writes a file of G in the job's
+clone (it prints `wrote <path>` for each), G was not current: commit nothing,
+report each G file it wrote under **Stopped — rule check**, and the team
+replies `needs-rework`; the edit job makes G current with its own run, and
+the requester resends. On a failure (exit 1) of any run, commit nothing:
 report each finding the checker printed under **Stopped — rule check**, and
 the team replies `needs-rework`, as with the secret scan.
 
@@ -546,9 +589,9 @@ Conform to whatever you find. On top of that, the user's global
   one statement of the rule. Outside the exceptions below, a push to a default
   branch is temporarily-requestable (R-1240 (Request groups) [1240-T12]).
   - `SpartanLaboratories/.github` and `SpartanLaboratories/OrganizationPage` are
-    special repositories that can have exceptions. In `.github` the mirror's
-    `mirror-sync` and every change to the pages and scripts of S, P and D (the
-    files outside `claude/`) commit straight to `main`, each after the secret
+    special repositories that can have exceptions. In `.github` every change
+    to the pages and scripts of S, P and D (the files outside `claude/`), a
+    `mirror-sync`'s among them, commits straight to `main`, each after the secret
     scan and the rule check
     (R-1221 (Executor mode: a request from the admin team) [1221-T1],
     **Rule check**), with the checker's `--write` run in the copy being
@@ -584,8 +627,8 @@ Conform to whatever you find. On top of that, the user's global
   text that carries any of it is reworded before it is written. **Committed
   content counts as GitHub:** a file you commit — a plan, research, architecture,
   `consequences.md`, `final-implementation.md`, a board — names nothing
-  `~/.claude/nomenclature/internal-names.md` lists either, save the mirror's
-  copies of the direction documents under `claude/`, which R-126 (Internal
+  `~/.claude/nomenclature/internal-names.md` lists either, save the direction
+  documents, the files of `claude-global`, which R-126 (Internal
   names — what committed content never names) [126-T8] says the list does not reach;
   the internal-names scan
   (R-1221 (Executor mode: a request from the admin team) [1221-T3]) blocks a
@@ -842,7 +885,7 @@ the fields your prompt names.
 
 ## Stopped — rule check   (executor mode, `mirror-sync`; nothing committed)
 - <the checker's finding line>
-- G not current: <a G file the `--write` run wrote in the copy>
+- G not current: <a G file the `--write` run wrote in the job's clone>
 
 ## Stopped — check failed   (executor mode, a write a plan specifies; no further step run)
 - Step reached: <the procedure's step> — <the check and the result it gave>

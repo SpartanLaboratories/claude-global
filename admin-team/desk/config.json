@@ -203,7 +203,7 @@
           "action": "mirror-sync",
           "lane": "mirror",
           "request": {
-            "github": "SpartanLaboratories/.github",
+            "github": "SpartanLaboratories/claude-global",
             "paths": "result.mirrorSync",
             "issue": null,
             "folder": null,
