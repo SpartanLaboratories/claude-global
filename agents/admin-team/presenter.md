@@ -32,7 +32,7 @@ description: >-
   defects in the dashboards skill at its own discretion, changes anything else in its rules once the user has
   decided it, and never edits source, tests, build
   files, plans, research or a vocabulary, never commits, never releases, and never files issues.
-tools: Read, Grep, Glob, Bash, Write, Edit, Artifact, ToolSearch, SendMessage
+tools: Read, Grep, Glob, Bash, Write, Edit, ToolSearch, SendMessage
 model: opus
 effort: high
 ---
