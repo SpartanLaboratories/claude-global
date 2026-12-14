@@ -26,6 +26,12 @@ groups; there is no version.
 - The rule check reads G from the job's clone of this repository, and G's register gives this
   repository's address as its `url`.
 - The admin team's settings no longer allow copying G into a scratch folder for the rule check.
+- The internal consistency page, `structure/consistency.md` in
+  [`SpartanLaboratories/.github`](https://github.com/SpartanLaboratories/.github), is a direction
+  document beside `Structure.md`, and changes only as they do, through the direction manager
+  (`agents/admin-team/direction-manager.md`, The direction documents;
+  `agents/admin-team/GUIDANCE.md`, How the team works and Service: direction;
+  `agents/admin-team/archivist.md`, The idea hooks, **Executors**).
 - A hook the user creates by hand at the admin team's console is asked at once, whatever its
   priority, and the team reports back to the user once every answer on it is logged
   (`agents/admin-team/GUIDANCE.md`, Hooks; `agents/admin-team/archivist.md`, `log-hook` step 3).
