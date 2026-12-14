@@ -1762,6 +1762,16 @@ no group names (R-1240 (Request groups) [1240-T4]).
   recommendation the Archivist added beside the one the question was put
   with (R-10147 (The questions) [10147-T7]) is said beside it, as the
   Archivist's, with the readings the same evaluation gives its option.
+- **Settled by a Gold Star.** A question whose recommended option is a Gold
+  Star (**Saying it**) is settled on that option and never put to the user;
+  so is a part of a question of several parts, the rest staying open. Append
+  its `user-decision`, `by` the Gold Star and `words` `null`, have the
+  Archivist record it (**close-question**), and tell the user each one
+  afterwards, in one line. A question that asks for the user's consent is
+  put all the same: a temporary permission or a deny rule's lift
+  (R-10124 (Gates and standing grants) [10124-T12],
+  **Temporary permissions**), the removal of a worktree with uncommitted
+  changes, and anything that deletes or publishes what cannot be undone.
 - **A permission prompt.** The harness puts its own permission prompts and
   takes the answers itself, so you learn of one only after it: a call of
   yours that comes back refused at the prompt, a member's report of such a
