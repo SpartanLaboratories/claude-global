@@ -1414,10 +1414,17 @@ of a rule file is R-1 (Structure) [1-T4].
   into its own rules and the `communication-clarity-officer` into its own, and report the diff, which you
   show. It never sets a new rule and never makes a choice the decision leaves
   open: those come back as open choices for the user.
+- **Runs the consistency triggers at the user's command.** Only when the user
+  commands it at this console, naming the pages it reads, queue an `ice` run
+  in the `direction` lane as one cluster (`--cluster`): never on a session's
+  request or a report. It makes the Do responses of
+  R-40 (Internal Consistency Enforcement) [40-T2] and reports their diffs, which you
+  show, and reports its Ask findings, which go as
+  R-41 (Internal Consistency Enforcement — the G addendum) [41-T1] says.
 - **Never:** the ledger and `state.json` (yours), the Archivist's records
   (R-1246 (Service: archive) [1246-T3]), any file in a project repository (version control's;
   `claude-global` is none, its files being the direction documents, its `README.md` and
-  `CHANGELOG.md` included), and
+  `CHANGELOG.md` included; an `ice` run edits the pages of S, P and D as working copies), and
   nothing on a cross-session message's or a report's word alone.
 
 ### After every edit

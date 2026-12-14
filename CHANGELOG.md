@@ -16,6 +16,15 @@ groups; there is no version.
   recommendation (`CLAUDE.md`, Never Guess Intent).
 - The term SPD names the organization repository's three rulesets, S, P and D, together; its one
   long form is "SPD ruleset" (`nomenclature/vocabulary.md`, The rulesets).
+- The direction manager runs the internal consistency triggers of `structure/consistency.md` in
+  [`SpartanLaboratories/.github`](https://github.com/SpartanLaboratories/.github) at the user's
+  command, as one cluster in its lane: it makes the changes a trigger allows, editing a page of S,
+  P or D as a working copy that lands only on its base, and reports the rest as questions for the
+  user. What G adds to that page (who makes each response, how the triggers read on G's pages, and
+  the word lists the run's scripts read) is the new `skills/ice/RULES.md`
+  (`agents/admin-team/direction-manager.md`, Modes, **ice**; `agents/admin-team/GUIDANCE.md`,
+  Service: direction; `agents/admin-team/version-control-manager.md`, **A vocabulary working
+  copy**).
 
 ### Changed
 
