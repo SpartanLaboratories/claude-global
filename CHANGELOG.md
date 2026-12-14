@@ -29,3 +29,13 @@ groups; there is no version.
 - A hook the user creates by hand at the admin team's console is asked at once, whatever its
   priority, and the team reports back to the user once every answer on it is logged
   (`agents/admin-team/GUIDANCE.md`, Hooks; `agents/admin-team/archivist.md`, `log-hook` step 3).
+- A question, or a part of one, whose recommended option is a Gold Star is settled on that option
+  without being put to the user, who is told of each afterwards in one line; a question that asks
+  for the user's consent is still put: a temporary permission or a deny rule's lift, the removal
+  of a worktree with uncommitted changes, and anything that deletes or publishes what cannot be
+  undone (`agents/admin-team/GUIDANCE.md`, Questions; `agents/admin-team/archivist.md`,
+  `close-question`).
+
+### Removed
+
+- The admin team's presenter no longer has the Artifact tool (`agents/admin-team/presenter.md`).
