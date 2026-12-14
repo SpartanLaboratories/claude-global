@@ -194,6 +194,15 @@ facts.
    since the previous stamp, and the line over the stamps, only from the points up to the one at the figures' own commit, the figures
    standing for that point; a history with no point at the figures' commit draws nothing (§9 warns that it is behind).
 
+   **The standard's latest release** (`standardReleases`, the user's decision of 2026-12-13), on any state board that draws an intended
+   adoption state (§7): `checkedAt`, when GitHub was read (said nowhere on the board but kept, as `consumers` keeps its own), and `repos`,
+   one entry per standard repository an intended record names, `{tag}` (the tag of its latest release as GitHub gives it: the latest
+   release that is not a draft and not marked a pre-release; `null` where the repository publishes none) or `{error}` (the reason it was
+   not read, as a board may say it). A system board reads its own record's standard (a part its parent's), a supersystem or repository state
+   board those of the records its Adoption state card draws (§5). `apply-state.js` reads it at every stamp, one reading per standard repository for the whole stamp;
+   the same reading as the board held keeps its `checkedAt`, so the same stamp twice writes nothing. A board that draws no intended record
+   holds none. Only the stamp writes it.
+
 **Planned parts** are drawn from the data, never from a hand-written mark, so the data-only path (§10) can mark one built:
 
 - On a system board, a structure node mapped to a DSL element through `MODEL.c4` (or carrying its own `part`), and a thread, flow
@@ -403,7 +412,7 @@ dashed = planned, a Legend on every Tab). The groupings the system templates use
 
 | Tab | System board | Repository / supersystem board |
 |---|---|---|
-| Systems | — | grouped by **visibility** (§7: public, internal · org, internal · repo, unset; an Archived group apart), each group headed by its visibility Chip, a neutral ramp near to far with its Legend; or, through the Tab's **group by** switch ("group by system type", shown once any system records a type; the user's decision of 2026-12-13), by **system type** in the tree's order, each group headed by the type's name and path, a part with its top-level system, a system with no type last, the choice held for the page only; each Card in its system's colour; built solid, planned a dashed outline, archived a solid faded Card with its ⊟ archived Tag; a system's parts inside its Panel |
+| Systems | — | grouped by **visibility** (§7: public, internal · org, internal · repo, unset; an Archived group apart), each group headed by its visibility Chip, a neutral ramp near to far with its Legend; or, through the Tab's **group by** switch ("group by system type", shown once any system records a type; the user's decision of 2026-12-13), by **system type**, nested along the type tree (the user's decision of 2026-12-13): a system under its own type's heading, that heading inside its direct supertype's group, and so on up to Traditional or Novel, every level drawn and a type with no system under it left out, at each level the systems of that type itself before its subtypes in the tree's order, a nested group indented and ruled at the left, each heading the type's name and path and the count of the systems under it, its subtypes' included; a part with its top-level system, a system with no type last, the choice held for the page only; each Card in its system's colour; built solid, planned a dashed outline, archived a solid faded Card with its ⊟ archived Tag; a system's parts inside its Panel |
 | Structure | side (hue) × public / internal (fill) | the system; nesting is composition |
 | C4 model | element kind from the DSL `styles`, incl. External and Planned | the same |
 | Threads | the owning side | the owning system |
@@ -485,11 +494,19 @@ its last release still guarantees.
 **The system type's cards** (§7). A system board draws, from state.json, the **property sheet** of a type that has one (in this slice,
 Networking), headed by the type's name, each **property** by its name (Data Format, API Style, Protocol; never its registry key) with its
 value or a gap; and, on a system of a Traditional type, the **Adoption state** card: the state's glyph and word, the standard with its
-version, then the justification of a declined one or the additions of an augmented one, each with its augmentation class's neutral Badge,
+version, on an intended or delinquent one what it was worked out from (the standard's latest release as the stamp read it, "the standard
+has published no release", or a gap where the stamp did not read it or its tag names no version, §7), then the justification of a
+declined one or the additions of an augmented one, each with its augmentation class's neutral Badge,
 a planned one dashed, its ref a link where the standard records it. The glyphs are in the neutral ramp, never a status glyph: standard ≡,
-augmented ≡+, declined ⊘, unstandardized ∅, intended →≡, and delinquent ≢, which alone is marked in the warning colour (the user's
-decision of 2026-12-13). A supersystem or repository state board, once any system records a type, draws the Adoption state card with one
-Row per system (a system of no Traditional type says no adoption state applies, one with none recorded is a gap), and the property sheet
+augmented ≡+, declined ⊘, unstandardized ∅, intended →≡, and delinquent ≢ (worked out from the standard's latest release, §7), which alone is marked in the warning colour (the user's
+decision of 2026-12-13). A system, a supersystem included, has one type and so adopts one standard (the user's decision of 2026-12-13):
+once any system records a type, a supersystem board draws the Adoption state card with its own single state, as a system board does,
+where its type is Traditional (one with none recorded a gap), then a list, "subsystems with an adoption state of their own", of only the
+live subsystems under it, at any depth, that record an adoption state of their own; the repository state board, which is not a system,
+lists the live systems that record one, and where none does but a system of a Traditional type is drawn, says so as a gap. A part that
+only takes its parent's state is not listed, nor a Novel system, which has none, nor an archived one; the card is drawn only with
+something in it, and the standard's latest release is read for exactly what it draws (`systemtypes.js` `adoptionRows()`, the template's
+`stAdoptionRows()`, held alike). Before it the board draws the property sheet
 of each type that has one, one Row for each system of that type only: unlike the other Cards, which give every system a Row. The
 Guarantees' Legend names the states drawn and the augmentation class Badge. All of it is drawn by the template's script; nothing is
 hand-written.
@@ -568,8 +585,17 @@ holds them equal):
   augmentationClass, ref?}`, its `augmentationClass` one of `unconsidered`, `planned`, `partial`, `excluded` (where the standard
   system stands on that addition, not where the repository's own code does), its `ref` required on `planned` (the standard's issue or
   plan) and on `excluded` (where the exclusion is recorded). **delinquent** is never recorded: the board works it out, a recorded
-  `intended` whose standard's version is stable (1.0 or above, with no pre-release suffix such as `-SNAPSHOT`), and draws it in place
-  of intended.
+  `intended` whose standard repository's **latest release**, read from GitHub at each stamp (`state.json` `standardReleases`, §2; the
+  user's decision of 2026-12-13), is stable, and draws it in place of intended. Stable is the version the release's tag names (after
+  any module prefix and a leading `v`: `webtools-udp-2.0.1a` names 2.0.1a) at 1.0 or above with no pre-release suffix, a trailing
+  letter being a bug fix (the organization's versioning, `1.5.2a`): `1.0`, `v1.2.0`, `2.0.1a` and `2.0.0+build.7` are, any 0.x,
+  `1.0.0-SNAPSHOT` and `1.0.0-rc.1` are not, and a repository that publishes no release is below 1.0. It is the repository's latest
+  release, as GitHub marks it, whichever of its systems that release is of. Where the stamp did not read it (GitHub could not
+  be read, the standard repository could not be, a board stamped before this rule) or the tag names no version, the board draws the
+  recorded intended with a gap saying so, never delinquent on a guess, and `check-board.js` warns (`STANDARD RELEASE NOT READ`, §9) until
+  a stamp reads it. The version a record names (`standard.version`) decides nothing about delinquent: on standard, augmented and declined
+  it is the standard's version the repository uses or declines, and on intended the one the record was made against; each board draws it
+  beside the standard as recorded.
 The names these fields had before the user's decision of 2026-12-13 (`systemTypeFacts`, an addition's `classifier`, the properties
 `format` and `api`) are refused (`REGISTRY INVALID`, `STATE INVALID`), never read in place of the new ones.
 No repository's registry is filled by this rule: a system's type and state are recorded by later board work, from the repository's facts.
@@ -689,7 +715,7 @@ its verified template plus its data gets no browser pass to show it. Compiling r
 block that is not JSON or not in its form (`STATE UNREADABLE`, `STATE INVALID`), one that is not the `state.json` beside the board
 (`STATE EMBED DIFFERS`), a state naming a system the registry does not list or disagreeing with its registry entry on the stamp, the
 last amendment or the version (`STATE UNKNOWN SYSTEM`, `STATE DISAGREES WITH REGISTRY`), an embedded `workspace.dsl` or `systems.json`
-that is not its file (`DSL EMBED DIFFERS`, `REGISTRY EMBED DIFFERS`), a part reference naming nothing (`PART UNKNOWN`, §2), a structure map taller than 1000×812 (`STRUCTURE CANVAS TOO TALL`, §2), and on a supersystem or repository state board a registry status other than built, planned or archived, or a visibility other than public, internal-org or internal-repo, or a system type, its property sheet or an adoption record out of their form (`REGISTRY INVALID`, §7: a type not in the tree, or on the repository's own entry; a property sheet with no type, a property its type's property sheet does not list or an empty value; a state not one of the five recorded, delinquent recorded by hand, an adoption state on a system of no Traditional type, a standard missing, present on unstandardized or not owner/repo, a justification or additions on the wrong state, an addition with no `what`, an augmentation class outside the four, or a planned or excluded one with no `ref`), warning on a system with no visibility (`VISIBILITY UNSET`, an archived one excepted; admin-team/dashboards-skill/35), with no system type of its own or inherited (`SYSTEM TYPE UNSET`), of a Traditional type with no adoption state (`ADOPTION STATE UNSET`), each an archived one excepted, and on a property its type's property sheet lists with no value (`PROPERTY MISSING`, drawn as a gap). It fails a
+that is not its file (`DSL EMBED DIFFERS`, `REGISTRY EMBED DIFFERS`), a part reference naming nothing (`PART UNKNOWN`, §2), a structure map taller than 1000×812 (`STRUCTURE CANVAS TOO TALL`, §2), and on a supersystem or repository state board a registry status other than built, planned or archived, or a visibility other than public, internal-org or internal-repo, or a system type, its property sheet or an adoption record out of their form (`REGISTRY INVALID`, §7: a type not in the tree, or on the repository's own entry; a property sheet with no type, a property its type's property sheet does not list or an empty value; a state not one of the five recorded, delinquent recorded by hand, an adoption state on a system of no Traditional type, a standard missing, present on unstandardized or not owner/repo, a justification or additions on the wrong state, an addition with no `what`, an augmentation class outside the four, or a planned or excluded one with no `ref`), warning on a system with no visibility (`VISIBILITY UNSET`, an archived one excepted; admin-team/dashboards-skill/35), with no system type of its own or inherited (`SYSTEM TYPE UNSET`), of a Traditional type with no adoption state (`ADOPTION STATE UNSET`), each an archived one excepted, and on a property its type's property sheet lists with no value (`PROPERTY MISSING`, drawn as a gap). On any state board it fails a standard's latest release (`standardReleases`, §2) out of its form (`STATE INVALID`: only the stamp writes it) and warns on an intended record the board draws with no reading of its standard's latest release, a failed one or a tag that names no version (`STANDARD RELEASE NOT READ`, drawn as intended with a gap, an archived system excepted; the next stamp reads it again). It fails a
 public surface not in its form (`STATE INVALID`: only `apply-state.js` writes one, §2; its error form is in its form, and warned,
 `SURFACE NOT RECORDED`) and, on a supersystem or repository state board every entry's, on a system board its own entry's, its ancestors'
 and the repository's, a `referenceSite` that is not an absolute `https://` URL ending in `/` (`REGISTRY INVALID`, §7); it warns on a
@@ -823,7 +849,8 @@ and time, not at the board's stamp: the block says both. A reading that fails fo
 ("consumers not recorded (…)"), and never fails the stamp.
 
 An event that moves no code (any plan-board event but `implementation-stage` and `landed`) is skipped, and a repository with no
-`docs/dashboards/systems.json` has nothing to stamp. It reads git (HEAD, the commit's time) and never writes it; it writes only under
+`docs/dashboards/systems.json` has nothing to stamp. It reads git (HEAD, the commit's time) and never writes it, and reads GitHub, read
+only, for the latest release of each standard repository an intended adoption state names (§2, §7); it writes only under
 `docs/dashboards/`, every file through a temporary file and a rename, and on any failure puts every file back (exit 1). The same
 request twice changes nothing (`duplicate`). Its summary names the stamp, the systems, what it applied, the files it wrote, the
 check, the time, and `enrich: yes|no` with `why`, which tell the presenter what is left to write. Committing what it wrote is the admin team's.
@@ -835,6 +862,7 @@ check, the time, and `enrich: yes|no` with `why`, which tell the presenter what 
 | a system's `version` (`facts.version`) | the Compatibility & versioning Card's wording |
 | the public surface of each board in scope that draws a system with a published or unreleased artifact (`state.json` `surface`, §2), read with git at the stamped commit; its error form, and a warning, where it cannot be read | the registry's `published`, `unreleased` and `referenceSite` (§7), from the build and the README; a tier sentence in the code is the code's, never the board's |
 | who reaches each stamped system and supersystem (`state.json` `consumers`, §2), and on the repository state board its repository form: the C4 model's relationships into it (every `workspace.dsl` the registry ties it to, and the repository's), its module's artifact from the build files at the stamped commit, and the organization's checkouts on this machine, each read at its own default branch as last fetched (`origin/HEAD`, else `main` or `master`) with git only, never a working tree's state and never fetched; the repository itself left out, a private repository read and counted but never named, a repository with no checkout here counted (by name where public); every name and path it writes run through the private-repositories elision; the same reading at the next stamp keeps its `checkedAt`, so the same request twice still writes nothing | — (nothing: the board draws it from the data; a reading that fails is noted in the summary, nothing is recorded, and the stamp goes on) |
+| the latest release of each standard repository an intended adoption state the board draws names (`state.json` `standardReleases`, §2, §7), read from GitHub at each stamp, once per repository for the whole stamp; a reading that fails is recorded in its error form and warned on (`STANDARD RELEASE NOT READ`), and the stamp goes on; the same reading at the next stamp keeps its `checkedAt` | — (nothing: the board works delinquent out from it; the registry's adoption record stays the presenter's, from the repository's facts) |
 | the embedded copies (state, DSL, registry) of every board that carries them; `check-board.js --auto --no-browser` on each board it wrote | the browser pass the check names as deferred, on a board that diverges, at the presenter's next look (the Document step's state boards) |
 | — | a board on a template older than the state block, brought onto the template (its CSS, its script before `MODEL` and its renderer, the stamp Chips, the state block); the script leaves such a board alone but for its embedded registry copy, and stamps only its registry entry |
 
