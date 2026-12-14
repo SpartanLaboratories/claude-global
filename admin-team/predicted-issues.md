@@ -2126,7 +2126,7 @@ The desk builds a board fill's work order from its template `desk/prompts/fill.m
 ## A mirror-sync commits and pushes while the internal-names scan of its commit message could not run
 
 ```json
-{"id":"p115","count":2,"last":"2026-12-13"}
+{"id":"p115","count":3,"last":"2026-12-14"}
 ```
 
 The finding tool reads the repository's name from the checkout's origin unless it is given `--repo`, and stops with exit 2, "the scan could not run", in a folder with no origin, such as a copy in the scratchpad. The version-control manager's brief has an exit 2 of the internal-names scan commit nothing (`agents/admin-team/version-control-manager.md`, Executor mode, **Internal-names scan**), but that paragraph names the scan of the files a commit carries; a scan of the commit message itself, which the same brief's standing rule keeps free of internal names, is not named there, as read by the Archivist on 2026-12-13. A scan that could not run should commit nothing, the message's as the files'.
@@ -2136,6 +2136,7 @@ The finding tool reads the repository's name from the checkout's origin unless i
 - **Encounters:**
   - 2026-12-13, about 08:33Z: a mirror-sync of six files under `claude/` (mirror commit 27f67bd, on `main`): the scan of the commit message first could not run (exit 2, the scratchpad copy having no origin), and the commit and the push ran in the same pass before it was run again; rerun with `--repo` after the push, it exited 0 with no find. The files' scan exited 0 (it reads nothing under `claude/`, 6 files skipped) and the secret scan found nothing. Nothing reached the public mirror that the scan would have stopped. As the job's full report gives it, read by the Archivist; the commit itself not read.
   - 2026-12-13, before 22:54Z: not a mirror-sync but an org-work-board landing (OrganizationPage pull request 61, merged as 53cb043), by the version-control manager: the internal-names scan of the commit message and the PR text first could not run (exit 2, no origin at the folder given), and the commit, the push and the PR ran anyway. Rerun on the posted text with the repository named, it read 2 files and found nothing; nothing posted needed changing. The same slip outside a mirror-sync: the entry's heading names a mirror-sync, the issue reaches every commit whose message is scanned in a folder with no origin. As the job's full report and the team's ledger give it, read by the Archivist; the commit and the PR text not read.
+  - 2026-12-14, between 06:46Z and 06:52Z: again an org-work-board landing by the version-control manager (OrganizationPage pull request 62, merged as 88add74): the internal-names scan of the PR title and body, run from the scratch folder with no repository and without `--repo`, exited 2, and the commit, the push and the PR creation went ahead in the same command. The secret scan of that text had passed; rerun with the repository named, the internal-names scan found nothing, and nothing on GitHub needed changing. The second org-work-board landing in a row to meet it. As the job's full report and the team's ledger give it, read by the Archivist; the PR text not read.
 
 ## A mirror-sync's chained script commits and pushes although its rule check failed
 
