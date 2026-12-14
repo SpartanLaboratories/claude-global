@@ -139,7 +139,7 @@ The permission system raises the denial.
 ## An encountered issue is not in this tracker
 
 ```json
-{"id":"p9","count":62,"last":"2026-12-13"}
+{"id":"p9","count":63,"last":"2026-12-14"}
 ```
 
 - **Proposed resolution:** add it as a new entry with count 1, then prompt the
@@ -401,6 +401,10 @@ The permission system raises the denial.
   - 2026-12-13, about 10:18Z: a mirror-sync committed and pushed although its rule check had failed, its
     steps run as one chained script that relied on `set -e` and did not stop, a case no entry holds; added as
     "A mirror-sync's chained script commits and pushes although its rule check failed".
+  - 2026-12-14, about 06:28Z: a document-landing commit's work order named another issue's board folder in its
+    `document` raise, the first board folder among the commit's paths, a case no entry holds (the entry on work
+    orders with unfilled placeholders is a different fault); added as "A document-landing commit's work order
+    names another issue's board folder when the commit's paths carry more than one".
 
 ## A count changes in this mirrored file
 
@@ -2159,3 +2163,16 @@ A requester session's reply address, the one the desk prints its status lines to
 - **Encounters:**
   - 2026-12-13, about 23:59Z: after the app restart, the replies lane sent the same status line to the requester's dead address three times, in three `send-replies` jobs (23:57Z to about 23:59Z), each failing with no inbox registered, and the desk then named yet another replies worker. Nothing was lost; the line stays held until the requester sends a new message. As the Coordinator gives it in this job's brief and the three jobs' full reports give it, read by the Archivist; the requester's listing and the desk's naming of a further worker not re-checked by the Archivist.
   - 2026-12-14, about 01:34Z: in a `send-replies` job, the replies lane worker's send of one status line (a build-framework issue's "plan-board halted" line) to a requester's stale address failed with no inbox (`ENOINBOX`); the desk then marked the line `CONFIRMED`, since its check for a failed send (`sentMessages` in `desk.js`) looks for `"success":false` in the tool result once re-encoded as JSON, where the result's own escaped text no longer matches, so the line was not held and the requester never got it. Unlike the first encounter, the line was lost: the entry's "Nothing is lost: the line stays held" does not hold in this case. As the Coordinator gives it in this job's brief, from that job's full report and the worker's transcript; the report and the check in `desk.js` read by the Archivist, the transcript not re-read by it. Logged as a hook for the desk fix.
+
+## A document-landing commit's work order names another issue's board folder when the commit's paths carry more than one
+
+```json
+{"id":"p118","count":1,"last":"2026-12-14"}
+```
+
+The desk fills a `commit` work order's `{{FOLDER}}`, used in the `raise document` step that marks the board's `document-landing` task done, from `folderOf` in `desk/desk.js`: the request's `folder`, else its `plan`'s folder, else the first of its `paths` that matches a plan document's pattern, whatever issue that folder is for. It reads the request's `issue` only in `folderFound`, the fallback when none of those gives a folder. So a document-landing commit whose paths carry another issue's board files ahead of its own (a run reconciling an earlier issue's plan documents in the same commit) gets a raise naming the other issue's folder with its own issue number. Read by the Archivist in `folderOf`, `folderFound` and the order's fill in `desk/desk.js`, and in the job's work order. It is not "A board fill or post-merge job queued by hand gets a work order with its placeholders unfilled": here the placeholder is filled, with the wrong folder.
+
+- **Proposed resolution:** none decided. The desk takes the folder from the paths only where its name begins with the request's issue number (`<issue>-`), as `folderFound` already matches, and falls back to `folderFound` otherwise; until then the executor checks the raise's folder against the request's issue and uses the issue's own.
+- **Predicted:** the admin team, on meeting it, 2026-12-14.
+- **Encounters:**
+  - 2026-12-14, about 06:28Z: the version-control manager's job `SpartanLaboratories-SpartanLabsBuildFramework-7/7/31`, a document-landing commit of SpartanLabsBuildFramework issue 7 whose paths listed issue 6's board folder (`6-base-plugin`) before issue 7's (`7-jvm-library-plugin`): its order's `document` raise named issue 7 with issue 6's folder. The executor raised it with issue 7's folder, so nothing wrong landed; the ledger's board event for issue 7 at 06:28:10Z passed its check. The order and the desk's code read by the Archivist; which folder the executor passed is as the Coordinator gives it, the ledger line not naming it.
