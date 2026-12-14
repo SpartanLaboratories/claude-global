@@ -832,7 +832,7 @@
       ]
     },
     "templates/state/system.html": {
-      "sha256": "3732942a353cd130d9c8913f1e44a8f20bd51604e39fdd80685ad3015e6024f9",
+      "sha256": "9bd047f9124db5a2ed5c03261f34b69a4cc30e0dc5d32746cb2ef0f6954b6580",
       "verified": "2026-12-14",
       "fixtures": [
         "placeholder"
@@ -1048,11 +1048,16 @@
           "sha256": "3732942a353cd130d9c8913f1e44a8f20bd51604e39fdd80685ad3015e6024f9",
           "verified": "2026-12-13",
           "file": "system/3732942a353c.html"
+        },
+        {
+          "sha256": "9bd047f9124db5a2ed5c03261f34b69a4cc30e0dc5d32746cb2ef0f6954b6580",
+          "verified": "2026-12-14",
+          "file": "system/9bd047f9124d.html"
         }
       ]
     },
     "templates/state/supersystem.html": {
-      "sha256": "db9e53353132e6f6c268c37d142e7329d530e1bcb6572e6a36706ecedcd9607d",
+      "sha256": "8151f3beb5752ffb899dec07afa9be963baf0fc2e624fd11eb1d7a4d2cf7d315",
       "verified": "2026-12-14",
       "fixtures": [
         "placeholder"
@@ -1314,6 +1319,11 @@
           "sha256": "db9e53353132e6f6c268c37d142e7329d530e1bcb6572e6a36706ecedcd9607d",
           "verified": "2026-12-13",
           "file": "supersystem/db9e53353132.html"
+        },
+        {
+          "sha256": "8151f3beb5752ffb899dec07afa9be963baf0fc2e624fd11eb1d7a4d2cf7d315",
+          "verified": "2026-12-14",
+          "file": "supersystem/8151f3beb575.html"
         }
       ]
     },

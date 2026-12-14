@@ -2208,7 +2208,7 @@ function pageBase(pagePath, enrich, rel, tplOf, keep) {
   if (html != null && emptyBlock(html, "plan") === emptyBlock(tpl, "plan")) return { html, rerendered: false };
   if (html != null && /<meta name="template-divergence"/.test(html)) { enrich.push(`${rel} declares a divergence from the template: not re-rendered`); return { html, rerendered: false }; }
   if (!dev.verified(tplPath).ok) {
-    const inSkill = !path.relative(dev.SKILL, tplPath).startsWith(".."), tplRel = path.relative(inSkill ? dev.SKILL : (ROOT || path.dirname(tplPath)), tplPath).split(path.sep).join("/");
+    const inSkill = dev.skillRel(tplPath) != null, tplRel = inSkill ? dev.skillRel(tplPath) : path.relative(ROOT || path.dirname(tplPath), tplPath).split(path.sep).join("/");
     if (html != null) { WARNINGS.push(`TEMPLATE NOT VERIFIED: the template ${tplRel} changed since it was verified: ${rel} keeps its page, and the board's first event after the template is verified re-renders it (plan/RULES.md §4, "Every event re-renders the board onto the current template")`); return { html, rerendered: false }; }
     const H = require(path.resolve(__dirname, "..", "..", "system", "scripts", "history.js")), V = H.verifiedVersion(tplPath, { noRebuild: true });
     if (V.html == null) refuse(`${rel} has no board and the template is not verified: the template ${tplRel} changed since it was verified, and its last verified version cannot be read here, where an event reads no network (${V.why})`);
