@@ -27,7 +27,8 @@ $Folders = 'agents', 'skills', 'hooks', 'shared', 'general', 'nomenclature', 'to
   'admin-team\desk', 'admin-team\archivist', 'admin-team\confidence', 'admin-team\graphify'
 $Files = 'CLAUDE.md', 'settings.json', 'rule-index.md', 'admin-team\settings.json',
   'admin-team\launch.cmd', 'admin-team\predicted-issues.md', 'admin-team\rule-files.json',
-  'admin-team\export-questions.js'
+  'admin-team\export-questions.js', 'admin-team\agenda.js', 'admin-team\repeats.js',
+  'admin-team\test\agenda.test.js', 'admin-team\test\repeats.test.js'
 
 function Say($t) { Write-Output $t }
 function IsLink($p) { $i = Get-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; [bool]($i -and ($i.Attributes -band [IO.FileAttributes]::ReparsePoint)) }
@@ -92,6 +93,7 @@ try {
   }
   foreach ($f in $copies) {
     $target = Join-Path $Claude $f
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $Checkout $f) -Destination $target
     $made.Add($target)
     Say "copied $f"

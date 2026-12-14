@@ -377,10 +377,37 @@ const row = id => rows12.find(x => x.id === id);
 ok(evaluableOf(row('q-1')) && evaluableOf(row('q-6')) && !evaluableOf(row('q-4')) && !evaluableOf(row('q-5')),
   'evaluable: a recommended option and a proposal are; the record that none was given and no recommendation are not');
 
+// --- category, and the recheck's batches over the open questions -----------------
+r = run(['validate', '--log', write('category.jsonl', [q('q-1', { category: 'console' }), q('q-2', { category: ' ' }), q('q-3', { category: 7 })])]);
+ok(r.code === 1 && /FINDINGS: 2/.test(r.out) && /line 2: category names none/.test(r.out) && /line 3: category names none/.test(r.out) && !/line 1:/.test(r.out),
+  'validate: a category, where a line has it, is a name');
+const { order: orderOf, groupsOf, recheckBatchesOf } = require(script);
+const held = (kind, ref) => [{ kind, ref, requester: null }];
+const batchRows = [
+  q('q-1', { ts: at0(1), blocks: held('lane', 'x') }),
+  q('q-2', { ts: at0(2), blocks: held('lane', 'y') }),
+  q('q-3', { ts: at0(3), blocks: held('lane', 'x') }),
+  q('q-4', { ts: at0(4) }),
+  q('q-5', { ts: at0(5), blockedBy: ['q-2'] }),
+  q('q-6', { ts: at0(6), blockedBy: ['q-4'] }),
+];
+function at0(n) { return `2026-11-13T00:0${n}:00Z`; }
+const bq = orderOf(batchRows).queue;
+const ids = list => list.map(x => x.id).join(' ');
+ok(ids(groupsOf(bq).get(bq.find(x => x.id === 'q-1'))) === 'q-1 q-3' && ids(groupsOf(bq).get(bq.find(x => x.id === 'q-5'))) === 'q-2 q-5',
+  'groupsOf: one item held, or a blockedBy, links two questions');
+ok(recheckBatchesOf(bq).map(ids).join(' | ') === 'q-1 | q-3 | q-2 q-5 | q-4 q-6',
+  'recheckBatchesOf: the head alone, the rest of its group, each other group, then those that hold nothing');
+ok(recheckBatchesOf([]).length === 0, 'recheckBatchesOf: no open question, no batch');
+
 // --- readiness: the four states and what the window wants ------------------------
 const evaluateJs = path.resolve(process.argv.includes('--evaluate') ? process.argv[process.argv.indexOf('--evaluate') + 1]
   : path.join(__dirname, '..', '..', 'confidence', 'evaluate.js'));
+// The console agenda's script, which gives readiness its window: --agenda, default the live one.
+const agendaJs = path.resolve(process.argv.includes('--agenda') ? process.argv[process.argv.indexOf('--agenda') + 1]
+  : path.join(require('os').homedir(), '.claude', 'admin-team', 'agenda.js'));
 if (!fs.existsSync(evaluateJs)) console.log(`skip readiness: no evaluate.js at ${evaluateJs}`);
+else if (!fs.existsSync(agendaJs)) console.log(`skip readiness: no agenda.js at ${agendaJs}`);
 else {
   const work = path.join(dir, 'work'); fs.mkdirSync(work, { recursive: true });
   const ctx = path.join(dir, 'ctx.txt').replace(/\\/g, '/'); fs.writeFileSync(ctx, 'one\ntwo\nthree\n');
@@ -401,44 +428,53 @@ else {
     line('q-4/confidence', { input: dry.fingerprint }),
     line('q-9/confidence', { input: '0'.repeat(64), sent: [{ item: `${ctx}:1-2`, sha256: '0'.repeat(64), as: 'whole' }] }),
     { ts: '2026-11-20T00:00:00Z', event: 'user-decision', id: 'q-10', words: 'w' },
+    // the agenda last put its step 1: it is at step 2, and its window evaluates step 2 and preps step 3
+    { ts: '2026-11-20T00:01:00Z', event: 'question-asked', id: 'x/put-1', step: 1 },
   ]);
+  // the user's queue: one open hook, assessed, whose questions are step 3's
+  fs.writeFileSync(path.join(dir, 'hooks.jsonl'), JSON.stringify({ id: 'hook-1', queue: '1', status: 'open', assessment: [{ by: 'presenter', state: 'answered' }] }) + '\n');
+  const onHook = { kind: 'hook', ref: 'hook-1' };
   const logR = write('readiness.jsonl', [
     q('q-1', { ts: at(1), recommendation: rec }),
     q('q-2', { ts: at(2), recommendation: rec, checked: holds }),
     q('q-3', { ts: at(3), recommendation: rec, checked: holds }),
     q('q-4', { ts: at(4), recommendation: rec, checked: holds }),
     q('q-9', { ts: at(5), recommendation: rec, checked: holds }),
-    q('q-5', { ts: at(6), recommendation: rec, checked: { ...holds, result: 'changed' } }),
-    q('q-6', { ts: at(7), recommendation: none, checked: holds }),
-    q('q-7', { ts: at(8), recommendation: rec, checked: holds,
+    q('q-5', { ts: at(6), about: onHook, recommendation: rec, checked: { ...holds, result: 'changed' } }),
+    q('q-6', { ts: at(7), about: onHook, recommendation: none, checked: holds }),
+    q('q-7', { ts: at(8), about: onHook, recommendation: rec, checked: holds,
       premises: [{ fact: 'ctx says absent', source: 'ctx', check: { type: 'file-contains', path: ctx, text: 'absent' }, as: true }] }),
-    q('q-8', { ts: at(9), recommendation: rec, checked: holds }),
-    q('q-10', { ts: at(10), recommendation: rec, checked: holds }),
+    q('q-8', { ts: at(9), about: onHook, recommendation: rec, checked: holds }),
+    q('q-10', { ts: at(10), about: onHook, recommendation: rec, checked: holds }),
     q('q-11', { ts: at(11), recommendation: rec, checked: holds }),
     q('q-12', { ts: at(12), recommendation: { ...rec, by: null }, by: 'presenter', checked: holds }),
   ]);
-  r = run(['readiness', '--log', logR, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--json']);
+  r = run(['readiness', '--log', logR, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
   const got = JSON.parse(r.out);
   const of = id => got.find(x => x.id === id) || {};
   const is = (id, state, next) => of(id).state === state && of(id).next === next;
   ok(r.code === 1 && got.map(x => x.id).join(' ') === 'q-1 q-2 q-3 q-4 q-9 q-5 q-6 q-7 q-8 q-10 q-11 q-12', 'readiness: every open question, in blocking order, exit 1 when the window wants something');
   ok(is('q-1', 'unchecked', 'recheck') && of('q-1').why[0] === 'never checked', 'readiness: never checked is unchecked, to recheck');
   ok(is('q-2', 'valid', 'prep'), 'readiness: valid with no input, to prep');
-  ok(is('q-3', 'context-prepped', 'evaluate') && /not evaluated/.test(of('q-3').why[0]), 'readiness: an input in the first five, not evaluated, to evaluate');
+  ok(is('q-3', 'context-prepped', 'evaluate') && /not evaluated/.test(of('q-3').why[0]), 'readiness: an input wanted evaluated (the next step), not evaluated, to evaluate');
   ok(is('q-4', 'evaluated', null) && of('q-4').evaluation[0] === 'q-4/confidence', 'readiness: a fresh evaluation is evaluated');
   ok(is('q-9', 'context-prepped', 'fix') && of('q-9').changed[0] === `${ctx}:1-2` && of('q-9').to === 'coordinator', 'readiness: a stale evaluation with a line reference changed, to fix, by its poser');
   ok(is('q-5', 'valid', 'prep'), 'readiness: a last check that changed it in place, nothing moved since, valid');
   ok(is('q-6', 'valid', null) && /no recommendation/.test(of('q-6').why[0]), 'readiness: the record that no recommendation was given, valid is its last state');
   ok(is('q-7', 'unchecked', 'recheck') && /premise reads otherwise/.test(of('q-7').why[0]), 'readiness: a premise reading otherwise drops it to unchecked');
-  ok(is('q-8', 'context-prepped', null) && of('q-8').wants === 'context-prepped', 'readiness: places six to ten want no evaluation');
+  ok(is('q-8', 'context-prepped', null) && of('q-8').wants === 'context-prepped', 'readiness: the step after the next wants no evaluation');
+  ok(['q-1', 'q-2', 'q-3', 'q-4', 'q-9'].every(id => of(id).step === 2 && of(id).wants === 'evaluated')
+    && ['q-5', 'q-6', 'q-7', 'q-8', 'q-10'].every(id => of(id).step === 3 && of(id).wants === 'context-prepped')
+    && of('q-11').step === null && of('q-1').head && !of('q-4').head,
+  'readiness: the window is the agenda\'s next step with questions, evaluated, and the one after it, prepped; each names its step');
   ok(is('q-10', 'unchecked', 'recheck') && /may answer it/.test(of('q-10').why[0]), 'readiness: an event since the check that may answer it drops it to unchecked');
-  ok(is('q-11', 'valid', null) && /malformed/.test(of('q-11').why[0]) && of('q-11').wants === null, 'readiness: a malformed input is no input; past ten nothing is wanted');
+  ok(is('q-11', 'valid', null) && /malformed/.test(of('q-11').why[0]) && of('q-11').wants === null, 'readiness: a malformed input is no input; outside the window nothing is wanted');
   ok(of('q-12').poser === 'presenter' && of('q-12').recommender === null && of('q-2').recommender === 'direction-manager'
   && of('q-2').to === 'coordinator' && of('q-1').to === 'archivist' && of('q-3').to === 'coordinator', 'readiness: the prep goes to the poser, the question\'s by; the recommender is the recommendation\'s by');
-ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first ready question tied with it is named meanwhile');
+ok(of('q-1').meanwhile === 'q-4', 'readiness: the agenda\'s next question not ready, the first ready question of its step tied with it is named meanwhile');
   r = run(['readiness', '--log', logR, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs]);
-  ok(/^4\. q-4 evaluated$/m.test(r.out) && /window: 3 to recheck, 2 to prep, 1 to evaluate, 1 to fix/.test(r.out)
-  && /head not ready: meanwhile q-4/.test(r.out), 'readiness: the text form');
+  ok(/^4\. q-4 \[step 2\] evaluated$/m.test(r.out) && /^12\. q-12 valid/m.test(r.out) && /window: 3 to recheck, 2 to prep, 1 to evaluate, 1 to fix/.test(r.out)
+  && /next question q-1 not ready: meanwhile q-4/.test(r.out), 'readiness: the text form');
   const calm = write('readiness-calm.jsonl', [q('q-4', { recommendation: rec, checked: holds }), q('q-6', { recommendation: none, checked: holds })]);
   r = run(['readiness', '--log', calm, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs]);
   ok(r.code === 0 && /window: as it wants/.test(r.out), 'readiness: exit 0 when the window is as it wants');
@@ -446,7 +482,7 @@ ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first read
   // A head that holds up a step keeps its turn: nothing is put meanwhile.
   const holding = write('readiness-holding.jsonl', [q('q-1', { urgency: 'blocking', blocks: [{ kind: 'lane', ref: 'direction', requester: null }], recommendation: rec }),
     q('q-4', { recommendation: rec, checked: holds })]);
-  r = run(['readiness', '--log', holding, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--json']);
+  r = run(['readiness', '--log', holding, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
   ok(JSON.parse(r.out)[0].meanwhile === null, 'readiness: a head that holds up a step keeps its turn; nothing tied with it');
 
   // A question changed in place: read by its premises as the change left them; its input counts
@@ -467,7 +503,7 @@ ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first read
   const checkC = JSON.parse(r.out);
   ok(!checkC.find(x => x.id === 'q-20').changed && checkC.find(x => x.id === 'q-22').changed,
     'check: a question changed in place is read by its own premises');
-  r = run(['readiness', '--log', logC, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--json']);
+  r = run(['readiness', '--log', logC, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
   const gotC = JSON.parse(r.out); const ofC = id => gotC.find(x => x.id === id);
   ok(ofC('q-20').state === 'context-prepped' && ofC('q-20').next === 'evaluate', 'readiness: changed in place, its input recording that change, context-prepped');
   ok(ofC('q-21').state === 'valid' && ofC('q-21').next === 'prep' && /written from changed 2026-11-14T00:00:00Z, the question's is 2999/.test(ofC('q-21').why[0]),
@@ -488,7 +524,7 @@ ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first read
   fs.writeFileSync(rules, JSON.stringify({ roots: { G: { main: 'CLAUDE.md', files: { 'agents/rule.md': {} }, listed: {} } } }));
   putInput('q-30', input('q-30', [`${ruleFile}:2-3`])); putInput('q-31', input('q-31', [`${plainFile}:2-3`])); putInput('q-32', input('q-32', [`${ruleFile}#Rule`]));
   const logRule = write('rule-lines.jsonl', ['q-30', 'q-31', 'q-32'].map((id, k) => q(id, { ts: at(k + 1), recommendation: rec, checked: holds })));
-  r = run(['readiness', '--log', logRule, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--rules', rules, '--claude', claude, '--json']);
+  r = run(['readiness', '--log', logRule, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--rules', rules, '--claude', claude, '--json']);
   const gotRule = JSON.parse(r.out); const ofRule = id => gotRule.find(x => x.id === id);
   ok(ofRule('q-30').next === 'fix' && ofRule('q-30').ruleLines[0] === `${ruleFile}:2-3` && /names rule text by line/.test(ofRule('q-30').why.join(' ')),
     'readiness: an input naming a rule file by line, to fix');
@@ -501,7 +537,7 @@ ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first read
     q('q-42', { ts: at(3), recommendation: none, checked: holds }),
     q('q-43', { ts: at(4), recommendation: null }),
   ]);
-  r = run(['readiness', '--log', logF, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--json']);
+  r = run(['readiness', '--log', logF, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
   const gotF = JSON.parse(r.out); const ofF = id => gotF.find(x => x.id === id);
   ok(ofF('q-40').next === 'complete' && ofF('q-40').to === 'archivist' && /no recommendation, and no record/.test(ofF('q-40').lacks[0]),
     'readiness: one that cannot be answered as written, to complete, by the Archivist first');
@@ -509,15 +545,40 @@ ok(of('q-1').meanwhile === 'q-4', 'readiness: the head not ready, the first read
   ok(ofF('q-43').next === 'recheck', 'readiness: never checked, to recheck first, which completes it');
   ok(ofF('q-42').next === null && !ofF('q-42').lacks.length && ofF('q-40').meanwhile === 'q-42', 'readiness: the record that none was given is complete, and may be put meanwhile');
   r = run(['readiness', '--log', logF, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs]);
-  ok(/^1\. q-40 valid, next: complete \(to archivist\)/m.test(r.out) && /cannot be answered as written: no recommendation/.test(r.out), 'readiness: the text form of complete');
-  // Past the first ten nothing is wanted, but an incomplete question is never put meanwhile.
-  const fillers = Array.from({ length: 10 }, (_, k) => q(`q-${81 + k}`, { ts: at(11 + k) }));
-  const logM = write('readiness-meanwhile.jsonl', [q('q-80', { ts: at(10) }), ...fillers,
+  ok(/^1\. q-40 \[step 2\] valid, next: complete \(to archivist\)/m.test(r.out) && /cannot be answered as written: no recommendation/.test(r.out), 'readiness: the text form of complete');
+  // An incomplete question is never put meanwhile, and the meanwhile question is of the next question's step.
+  const logM = write('readiness-meanwhile.jsonl', [q('q-80', { ts: at(10) }), q('q-81', { ts: at(11) }),
     q('q-91', { ts: at(30), recommendation: none, checked: { ...holds, result: 'incomplete', note: 'its first line is a heading' } }),
     q('q-92', { ts: at(31), recommendation: none, checked: holds })]);
-  r = run(['readiness', '--log', logM, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--json']);
+  r = run(['readiness', '--log', logM, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
   const gotM = JSON.parse(r.out);
-  ok(gotM[0].meanwhile === 'q-92' && gotM.find(x => x.id === 'q-91').next === null, 'readiness: an incomplete question past the first ten is never the meanwhile question');
+  ok(gotM[0].meanwhile === 'q-92' && gotM.find(x => x.id === 'q-91').next === 'complete', 'readiness: an incomplete question of the step is never the meanwhile question');
+  const fillers = Array.from({ length: 5 }, (_, k) => q(`q-${81 + k}`, { ts: at(11 + k) }));
+  const logM2 = write('readiness-meanwhile-2.jsonl', [q('q-80', { ts: at(10) }), ...fillers, q('q-92', { ts: at(31), recommendation: none, checked: holds })]);
+  r = run(['readiness', '--log', logM2, '--ledger', ledgerR, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
+  const gotM2 = JSON.parse(r.out);
+  ok(gotM2[0].meanwhile === null && gotM2.find(x => x.id === 'q-92').step === null, 'readiness: a ready question outside the next question\'s step is not put meanwhile');
+
+  // The blocking questions are evaluated wherever they stand, and come before the agenda's steps; a featured
+  // category's first question is step 1.
+  const ledgerF = write('readiness-featured-ledger.jsonl', [
+    { ts: '2026-11-20T00:00:00Z', event: 'user-direction', id: 'x/feature', agenda: { featured: 'cat' } },
+    { ts: '2026-11-20T00:01:00Z', event: 'agenda-item', id: 'x/presenter', step: 6, kind: 'job-ask', member: 'presenter' },
+  ]);
+  const logB = write('readiness-blocking.jsonl', [
+    ...Array.from({ length: 7 }, (_, k) => q(`q-${100 + k}`, { ts: at(k + 1), recommendation: rec, checked: holds })),
+    q('q-110', { ts: at(20), recommendation: rec, checked: holds, category: 'cat' }),
+    q('q-111', { ts: at(21), recommendation: rec, checked: holds, category: 'cat' }),
+    q('q-120', { ts: at(30), urgency: 'blocking', pin: 'last', recommendation: rec, checked: holds }),
+  ]);
+  r = run(['readiness', '--log', logB, '--ledger', ledgerF, '--work', work, '--evaluate', evaluateJs, '--agenda', agendaJs, '--json']);
+  const gotB = JSON.parse(r.out); const ofB = id => gotB.find(x => x.id === id);
+  ok(ofB('q-120').step === 'blocking' && ofB('q-120').wants === 'evaluated' && ofB('q-120').head && ofB('q-120').place === 10,
+    'readiness: a blocking question is evaluated wherever it stands in the blocking order, and is the next question');
+  ok(ofB('q-110').step === 1 && ofB('q-110').wants === 'evaluated' && ofB('q-111').step === null && ofB('q-111').wants === null,
+    'readiness: after step 6, step 1 is the featured category\'s first open question, evaluated');
+  ok(['q-100', 'q-101', 'q-102', 'q-103', 'q-104'].every(id => ofB(id).step === 2 && ofB(id).wants === 'context-prepped')
+    && ofB('q-105').wants === null, 'readiness: step 2 after it, its five prepped, the sixth outside the window');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

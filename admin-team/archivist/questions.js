@@ -16,14 +16,16 @@
 //                                                        it has none, is well formed, `changed`,
 //                                                        where a line has it, is null or a time,
 //                                                        `addedRecommendations`, where a line has it,
-//                                                        is a list of {option, why, by}, and `byDesign`,
-//                                                        where a line has it, gives a reason; a warning
-//                                                        for each open question that cannot be answered
-//                                                        as written
+//                                                        is a list of {option, why, by}, `byDesign`,
+//                                                        where a line has it, gives a reason, and
+//                                                        `category`, where a line has it, is a name; a
+//                                                        warning for each open question that cannot be
+//                                                        answered as written
 //   node questions.js readiness [--log <path>] [--ledger <path>] [--work <dir>] [--evaluate <path>]
-//                              [--rules <path>] [--claude <dir>] [--policies <dir>] [--json]
+//                              [--rules <path>] [--claude <dir>] [--policies <dir>] [--agenda <path>] [--json]
 //                                                        each open question's readiness, in blocking order,
-//                                                        with its place and what the window wants next
+//                                                        with its place, its step in the console agenda and
+//                                                        what the window wants next
 //
 // The record, the blocking order and the readiness are defined in the
 // Archivist's brief (its section The questions). Paths default to
@@ -55,9 +57,16 @@
 //                    evaluate.js, default ../confidence/evaluate.js beside this folder)
 // A question with no recommendation, or with options and the record that none
 // was given, has nothing to evaluate: valid is its last state.
-// The window wants the first five places evaluated and the next five
-// context-prepped, each answerable as written; `next`, for a question in the
-// first ten that is short of it, with `to`, whom it goes to:
+// The window is the console agenda's (the team's brief, The window), as
+// agenda.js `windowOf` gives it from the log, the ledger and the hooks
+// (hooks.jsonl beside the log; --agenda names agenda.js, default
+// ~/.claude/admin-team/agenda.js): every open blocking question and the questions
+// of the agenda's next step that has questions want to be evaluated, the
+// questions of the step after it that has questions to be context-prepped,
+// each answerable as written, and `step` names where the agenda puts each
+// question of its cycle (`blocking`, 1, 2 or 3; null for the rest). `next`, for
+// a question in the window that is short of what it wants, with `to`, whom it
+// goes to:
 //   recheck   unchecked (the archivist)
 //   complete  it cannot be answered as written (the archivist; once its last
 //             check reads incomplete, the member that posed it, `by`)
@@ -66,19 +75,21 @@
 //             registers list (--rules, G's, default ~/.claude/admin-team/rule-files.json,
 //             read under --claude, default ~/.claude, and under the organization
 //             checkout's claude/; and S, P and D's, the checkout's own
-//             rule-files.json; --policies, default $SPARTAN_ORG_POLICIES); or, in the
-//             first five, its evaluation is stale with a line reference among what
-//             changed (the member that posed it)
-//   evaluate  in the first five, its evaluation missing or stale otherwise (the
+//             rule-files.json; --policies, default $SPARTAN_ORG_POLICIES); or,
+//             wanted evaluated, its evaluation is stale with a line reference
+//             among what changed (the member that posed it)
+//   evaluate  wanted evaluated, its evaluation missing or stale otherwise (the
 //             coordinator)
 // Each question names its poser and its recommender (the recommendation's `by`). When
-// the head question wants something, `meanwhile` names the first question tied
-// with it in the blocking order (the same pin and urgency, neither holding
-// anything up) that is ready, answerable as written and evaluated or with
-// nothing to evaluate, and waits behind no open question; else null.
+// the agenda's next question (the window's `head`, marked `head`) wants something,
+// `meanwhile` names the first question of its step, or of the blocking
+// questions, tied with it in the blocking order (the same pin and urgency,
+// neither holding anything up) that is ready, answerable as written and
+// evaluated or with nothing to evaluate, and waits behind no open question;
+// else null.
 // Exit codes: 0 clean, 1 findings (an invalid line, a cycle, a dangling
 // `blockedBy`, a premise that reads otherwise, for `check` a question that
-// cannot be answered as written, for readiness a question in the first ten that
+// cannot be answered as written, for readiness a question in the window that
 // wants something), 2 usage or read error.
 
 'use strict';
@@ -377,6 +388,57 @@ function order(rows) {
   return { queue: out, cycles, dangling };
 }
 
+// The items a question holds, each as one text: the `kind` and `ref` of every entry of its `blocks`.
+function heldItems(q) {
+  return (Array.isArray(q.blocks) ? q.blocks : [])
+    .filter(block => block !== null && typeof block === 'object')
+    .map(block => JSON.stringify([block.kind, block.ref]));
+}
+
+// The group of each open question (the brief's recheck, a group): a Map from each entry of `queue` to the entries
+// linked with it, itself among them, in the order `queue` gives. Two questions are linked when they hold the same item
+// or the `blockedBy` of one names the other, and a group takes in every question linked to one of its own so; a
+// question linked to none is alone.
+function groupsOf(queue) {
+  // the place in `queue` of the question that stands for the group of the one at each place: at first itself
+  const lead = queue.map((q, place) => place);
+  const leadOf = place => { let at = place; while (lead[at] !== at) at = lead[at]; return at; };
+  const join = (a, b) => { const one = leadOf(a); const other = leadOf(b); lead[Math.max(one, other)] = Math.min(one, other); };
+  const placeOf = new Map(queue.map((q, place) => [q.id, place]));
+  const holder = new Map();
+  queue.forEach((q, place) => {
+    for (const item of heldItems(q)) {
+      if (holder.has(item)) join(holder.get(item), place);
+      else holder.set(item, place);
+    }
+    for (const id of Array.isArray(q.blockedBy) ? q.blockedBy : []) if (placeOf.has(id)) join(placeOf.get(id), place);
+  });
+  const members = new Map();
+  queue.forEach((q, place) => {
+    const first = leadOf(place);
+    if (!members.has(first)) members.set(first, []);
+    members.get(first).push(q);
+  });
+  return new Map(queue.map((q, place) => [q, members.get(leadOf(place))]));
+}
+
+// The batches of the brief's recheck, formed over `queue` (open questions in blocking order) as they stand: the head
+// question alone; the rest of its group; each other group, in the blocking order of its first question; the questions
+// that hold nothing, those left. Linked questions none of which holds anything are no group. Each batch is a list of
+// questions in the blocking order; a batch with none is left out.
+function recheckBatchesOf(queue) {
+  if (!queue.length) return [];
+  const groups = groupsOf(queue);
+  const isGroup = members => members.some(q => heldItems(q).length > 0);
+  const used = new Set();
+  const take = list => { const out = list.filter(q => !used.has(q)); out.forEach(q => used.add(q)); return out; };
+  const batches = [take([queue[0]])];
+  if (isGroup(groups.get(queue[0]))) batches.push(take(groups.get(queue[0])));
+  for (const q of queue) if (!used.has(q) && isGroup(groups.get(q))) batches.push(take(groups.get(q)));
+  batches.push(take(queue));
+  return batches.filter(b => b.length);
+}
+
 function sha256(p) { return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'); }
 
 // Reads one premise again. Returns { now, holds } or { now: null, holds: null } for a judgement.
@@ -431,9 +493,6 @@ function check(q, ledger) {
   return { id: q.id, mayAnswer, ended, premises, changed: premises.some(p => p.holds === false), lacks: incompleteWhy(q) };
 }
 
-// The window: the first five places evaluated, the next five context-prepped.
-const EVALUATED_PLACES = 5;
-const PREPPED_PLACES = 10;
 // A context item named by a file and a line or lines, as the evaluation tool reads them.
 const LINE_REF = /^(?!R-|ledger:|git:|q-|hook-)(.+?):(\d+)(?:-(\d+))?$/;
 
@@ -500,20 +559,35 @@ function tied(a, b) {
   return pinRank(a) === pinRank(b) && a.urgency === b.urgency && !(a.blocks || []).length && !(b.blocks || []).length;
 }
 
+// The console agenda's window over the log's rows, as agenda.js (o.agenda, default ~/.claude/admin-team/agenda.js,
+// a real file there while this folder is a junction) gives it from the ledger and the hooks (o.hooks, default
+// hooks.jsonl in o.teamDir). It is loaded only here, when no window is given: agenda.js reads this script.
+function windowFor(rows, ledger, o) {
+  const agenda = require(o.agenda || path.join(os.homedir(), '.claude', 'admin-team', 'agenda.js'));
+  const hooks = agenda.readJsonl(o.hooks || path.join(o.teamDir, 'hooks.jsonl'));
+  return agenda.windowOf(agenda.agendaOf({ rows, events: ledger, hooks }));
+}
+
 // Each open question's readiness, in blocking order. o: work (folder of inputs), evaluate (path of
 // evaluate.js), ledgerPath, teamDir, rules (G's register), claude (the Claude Code folder), policies
-// (the organization checkout, or null), home.
+// (the organization checkout, or null), home, and window, the console agenda's ({evaluated, prepped,
+// stepOf, head}, ids; agenda.js windowOf), else read with windowFor.
 function readiness(rows, ledger, o) {
   const { queue } = order(rows);
+  const win = o.window || windowFor(rows, ledger, o);
+  const evaluated = new Set(win.evaluated || []);
+  const prepped = new Set(win.prepped || []);
+  const stepOf = win.stepOf instanceof Map ? win.stepOf : new Map(Object.entries(win.stepOf || {}));
   let E = null;
   const tool = () => { E = E || require(o.evaluate); return E; };
   let rules = null;
   const isRule = file => { rules = rules || ruleFiles(o); return rules.has(norm(file)); };
   const list = queue.map((q, i) => {
     const place = i + 1;
-    const wants = place <= EVALUATED_PLACES ? 'evaluated' : place <= PREPPED_PLACES ? 'context-prepped' : null;
+    const wants = evaluated.has(q.id) ? 'evaluated' : prepped.has(q.id) ? 'context-prepped' : null;
+    const step = stepOf.has(q.id) ? stepOf.get(q.id) : null;
     const recommender = (q.recommendation && q.recommendation.by) || null;
-    const r = { place, id: q.id, state: null, wants, next: null, to: null, poser: q.by || null, recommender,
+    const r = { place, id: q.id, step, head: q.id === win.head, state: null, wants, next: null, to: null, poser: q.by || null, recommender,
       why: uncheckedWhy(q, ledger), lacks: incompleteWhy(q), input: null, evaluation: null, changed: [], ruleLines: [], meanwhile: null };
     const evaluable = evaluableOf(q);
     if (r.why.length) r.state = 'unchecked';
@@ -552,27 +626,29 @@ function readiness(rows, ledger, o) {
         }
       }
     }
-    if (place <= PREPPED_PLACES) {
+    if (wants) {
       const drifted = r.changed.some(c => LINE_REF.test(c));
       if (r.state === 'unchecked') r.next = 'recheck';
       else if (r.lacks.length) r.next = 'complete';
       else if (r.state === 'valid' && evaluable) r.next = 'prep';
       else if (r.ruleLines.length) r.next = 'fix';
-      else if (r.state === 'context-prepped' && place <= EVALUATED_PLACES) r.next = drifted ? 'fix' : 'evaluate';
+      else if (r.state === 'context-prepped' && wants === 'evaluated') r.next = drifted ? 'fix' : 'evaluate';
       // Completing goes to the Archivist, and once its last check found the question incomplete, to its poser.
       const completer = q.checked && q.checked.result === 'incomplete' ? r.poser : 'archivist';
       r.to = { recheck: 'archivist', complete: completer, prep: r.poser, fix: r.poser, evaluate: 'coordinator' }[r.next] || null;
     }
     return r;
   });
-  // The head not ready: a ready question tied with it in the blocking order, answerable as written and
-  // waiting behind no open question, may be put meanwhile.
-  const head = list[0];
+  // The agenda's next question not ready: a ready question of its step, or of the blocking questions, tied with it
+  // in the blocking order, answerable as written and waiting behind no open question, may be put meanwhile.
+  const at = list.findIndex(x => x.id === win.head);
+  const head = at < 0 ? null : list[at];
   if (head && head.next) {
     const open = new Set(queue.map(q => q.id));
     const ready = x => !x.lacks.length
       && (x.state === 'evaluated' || (x.state === 'valid' && !x.next && x.why[0] === 'no recommendation: nothing to evaluate'));
-    const found = list.slice(1).find((x, k) => ready(x) && tied(queue[0], queue[k + 1]) && !(queue[k + 1].blockedBy || []).some(d => open.has(d)));
+    const sameStep = x => x.step !== null && (x.step === head.step || x.step === 'blocking');
+    const found = list.find((x, k) => k !== at && sameStep(x) && ready(x) && tied(queue[at], queue[k]) && !(queue[k].blockedBy || []).some(d => open.has(d)));
     head.meanwhile = found ? found.id : null;
   }
   return list;
@@ -638,6 +714,7 @@ function main() {
         for (const why of noConfidenceProblems(rec)) problems.push({ line: q._line, why });
       }
       if ('byDesign' in q && !isText(q.byDesign)) problems.push({ line: q._line, why: 'byDesign gives no reason' });
+      if ('category' in q && !isText(q.category)) problems.push({ line: q._line, why: 'category names none' });
       if (q.status === 'open') for (const g of incompleteWhy(q)) warnings.push({ line: q._line, why: `${q.id} cannot be answered as written: ${g}` });
     }
     problems.forEach(p => console.log(`line ${p.line}: ${p.why}`));
@@ -689,12 +766,14 @@ function main() {
       rules: home(arg('--rules', path.join(teamDir, 'rule-files.json'))),
       claude: home(arg('--claude', undefined)),
       policies: home(arg('--policies', undefined)),
+      agenda: home(arg('--agenda', undefined)),
     });
     if (asJson) console.log(JSON.stringify(list));
     else {
       for (const r of list) {
         const also = r.next === 'prep' && r.recommender && r.recommender !== r.poser ? `; would change it: ${r.recommender}` : '';
-        const head = `${r.place}. ${r.id} ${r.state}${r.next ? `, next: ${r.next} (to ${r.to || 'no one named'}${also})` : ''}`;
+        const step = r.step === null ? '' : r.step === 'blocking' ? ' [blocking]' : ` [step ${r.step}]`;
+        const head = `${r.place}. ${r.id}${step} ${r.state}${r.next ? `, next: ${r.next} (to ${r.to || 'no one named'}${also})` : ''}`;
         console.log(!r.why.length ? head : `${head}: ${r.why.join('; ')}`);
         if (r.changed.length) console.log(`   changed: ${r.changed.join(', ')}`);
         if (r.lacks.length) console.log(`   cannot be answered as written: ${r.lacks.join('; ')}`);
@@ -703,15 +782,17 @@ function main() {
       list.filter(r => r.next).forEach(r => { wanted[r.next] = (wanted[r.next] || 0) + 1; });
       const said = Object.entries(wanted).map(([k, n]) => `${n} to ${k}`).join(', ');
       console.log(list.length ? `window: ${said || 'as it wants'}` : 'no open questions');
-      if (list.length && list[0].next) console.log(`head not ready: meanwhile ${list[0].meanwhile || 'none tied and ready'}`);
+      const h = list.find(r => r.head);
+      if (h && h.next) console.log(`next question ${h.id} not ready: meanwhile ${h.meanwhile || 'none tied and ready'}`);
     }
     return list.some(r => r.next) ? 1 : 0;
   }
-  console.error('usage: questions.js queue|waiting|check|stats|validate|readiness [--log <path>] [--ledger <path>] [--id q-<n>] [--work <dir>] [--evaluate <path>] [--rules <path>] [--claude <dir>] [--policies <dir>] [--json]');
+  console.error('usage: questions.js queue|waiting|check|stats|validate|readiness [--log <path>] [--ledger <path>] [--id q-<n>] [--work <dir>] [--evaluate <path>] [--rules <path>] [--claude <dir>] [--policies <dir>] [--agenda <path>] [--json]');
   return 2;
 }
 
+// exported before main runs: readiness loads agenda.js, which reads this script's exports
+module.exports = { readLog, groupsOf, recheckBatchesOf, windowFor, order, compare, check, readPremise, readLedger, readiness, readinessFor, uncheckedWhy, formGaps, incompleteWhy, evaluableOf, tied, ruleFiles, confidenceProblems, noConfidenceProblems, combinesProblems, letter };
 if (require.main === module) {
   try { process.exitCode = main(); } catch (e) { console.error(e.message); process.exitCode = 2; }
 }
-module.exports = { order, compare, check, readPremise, readLedger, readiness, readinessFor, uncheckedWhy, formGaps, incompleteWhy, evaluableOf, tied, ruleFiles, confidenceProblems, noConfidenceProblems, combinesProblems, letter };

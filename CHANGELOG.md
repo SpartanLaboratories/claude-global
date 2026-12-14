@@ -5,6 +5,35 @@ skill or a setting. Wording and formatting add no entry. Entries go under a head
 the day the change lands, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 groups; there is no version.
 
+## 2026-12-14
+
+### Added
+
+- The console agenda: the admin team puts what waits on the user in one repeating order. Every
+  blocking question comes first, as soon as it is ready; then one question of the featured
+  category, five backlogged questions, the head of the user's hook queue (its questions, or its
+  work started once it is decided), one task a script could do, and an ask for a job for the
+  direction manager and for the presenter when either has none. The user sets how many questions
+  are put at once (one, a batch or a number) and which category is featured, and stops and
+  resumes the agenda; a stop holds back only the agenda's own steps. `admin-team/agenda.js`
+  prints the agenda, and `admin-team/repeats.js` counts the repeated work the mechanization check
+  takes its task from (`agents/admin-team/GUIDANCE.md`, Questions, **The question quantity** and
+  **The console agenda**; `agents/admin-team/archivist.md`, The questions, `category`).
+- `desk.js enqueue --carries` names the change of the user's that a job carries out, which the
+  console agenda reads; `desk.js append` stamps each line it writes `via: "append"`, which
+  `repeats.js` counts; `desk.js state` prints the agenda's setting and next item.
+
+### Changed
+
+- The questions prepped and evaluated ahead follow the console agenda: every blocking question
+  and the questions of the agenda's next step that has questions are evaluated, and those of the
+  step after it prepped, in place of the first five and the next five places of the blocking
+  order. `questions.js readiness` names each question's step, and the questions pane shows the
+  readiness of the questions in that window (`agents/admin-team/GUIDANCE.md`, Questions,
+  **The window**; `agents/admin-team/archivist.md`, **Readiness**).
+- The questions are put in the agenda's order, as many at once as the user sets, in place of one
+  at a time in the blocking order (`agents/admin-team/GUIDANCE.md`, Questions).
+
 ## 2026-12-13
 
 ### Added
