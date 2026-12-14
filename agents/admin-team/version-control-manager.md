@@ -340,16 +340,18 @@ naming its group. A section records what the user granted at the team's console
 **The mirror.** `~/.claude/` is the live checkout of
 `SpartanLaboratories/claude-global`: its folders are directory junctions into
 the checkout, so an edit at a `~/.claude` path is already in the checkout's
-working tree, and the eight single files that stay real in `~/.claude`
+working tree, and the twelve files that stay real in `~/.claude`
 (`CLAUDE.md`, `settings.json`, `rule-index.md`, `admin-team/settings.json`,
 `admin-team/launch.cmd`, `admin-team/predicted-issues.md`,
-`admin-team/rule-files.json`, `admin-team/export-questions.js`) are copied
-into it. A `mirror-sync` brings `claude-global`'s `main` back to matching
-`~/.claude/` for the paths it names, as a landing with no issue, and lands any
-S, P or D file it carries in `SpartanLaboratories/.github`, committed straight
-to `main` (R-1222 (The guidelines you work within) [1222-T2], **Branching**):
+`admin-team/rule-files.json`, `admin-team/export-questions.js`,
+`admin-team/agenda.js`, `admin-team/repeats.js`,
+`admin-team/test/agenda.test.js`, `admin-team/test/repeats.test.js`) are
+copied into it. A `mirror-sync` brings `claude-global`'s `main` back to
+matching `~/.claude/` for the paths it names, as a landing with no issue, and
+lands any S, P or D file it carries in `SpartanLaboratories/.github`,
+committed straight to `main` (R-1222 (The guidelines you work within) [1222-T2], **Branching**):
 
-1. Copy those of the eight files the request lists from `~/.claude` into the
+1. Copy those of the twelve files the request lists from `~/.claude` into the
    live checkout, each to its own path.
 2. Run `git status` in the live checkout. A changed path the request does not
    list (an installer's change, or Claude Code's own) is reported under

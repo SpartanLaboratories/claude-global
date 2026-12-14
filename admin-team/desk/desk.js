@@ -91,22 +91,27 @@
 // Anyone's:
 //   node desk.js enqueue --lane <l> --action <a> [--member m] [--job id] [--after job,...] [--reads job] [--ahead]
 //                        [--github g] [--issue n] [--folder f] [--worktree w] [--main m] [--parent job] [--cluster c]
-//                        [--classed] [--brief - | --brief-file f]
+//                        [--carries id,...] [--classed] [--brief - | --brief-file f]
 //                                             a request of the team's own, in its lane (prints the job and START-NEEDED);
 //                                             --after only orders it (it runs however those jobs end; each job a request
 //                                             id, with or without its #n, or a fill's job, and one the ledger does not
 //                                             know is refused, as for place), --reads names the job whose outcome it
 //                                             reads (it is cancelled if that job does not complete); one of an action
 //                                             classed at the start waits in the Triage Officer's lane for its placing,
-//                                             unless --classed (placed already), and takes its --after and --reads there
+//                                             unless --classed (placed already), and takes its --after and --reads there;
+//                                             --carries names the change of the user's it carries out, written on its
+//                                             request line as `carries`: the ledger ids of the user's words, and a hook's
+//                                             id when it is a hook's work (the console agenda reads it, agenda.js)
 //   node desk.js raise <event> --github <g> --worktree <w> [...]   a step the team raises itself, recorded
 //   node desk.js lane --lane <l> --job <text> --state <s> [--detail <d>] | lane --lane <l> --clear
 //                                             a row set by hand (lane-set in the ledger), for a change the desk does not
 //                                             derive: for one of the team's lanes it stands until the lane's next job
 //                                             change; for any other lane until it is set again or cleared
 //   node desk.js lanes [--dry]                rebuilds lanes.json from the ledger and prints its rows (--dry: prints only)
-//   node desk.js append --json '<one event>' | append <file.json>   a ledger line (or an array), stamped now
-//   node desk.js state [--dry]                rebuilds state.json from the ledger and the Archivist's records
+//   node desk.js append --json '<one event>' | append <file.json>   a ledger line (or an array), stamped now and
+//                                             `via: "append"` (repeats.js counts the steps taken by hand by it)
+//   node desk.js state [--dry]                rebuilds state.json from the ledger and the Archivist's records, and
+//                                             prints the console agenda's setting and next item (agenda.js)
 //   node desk.js open [--list]                the open requests, read only: their count per state, the older ones (listed
 //                                             with --list) and the ledger lines skipped as malformed
 //   node desk.js fills                        the fills: queued, running, held with their causes; releases cleared holds
@@ -1410,7 +1415,8 @@ function enqueueOne(spec, D) {
   for (const k of Object.keys(q)) if (q[k] == null) delete q[k];
   if (spec.replaceQueued) replaceOlder({ id: spec.id, lane: spec.lane, action: spec.action }, D);
   emit(Object.assign({ type: 'request', id: spec.id, attempt: 1, from: 'admin-team', lane: spec.lane, member, after: spec.after && spec.after.length ? spec.after : undefined, ahead: spec.ahead || undefined,
-    holdLane: spec.holdLane || undefined, cluster: spec.cluster || undefined, parent: spec.parent || undefined, brief: spec.brief || undefined }, spec.part || {}, { request: q }));
+    holdLane: spec.holdLane || undefined, cluster: spec.cluster || undefined, parent: spec.parent || undefined, carries: spec.carries && spec.carries.length ? spec.carries : undefined,
+    brief: spec.brief || undefined }, spec.part || {}, { request: q }));
   emit({ type: 'state', id: spec.id, attempt: 1, state: 'queued', lane: spec.lane });
   const live = D.live.find(w => w.lane === spec.lane && w.member === member);
   if (!live) needed.add(`${spec.lane} (${member})`);
@@ -1719,7 +1725,9 @@ function nameStarts() {
 }
 // A request of the team's own: `desk.js enqueue`, the brief on stdin (--brief -) or from a file.
 function enqueue() {
-  if (!opts.lane || !opts.action) die('enqueue --lane <l> --action <a> [--member m] [--job id] [--after job,...] [--reads job] [--ahead] [--github g] [--issue n] [--folder f] [--worktree w] [--main m] [--parent job] [--cluster c] [--brief - | --brief-file f]');
+  if (!opts.lane || !opts.action) die('enqueue --lane <l> --action <a> [--member m] [--job id] [--after job,...] [--reads job] [--ahead] [--github g] [--issue n] [--folder f] [--worktree w] [--main m] [--parent job] [--cluster c] [--carries id,...] [--brief - | --brief-file f]');
+  if (opts.carries === true) die('enqueue --carries <id,...>: the ledger ids of the user\'s words it carries out, and a hook\'s id');
+  const carries = opts.carries ? [...new Set(String(opts.carries).split(',').map(x => x.trim()).filter(Boolean))] : [];
   const brief = opts.brief === '-' ? fs.readFileSync(0, 'utf8') : opts['brief-file'] ? fs.readFileSync(opts['brief-file'], 'utf8') : (typeof opts.brief === 'string' ? opts.brief : null);
   const id = opts.job || `admin-team/${safe(opts.lane).replace(/_+/g, '-')}/${safe(opts.action)}-${Date.now().toString(36)}`;
   let res, cres = null;
@@ -1737,11 +1745,12 @@ function enqueue() {
       const cid = classingId(id, 1);
       const q = Object.assign({ v: 1, id, attempt: 1, from: 'admin-team', action: opts.action }, request);
       for (const k of Object.keys(q)) if (q[k] == null) delete q[k];
-      waitForPlacing({ type: 'request', id, attempt: 1, from: 'admin-team', member: opts.member || undefined, ahead: opts.ahead || undefined, parent: opts.parent || undefined, brief: brief || undefined,
+      waitForPlacing({ type: 'request', id, attempt: 1, from: 'admin-team', member: opts.member || undefined, ahead: opts.ahead || undefined, parent: opts.parent || undefined,
+        carries: carries.length ? carries : undefined, brief: brief || undefined,
         cluster: opts.cluster && opts.cluster !== true ? opts.cluster : undefined, placeAfter: after.length ? after : undefined, placeReads: reads || undefined, request: q }, q, opts.lane, cid, 'compound', D);
       res = { id, lane: CONFIG.unroutedTo, member: 'waiting for its placing' }; cres = { id: cid, lane: CONFIG.unroutedTo, member: memberOf(CONFIG.unroutedTo, null) };
     } else {
-      res = enqueueOne({ id, lane: opts.lane, action: opts.action, member: opts.member || null, ahead: !!opts.ahead, parent: opts.parent || null, brief,
+      res = enqueueOne({ id, lane: opts.lane, action: opts.action, member: opts.member || null, ahead: !!opts.ahead, parent: opts.parent || null, brief, carries,
         cluster: opts.cluster && opts.cluster !== true ? opts.cluster : null, after, replaceQueued: !!opts.replace, request, part: reads ? { fromJob: reads } : undefined }, D);
     }
     flush();
@@ -2043,7 +2052,7 @@ function append() {
   let ev;
   if (opts.json) ev = JSON.parse(opts.json); else if (pos[1]) ev = JSON.parse(fs.readFileSync(pos[1], 'utf8')); else die('append --json \'<event>\' or append <file.json>');
   const list = Array.isArray(ev) ? ev : [ev];
-  withLock(() => { for (const e of list) { const { ts, ...rest } = e; emit(rest); } flush(); });   // the clock, never a typed time
+  withLock(() => { for (const e of list) { const { ts, ...rest } = e; emit(Object.assign(rest, { via: 'append' })); } flush(); });   // the clock, never a typed time
   say('appended ' + list.length);
 }
 // A step the team raises itself (landing, merge, landed, unit-landed, reseed, seed, state-boards, document-landing,
@@ -2229,6 +2238,14 @@ function state() {
   say('state.json: ' + Object.keys(s.desk.queues).length + ' lanes with a queue, ' + s.desk.workers.length + ' workers, ' + s.desk.fills.length + ' fills open, ' + s.desk.holds.length + ' boards held, ' + D.olderOpen.length + ' older open requests, ' + D.malformed.length + ' malformed ledger lines skipped');
   const theirs = base.olderOpenRequests && base.olderOpenRequests.count;
   if (theirs != null && theirs !== D.olderOpen.length) say('note state-rebuild.js counts ' + theirs + ' older open requests, the desk ' + D.olderOpen.length + ': they read the ledger differently');
+  // the console agenda's setting and next item, as agenda.js prints them (a real file in ~/.claude/admin-team)
+  const agendaJs = path.join(CLAUDE, 'admin-team', 'agenda.js');
+  if (fs.existsSync(agendaJs)) {
+    const r = cp.spawnSync('node', [agendaJs, '--team', TEAM], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const lines = String(r.stdout || '').split('\n').filter(l => l.trim());
+    if (r.status === 0 && lines.length) { say(lines[0]); say(lines[lines.length - 1]); }
+    else say('note agenda.js could not be read: ' + String(r.stderr || '').trim().slice(0, 200));
+  }
 }
 // The open requests, read only: their count per state, the older ones listed, and the ledger lines skipped.
 function openCmd() {

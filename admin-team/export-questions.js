@@ -59,8 +59,10 @@
 //     "readiness": "Unchecked", "Valid", "Context-Prepped" or "Evaluated",
 //                  its readiness as the Archivist's script reads it
 //                  (`readinessFor`, required from the same script as the
-//                  order, with --ledger and --work), on a question in the first
-//                  ten places of the blocking order; left out on the rest }
+//                  order, with --ledger and --work), on a question in the
+//                  console agenda's window, which the script reads with it
+//                  (the questions it wants evaluated or context-prepped);
+//                  left out on the rest }
 //
 // A question of several parts (its options each name the `part` they answer)
 // is written for the parts before the person now. Put one part at a time, they
@@ -166,7 +168,8 @@
 // open questions are in one group when their `blocks` name the same item (the
 // same `kind` and `ref`) or the `blockedBy` of one names the other, and a
 // group takes in every question linked to one of its own so; a question linked
-// to none is on its own. A question pinned last (`pin` is "last") is not
+// to none is on its own; the Archivist's script forms the groups (`groupsOf`,
+// required from the same script as the order). A question pinned last (`pin` is "last") is not
 // brought forward with its group: it is in the batch its own place in the
 // blocking order gives it.
 //
@@ -628,51 +631,14 @@ function questionOf(q) {
   return found
 }
 
-// The items a question holds, each as one text: the `kind` and `ref` of every
-// entry of its `blocks`.
-function heldItems(q) {
-  return (Array.isArray(q.blocks) ? q.blocks : [])
-    .filter((block) => block !== null && typeof block === 'object')
-    .map((block) => JSON.stringify([block.kind, block.ref]))
-}
-
 // The group of each open question: a Map from each entry of `queue` to the
-// entries of its group, itself among them, in the order `queue` gives. Two
-// questions are in one group when they hold the same item or the `blockedBy`
-// of one names the other, and a group takes in every question linked to one of
-// its own so; a question linked to none is a group of its own.
+// entries of its group, itself among them, in the order `queue` gives, as the
+// Archivist's script gives it (`groupsOf`, required from the same script as
+// the order): two questions are in one group when they hold the same item or
+// the `blockedBy` of one names the other, and a group takes in every question
+// linked to one of its own so; a question linked to none is a group of its own.
 function groupsOf(queue) {
-  // The place in `queue` of the question that stands for the group of the one
-  // at each place: at first itself
-  const lead = queue.map((q, place) => place)
-  const leadOf = (place) => {
-    let at = place
-    while (lead[at] !== at) at = lead[at]
-    return at
-  }
-  const join = (a, b) => {
-    const one = leadOf(a)
-    const other = leadOf(b)
-    lead[Math.max(one, other)] = Math.min(one, other)
-  }
-  const placeOf = new Map(queue.map((q, place) => [q.id, place]))
-  const holder = new Map()
-  queue.forEach((q, place) => {
-    for (const item of heldItems(q)) {
-      if (holder.has(item)) join(holder.get(item), place)
-      else holder.set(item, place)
-    }
-    for (const id of Array.isArray(q.blockedBy) ? q.blockedBy : []) {
-      if (placeOf.has(id)) join(placeOf.get(id), place)
-    }
-  })
-  const members = new Map()
-  queue.forEach((q, place) => {
-    const first = leadOf(place)
-    if (!members.has(first)) members.set(first, [])
-    members.get(first).push(q)
-  })
-  return new Map(queue.map((q, place) => [q, members.get(leadOf(place))]))
+  return require(orderPath).groupsOf(queue)
 }
 
 // The batch of each open question: a Map from each entry of `queue`, the open
@@ -737,11 +703,9 @@ function lacksTest(rows, script) {
 
 // The readiness words the pane draws, by the script's states
 const READINESS = { unchecked: 'Unchecked', valid: 'Valid', 'context-prepped': 'Context-Prepped', evaluated: 'Evaluated' }
-// How many places of the blocking order are given their readiness
-const READINESS_PLACES = 10
-
-// A Map from the id of each question in the first ten places to its
-// readiness word; or why it could not be read.
+// A Map from the id of each question in the console agenda's window (those
+// the script says it wants evaluated or context-prepped) to its readiness
+// word; or why it could not be read.
 function readinessStates(rows, script, given) {
   if (typeof script.readinessFor !== 'function') return { problem: 'the script exports no readinessFor()' }
   let list
@@ -750,7 +714,7 @@ function readinessStates(rows, script, given) {
   } catch (error) {
     return { problem: error.message }
   }
-  return { states: new Map(list.filter((r) => r.place <= READINESS_PLACES && READINESS[r.state] !== undefined).map((r) => [r.id, READINESS[r.state]])) }
+  return { states: new Map(list.filter((r) => r.wants != null && READINESS[r.state] !== undefined).map((r) => [r.id, READINESS[r.state]])) }
 }
 
 // The open questions whose confidence or "noConfidence" is malformed, in the

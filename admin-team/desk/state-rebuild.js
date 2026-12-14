@@ -5,7 +5,9 @@
 // as JSON; --team reads and writes another copy of the team's folder, as the desk's --team does)
 // What it derives: the requests in flight per lane, the grades, the pending corrections, the live worktrees,
 // the temporary-permission sections, the publishing budgets, the hooks' counts, the questions waiting on the user,
-// the running session's records. What it carries by hand: onResume (how the user wants things, the helper tools).
+// the console agenda (its question quantity, featured category, whether it runs and its last step, from the ledger,
+// as ../agenda.js reads them; the summary adds its next item), the running session's records. What it carries by
+// hand: onResume (how the user wants things, the helper tools).
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const LEDGER_READ = require(path.join(__dirname, 'ledger.js'));
 const dry = process.argv.includes('--dry') || process.argv.includes('--print');
@@ -66,6 +68,15 @@ const byPriority = {}; let openHooks = 0, unanswered = 0;
 for (const h of hooks) { if (h.status !== 'open' && h.status !== 'decided') continue; if (h.status === 'open') openHooks++; const p = h.priority == null ? 'none' : String(h.priority); byPriority[p] = (byPriority[p] || 0) + 1; const a = h.assessment; if (a && typeof a === 'object') for (const v of Object.values(a)) if (v && v.state === 'asked') unanswered++; }
 // questions waiting on the user, as the Archivist's script prints them
 let waiting = []; try { const out = cp.execFileSync('node', [path.join(team, 'archivist', 'questions.js'), 'waiting'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); waiting = JSON.parse(out).map(q => ({ id: q.id, lane: q.lane, urgency: q.urgency, text: String(q.text || '').slice(0, 160) })); } catch (e) { waiting = ['questions.js waiting failed: ' + String(e.message).slice(0, 200)]; }
+// the console agenda: its setting and last step from the ledger; its next item, for the summary, as agenda.js reads it
+// from the team's folder (agenda.js is a real file in ~/.claude/admin-team, beside this folder's junction)
+const agendaJs = path.join(home, '.claude', 'admin-team', 'agenda.js');
+let agenda = null, agendaNext = null;
+try {
+  const A = require(agendaJs); const s = A.settingOf(events); const p = A.positionOf(events);
+  agenda = { quantity: s.quantity, featured: s.featured, running: s.running, step: p ? p.step : null };
+  const a = A.agendaFor(team); agendaNext = a.stopped && !a.next ? 'stopped' : (a.stopped ? 'stopped; ' : '') + A.nextLine(a).replace(/^next: /, '');
+} catch (e) { agenda = agenda || { problem: 'agenda.js could not be read: ' + String(e.message).slice(0, 200) }; }
 const wtRoot = process.env.CLAUDE_WORKTREE_ROOT || 'C:/wt'; let wtFolders = []; try { wtFolders = fs.readdirSync(wtRoot); } catch (e) { }
 // temporary permissions
 const tpDir = path.join(team, 'temp-permissions'); const temp = {};
@@ -89,13 +100,14 @@ const state = {
   publisher: pub,
   hooks: { total: hooks.length, open: openHooks, unanswered, byPriority, queue: hooks.filter(h => h && h.queue && (h.status === 'open' || h.status === 'decided')).sort((a, b) => String(a.queue).localeCompare(String(b.queue), undefined, { numeric: true })).map(h => h.queue + ': ' + h.id) },
   waitingOnUser: waiting,
+  agenda,
   whiteboards: boards,
   published: pages,
   runningSession: sess,
   holds: { 'hook-85': 'the Whiteboards, the ideas files and the published copies are out of the instructions, kept with hook-85 until the user takes it up again: no job for them is queued (the user\'s hold)' },
   onResume: old.onResume || null
 };
-const summary = { ledgerLines: n, unparsed: bad, lanes: Object.fromEntries(Object.entries(lanes).map(([k, v]) => [k, v.length])), olderOpen: older, grades: Object.keys(grades).length, corrections: Object.keys(corr), worktrees: wtFolders, tempPermissions: temp, hooks: state.hooks, waitingOnUser: waiting.length, sessions: sess.length };
+const summary = { ledgerLines: n, unparsed: bad, lanes: Object.fromEntries(Object.entries(lanes).map(([k, v]) => [k, v.length])), olderOpen: older, grades: Object.keys(grades).length, corrections: Object.keys(corr), worktrees: wtFolders, tempPermissions: temp, hooks: state.hooks, waitingOnUser: waiting.length, agenda: agenda && Object.assign({}, agenda, { next: agendaNext }), sessions: sess.length };
 if (printAll) { console.log(JSON.stringify(state)); process.exit(0); }
 console.log(JSON.stringify(summary, null, 1));
 if (!dry) { fs.writeFileSync(path.join(team, 'state.json'), JSON.stringify(state, null, 1) + '\n'); console.log('wrote state.json at ' + now); }

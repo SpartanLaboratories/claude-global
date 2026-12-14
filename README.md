@@ -6,8 +6,8 @@ settings and tools that live in `~/.claude/`.
 
 It is meant to be checked out in the workspace like any other project and to be the live folder:
 directory junctions in `~/.claude/` point into the checkout, so a file edited at its `~/.claude`
-path is the file in the checkout. Eight single files stay real files in `~/.claude/`, are edited
-there, and are copied into the repository by each commit that carries them.
+path is the file in the checkout. Twelve files stay real files in `~/.claude/`, are edited there,
+and are copied into the repository by each commit that carries them.
 
 A change takes effect as soon as it is made; its pull request records it afterwards. The live
 checkout stays on `main`, and a branch for a change is made in a fresh clone.
@@ -32,7 +32,7 @@ when this repository started).
 | `general/`      | junction             | The pages `CLAUDE.md` points at: `work-grades.md` (the grades of work) and `graphify.md` (how a session uses a repository's code knowledge graph), listed by `INDEX.md` |
 | `nomenclature/` | junction             | Shared vocabularies: `vocabulary.md`, the words for the size of work, the documentation levels and the test sets; `internal-names.md`, the internal names that committed content must not carry; `finding.md`, what the commit scan reads and how a scan finds a vocabulary's words; `ui.md`, a one-line stub pointing at the names of interface elements, now `docs/nomenclature/ui.md` in SpartanUI. The names of the dashboards' boards are in `.github` at `policy/nomenclature/boards.md` |
 | `tools/`        | junction             | Shared tools, one folder each: `finding/`, the finding tool, which reads the vocabularies and finds their barred words, a command the commit scan runs and functions the dashboards' scripts call, with its tests (`test/`); `jev/confidence/`, the confidence tool that evaluates a recommendation's confidence with TypeSafe's Jev model, with its tests (`test/`) |
-| `admin-team/`   | real folder          | The admin team session's folder. Real files in it: the session's settings file (`settings.json`), launcher (`launch.cmd`), predicted-issues tracker (`predicted-issues.md`), the register of the rules here (`rule-files.json`) and the question export script (`export-questions.js`) |
+| `admin-team/`   | real folder          | The admin team session's folder. Real files in it: the session's settings file (`settings.json`), launcher (`launch.cmd`), predicted-issues tracker (`predicted-issues.md`), the register of the rules here (`rule-files.json`), the question export script (`export-questions.js`), the console agenda's reader (`agenda.js`), the counts of repeated work its mechanization check reads (`repeats.js`), and the tests of those two (`test/agenda.test.js`, `test/repeats.test.js`) |
 | `admin-team/graphify/`   | junction    | The git-hook installer (`graphify-hooks.py`), the template of the board files' graphify ignore (`graphifyignore`) and the usage totals script (`graphify-totals.js`) |
 | `admin-team/confidence/` | junction    | The confidence evaluator (`evaluate.js`) and its tests          |
 | `admin-team/desk/`       | junction    | The team's scripts (`desk.js`, `ledger.js`, `state-rebuild.js`, `config.json` and the request prompts in `prompts/`) |
@@ -100,7 +100,7 @@ or deletes the installer's own files.
 
    It makes the checkout's `skills/vercel-connect`, which a clone writes as a plain folder, a
    junction to the installed skill; makes a junction in `~/.claude/` for each folder marked
-   "junction" above, to the same folder of the checkout; and copies the eight real files into
+   "junction" above, to the same folder of the checkout; and copies the twelve real files into
    `~/.claude/`. It checks everything first and stops, changing nothing, when the installed
    skill is missing, when the checkout's `skills/vercel-connect` is a junction to another folder,
    or when something already stands at a path it would write in `~/.claude/` (a junction to the

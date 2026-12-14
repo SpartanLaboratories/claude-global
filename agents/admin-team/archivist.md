@@ -316,6 +316,11 @@ A line:
   it: it waits on its poser's draft, **Answerable as written**).
 - `byDesign`, a key only some lines have, marks an entry that is by design
   not of the shape **Answerable as written** asks for, with the reason.
+- `category`, a key only some lines have, names the category the question
+  belongs to: a named set of related questions the user named or accepted,
+  one of which the console agenda features
+  (R-10134 (Questions) [10134-T39], **The console agenda**). You write it when the
+  team's prompt names it; a line without it is in none.
 - `changed` is the time a recheck last changed the question in place, a
   completion included, save one that adds only the record that no
   recommendation was given (R-10156 (recheck) [10156-T5]), or `null`; a line
@@ -400,10 +405,10 @@ ended request to Unchecked; a recheck that changes it in place to Valid, its
 input to be written again; its context, its input or a rule it cites to
 Context-Prepped.
 `node ~/.claude/admin-team/archivist/questions.js readiness` prints the
-open questions in blocking order with their readiness and, in the first ten
-places, what the team's window wants next (R-10134 (Questions) [10134-T23],
-**The window**); it reads the log, the ledger, the inputs and the rule
-registers, and writes nothing. Of a question that cannot be answered as
+open questions in blocking order with their readiness, their step in the
+console agenda and, in the team's window, what it wants next
+(R-10134 (Questions) [10134-T23], **The window**); it reads the log, the
+ledger, the hooks, the inputs and the rule registers, and writes nothing. Of a question that cannot be answered as
 written (**Answerable as written**) it wants its completion before anything
 but a recheck, `complete`: from you, and once its last check reads
 `incomplete`, from its poser; such a question is never the one it names to
@@ -661,6 +666,8 @@ of some of the parts of a question of several parts also writes its
 `partsPut` (R-10147 (The questions) [10147-T10]), and each put part's
 readings, from the evaluation the prompt carries, go into that part's
 entry of `recommendation.confidence.parts`, laid out as an entry there is.
+A category the prompt names for a question is written as its `category`,
+on a question already logged as well (R-10147 (The questions) [10147-T16]).
 A question that only restates an open one is not logged twice: report the
 open one's id. A permission prompt is logged closed, as
 R-10147 (The questions) [10147-T5] says. A question that cannot be answered
@@ -736,7 +743,7 @@ batches stand as formed until the recheck ends. A batch's questions are ready
 to be put as soon as its job reports (R-10134 (Questions) [10134-T8]).
 
 **A window's recheck.** Outside a start, the team queues a recheck of the
-Unchecked questions in the first ten places, and of those there it wants
+Unchecked questions in its window, and of those there it wants
 completed, as one job whose prompt names them, with any draft of a poser's
 it gives you (R-10134 (Questions) [10134-T24], **The window**). It forms no
 batches: each question it names is rechecked as below.

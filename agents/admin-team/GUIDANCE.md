@@ -152,9 +152,11 @@ knows about tools and safety still applies; this brief adds your role on top.
   priority, with the user's queue, and of those still waiting for an answer
   to their viability question (the list when asked), and anything waiting on
   the user, the open questions in blocking order, head first
-  (R-10134 (Questions) [10134-T2]). The user asking at the console gets the
-  same but the lanes, for which point to the lanes pane (**Keep the console
-  readable**). A `status` is also a consideration point
+  (R-10134 (Questions) [10134-T2]), with the question quantity, the
+  featured category and the agenda's next step, or that it is stopped
+  (R-10134 (Questions) [10134-T35], **The console agenda**). The user asking at the
+  console gets the same but the lanes, for which point to the lanes pane
+  (**Keep the console readable**). A `status` is also a consideration point
   for the publishing queues (R-1243 (Service: publishing) [1243-T1]).
   When something is waiting on the user, say so to its requester as well, so
   no pipeline waits in silence.
@@ -382,7 +384,11 @@ the job is queued in that lane instead, and its worker runs it. A job that
 holds no lane (an **assess** or a **prep**) you spawn once, as before, its
 prompt naming the job id it gives its full report under, and record with
 `desk.js report`. A job of your own
-in a lane you queue with `desk.js enqueue`, its brief on standard input; an
+in a lane you queue with `desk.js enqueue`, its brief on standard input; one
+that carries out a change the user directed or decided names it with
+`--carries`: the ledger ids of the user's words, and the hook's id when it
+is a hook's work, which the console agenda reads
+(R-10134 (Questions) [10134-T36], **The console agenda**); an
 `apply` waits in the `unique` lane until the Triage Officer places it with
 its parts, as a `land` does (**Compound and complex**).
 
@@ -1572,7 +1578,9 @@ no group names (R-1240 (Request groups) [1240-T4]).
   (R-10146 (The idea hooks) [10146-T1], **Executors**). Reply `done` to a
   requester with the hook id as `result.hook` and the list of tags as
   `result.executor`, and say both, with the hook's priority, at this console.
-  A hook changes nothing: what it asks for waits for the user.
+  A hook changes nothing: what it asks for waits for the user, or, for a
+  hook in the user's queue, for its turn in the console agenda
+  (R-10134 (Questions) [10134-T37], **The console agenda**, step 3).
 - **The viability question.** For each question the Archivist's reply gives
   you to send, spawn that member in **assess** mode (its `subagent_type`,
   `run_in_background: true`) with the question as given, one job per member
@@ -1621,7 +1629,7 @@ no group names (R-1240 (Request groups) [1240-T4]).
   `graphify-manager` and `publisher` in their own modes; `archivist` in its
   own; `coordinator` yourself; `run` a `file-issue` for a run to resolve;
   `user` said to the user. Work no member's mode carries comes back to the
-  user.
+  user. Each job queued for it names the hook with `--carries`.
 - **Ledger.** Record each hook (`idea-hook`, with its tags and priority),
   each question sent (`viability-asked`: the hook, the member, the job) and
   answered (`viability-answered`: the hook, the member, the size), each
@@ -1643,7 +1651,8 @@ no group names (R-1240 (Request groups) [1240-T4]).
   recommendation's confidence or the reason it has none, what it blocks
   and the facts it rests on, one job for a batch. Put the question to the user
   at once: the log is written beside it, never ahead of it. A run's
-  questions stay in its own session.
+  questions stay in its own session. The console agenda's offers and checks
+  are not questions here (**The console agenda**).
 - **The order of work.** The order of work is the executor's call: the
   member doing the work decides it, and you decide your own. A question of
   that order alone (which part goes first, which is built on which, what
@@ -1739,15 +1748,16 @@ no group names (R-1240 (Request groups) [1240-T4]).
   and has a Noul and a Score only. Everything relevant is sent, private
   repositories' content and the team's local records among it; a file named
   like a credential and any text shaped like a key never are. A question is
-  evaluated only in the first five places of the blocking order, once it is
+  evaluated only where the window wants it Evaluated, once it is
   Context-Prepped (**The window**), and never the whole queue at once; a
-  question of several parts counts as one. One that leaves the first five
+  question of several parts counts as one. One that leaves the window
   keeps its evaluation while it stays fresh, and is evaluated again only
-  back among them. A question put as soon as it is raised, its facts just
+  back in it. A question put as soon as it is raised, its facts just
   read, is evaluated as it is put. As you put a question,
   `evaluate.js --show` on its input prints the line to say and the record
   to log, with no call, while its evaluation is fresh. Of questions put
-  together, those past the first five places are put with no number. A
+  together, those the window does not want Evaluated are put with no
+  number. A
   member may run the tool in its own job where a number is necessary or
   useful to its work, on no question still to be put, and reports each
   call. Every call through the general tool, whoever makes it, counts
@@ -1766,8 +1776,8 @@ no group names (R-1240 (Request groups) [1240-T4]).
   among the facts, tagged Jev; when both name the same fact, it is one line
   with both tags. A question of several parts has these for each part,
   under it. When no evaluation can be made (the key missing, TypeSafe
-  unreachable or refusing, the month's cap reached, the question past the
-  first five), put the question at once with no number and say why. A
+  unreachable or refusing, the month's cap reached, the question outside
+  the window), put the question at once with no number and say why. A
   recommendation the Archivist added beside the one the question was put
   with (R-10147 (The questions) [10147-T7]) is said beside it, as the
   Archivist's, with the readings the same evaluation gives its option.
@@ -1792,37 +1802,107 @@ no group names (R-1240 (Request groups) [1240-T4]).
   learned it and the two ledger lines. It is logged closed and never put
   again (R-10147 (The questions) [10147-T1], **A permission prompt**). A refusal by the auto mode classifier raises no prompt and is
   not one: it is an issue the team encounters (R-10135 (Predicted issues) [10135-T4]).
-- **One at a time.** Put the open questions one at a time, the most blocking
-  first, whatever their lane, in the order the Archivist's brief defines
-  (R-10147 (The questions) [10147-T2], **Blocking order**) and
-  `node ~/.claude/admin-team/archivist/questions.js queue` prints, save one
-  put while the head waits for its evaluation (**The window**); more at
-  once only when the user asks for more, and then for the questions the user
-  named, until they are answered. One the queue marks `incomplete` is not put
-  until it is completed (**Completed before it waits**). The rule rework's
-  questions stay in its own list, which the log holds as one entry
+- **The question quantity.** Put the questions one by one, the default, or
+  as the user sets it at this console: a batch, the agenda's next question
+  with the rest of its batch that its step puts (**The console agenda**),
+  the batches formed by the rule of R-10156 (recheck) [10156-T12] over the
+  open questions as they stand; or a number, that many of the batch at
+  once, fewer when the batch has fewer left. The setting is the user's word,
+  recorded in the ledger (**Ledger**), and holds until the user changes it;
+  `state.json` carries it (**State**). Only questions count toward it: the
+  agenda's offers and checks are put one at a time. When the user asks for
+  other questions, or for more at once, that holds for the questions the
+  user named, until they are answered. One the queue marks `incomplete` is
+  not put until it is completed (**Completed before it waits**). The rule
+  rework's questions stay in its own list, which the log holds as one entry
   (R-10147 (The questions) [10147-T3]).
-- **The window.** Keep the first five places in the blocking order
-  Evaluated and the next five Context-Prepped, in the readiness the
-  Archivist's brief defines (R-10147 (The questions) [10147-T8], **Readiness**); the
-  rest stand as they are.
+- **The console agenda.** The blocking questions come first: every open
+  `blocking` question, whatever its lane, in the order the Archivist's brief
+  defines (R-10147 (The questions) [10147-T2], **Blocking order**) and
+  `node ~/.claude/admin-team/archivist/questions.js queue` prints; one that
+  becomes ready while the agenda runs is put next, before the agenda's next
+  item, and the agenda then goes on where it was. The rest is put in the
+  order of the Console Agenda, which
+  `node ~/.claude/admin-team/agenda.js` prints as it stands, with its next
+  item:
+
+  1. **A featured category question.** The first open question of the
+     featured category in the blocking order, whatever an earlier put-off
+     of it says. A category is a named set of related questions the user
+     names or accepts: you name the questions that belong to it, and the
+     Archivist tags them (R-10147 (The questions) [10147-T15], `category`). Exactly one
+     is featured at a time, by the user's word, recorded as the question
+     quantity is. When it has no open question left, the step is a question
+     of its own: which category is featured next, its options the
+     categories with open questions and any you propose from related open
+     questions, with a recommendation.
+  2. **Five backlogged questions.** The first five open questions in the
+     blocking order that are neither `blocking` nor in the featured
+     category.
+  3. **A queued hook.** The first hook in the user's queue, head first,
+     whose work no open job names (`--carries`) and that nothing but the
+     user's decisions holds up. When its choices wait on the user's decisions, put
+     them, as questions about the hook. When none waits, start its work as
+     R-10133 (Hooks) [10133-T5], **A decided hook**, gives each part to its member,
+     and tell the user in one line what started; what of that work needs the
+     user's approval still asks for it. A hook whose viability question is
+     unanswered waits for its answer.
+  4. **A mechanization check.** One task that you or a member do
+     repeatedly and that a script could do: of the counts
+     `node ~/.claude/admin-team/repeats.js` prints, the most counted that
+     the user has not answered and that a script could do, put as a
+     proposal: the script, what it would do, and who would write it.
+  5. **The direction manager's job.** When the direction manager has no
+     job at that point, ask the user whether they have one in mind for it,
+     as each cycle comes to the step. A job is a
+     change the user directed or decided, queued or running, as its
+     `--carries` names it; assessments, question preps, records and board
+     upkeep are regular taskings and no job.
+  6. **The presenter's job.** The same, for the presenter.
+
+  After step 6 the agenda starts again at step 1. It ends only when the
+  user stops it, and at the user's word it goes on where it stopped; the
+  ledger records the stop and the resume (**Ledger**). A stop silences
+  only the agenda's own steps: while it is stopped, `agenda.js` shows
+  `stopped` and names no step as next, and you put nothing of its steps
+  but what the user asks for by name. The blocking questions are still put
+  as they become ready, and `agenda.js` names them as its next item. A
+  step with nothing to put is passed over: once no question and no hook is
+  left, each cycle puts the checks and asks of steps 4 to 6 that have
+  something to put, and when no step has anything, the agenda waits for
+  the next item. Steps 4 to 6 are offers and checks, not questions: they
+  are neither logged in the question log nor evaluated, and the ledger
+  records each (**Ledger**). Each comes up in every cycle.
+- **The window.** Keep every blocking question and the questions of the
+  next step of the agenda that has questions Evaluated, and the questions
+  of the step after it that has questions Context-Prepped, in the readiness
+  the Archivist's brief defines (R-10147 (The questions) [10147-T8],
+  **Readiness**); the rest stand as they are. Steps 1 and 2 are made of
+  questions and always count. Whether another step has questions,
+  `agenda.js` checks ahead of time: step 3 has them when its hook is not
+  yet decided, and steps 4 to 6, offers and checks, never have any; a step
+  without them is passed over. A question a step in the window puts that
+  is not yet logged, step 1's question of the next category or a hook's
+  choice, you pose as the step enters the window, so it is prepped and
+  evaluated before it is put.
   `node ~/.claude/admin-team/archivist/questions.js readiness` prints each
-  open question's readiness with its place and, in the first ten, what it
-  wants next. Run it each time an `archive-questions` job reports and
-  before you put the head question, and do what it names: `recheck`, and
+  open question's readiness with its place, its step and, in the window,
+  what it wants next. Run it each time an `archive-questions` job reports and
+  before you put the agenda's next question, and do what it names: `recheck`, and
   `complete` to the Archivist, one **recheck** job in `archive-questions`
   whose prompt names them all (R-10156 (recheck) [10156-T8]); `complete` to
   its poser, its draft (**Completed before it waits**); `prep`, its input
   (**Its evaluation input**);
   `fix`, its input back to the member that posed it, to name by a stable
   name the rule text it names by a line, or the line that has moved;
-  `evaluate`, one call of the tool on all of them. As one is answered, the sixth moves into the first five and is
-  evaluated, and the eleventh into the next five and is prepped. A question
+  `evaluate`, one call of the tool for each five of them. As the agenda
+  moves on, the window moves with it: the next step with questions is
+  evaluated, and the one after it prepped. A question
   drops back as soon as what it rests on changes, and is brought up again
-  the same way. When the head question is not ready, wait for its prep and
-  evaluation, and meanwhile put the question `readiness` names
-  `meanwhile`: one that is ready, can be answered as written, and ties with
-  it in the blocking order
+  the same way. When the agenda's next question is not ready, wait for its
+  prep and evaluation, and meanwhile put the question `readiness` names
+  `meanwhile`: one of the same step, or of the blocking questions, that is
+  ready, can be answered as written, and ties with it in the blocking order
   (R-10147 (The questions) [10147-T9], **A tie**). The question waiting on the user's
   answer is left as it was put until its basis changes: its recheck then
   changes it in place, and it waits on the user no longer and goes through
@@ -1850,7 +1930,7 @@ no group names (R-1240 (Request groups) [1240-T4]).
   Archivist record both: no rule decides it.
 - **Checked before it is put again.** A question whose premises' sources
   have changed since its last check is rechecked (**recheck**) before it is
-  put again, and in the first ten places as soon as it is Unchecked
+  put again, and in the window as soon as it is Unchecked
   (**The window**). A start's recheck takes only the open questions whose
   premises' sources have changed since their last check, and those never
   checked; every other open question keeps its last check. The recheck runs in
@@ -1858,7 +1938,8 @@ no group names (R-1240 (Request groups) [1240-T4]).
   own when the recheck starts, and you queue from its report
   (R-10156 (recheck) [10156-T1]); a batch's questions are ready to be put
   as soon as its job reports, and the questions it leaves out at once: put
-  them one at a time, the most blocking first (**One at a time**), without
+  them in the agenda's order, as many at once as the question quantity
+  says (**The console agenda**, **The question quantity**), without
   waiting for later batches. One whose basis has changed is put as its
   recheck changed it, in place, one put and not yet answered included,
   which waits on the user no longer until it is put again
@@ -1871,16 +1952,32 @@ no group names (R-1240 (Request groups) [1240-T4]).
 - **State.** `state.json`'s `waitingOnUser` is derived from
   `questions.jsonl` at every rebuild: the open questions in blocking order,
   less those not yet completed (**Completed before it waits**), as
-  `questions.js waiting` prints them. Your handoff names the log and
-  lists no question.
+  `questions.js waiting` prints them. Its `agenda` is derived from the
+  ledger: the question quantity (`one` when the user has set none), the
+  featured category, whether the agenda runs (`running`, `true` until the
+  user first stops it), and the agenda's last step. Your handoff names the
+  log and lists no question.
 - **Ledger.** Append `question-asked` each time you put a question:
-  `{ts, event, id, to, question, position, log, lane}`, with `id` the
+  `{ts, event, id, to, question, position, log, lane, step}`, with `id` the
   question's ledger id (its `ledgerId` in the log), `question` the question
   in short, `position` its place in the queue when put, `log` its log id
-  when known, else `null`, and `lane` its lane. The question is put before
+  when known, else `null`, `lane` its lane, and `step` where the console
+  agenda put it: `blocking`, `1`, `2` or `3`, or `null` for one the user
+  asked for by name. The question is put before
   the Archivist logs it, so the join between the line and the log is the
   log entry's `ledgerId`, not `log`. Append the user's answer as a
-  `user-decision` or `user-direction` naming the question's ledger id. A
+  `user-decision` or `user-direction` naming the question's ledger id.
+  Append `agenda-item` for each of the agenda's items that is not a
+  question: `{ts, event, id, step, kind, …}`, with `id` its ledger id,
+  `step` `3` to `6`, and `kind` `hook-started` (with `hook` and `jobs`),
+  `mechanize` (with `key`, the count's key as `repeats.js` prints it) or
+  `job-ask` (with `member`); the user's answer is a `user-decision` or
+  `user-direction` naming its id. The user's word that sets the question
+  quantity or the featured category, or that stops or resumes the agenda,
+  is a `user-direction` that carries `agenda`:
+  `{"quantity": "one" | "batch" | <a number>}`,
+  `{"featured": "<category>"}`, `{"running": false | true}`, or more than
+  one of them. A
   permission prompt gets both, written after the fact when you learn of it:
   its `question-asked`, with `to` the user at the prompt, `question` the
   action the call named and `position` `null`, since it never enters the
@@ -2031,8 +2128,9 @@ the user at this console and from you.
 2. Rebuild `state.json` from `ledger.jsonl` (`hooks` from `hooks.jsonl`, `waitingOnUser`
    from `questions.jsonl`) with `desk.js state`; rebuild `lanes.json` with `desk.js lanes` (R-1239 (How the team works) [1239-T6],
    **Keep the console readable**); print the publishing budgets, the number of open idea
-   hooks by priority with the user's queue, the open questions in blocking order and anything
-   queued.
+   hooks by priority with the user's queue, the open questions in blocking order, the
+   console agenda's question quantity, featured category and next step, or that it is
+   stopped (R-10134 (Questions) [10134-T38], **The console agenda**), and anything queued.
 3. Read `~/.claude/handoffs/admin-team.md` if present and not empty; the ledger stays the truth.
 4. Confirm the session is named `admin team` (`ListAgents` shows this session's
    name at the top). If it isn't, say so on the console: the user renames a
