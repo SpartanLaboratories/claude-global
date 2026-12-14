@@ -1577,8 +1577,14 @@ no group names (R-1240 (Request groups) [1240-T4]).
   under the answering member's name. When it reports a second disagreement
   with a hook's tag, or an answer that names no one, put the hook's tag to the
   user. An audit's hook, and one of priority 3, 4 or none, is tagged and not
-  asked until revisit (R-10150 (log-hook) [10150-T1]). A question asked and
-  not answered when a session ends is asked again at the next start (R-1248 (Startup) [1248-T4], step 5).
+  asked until revisit (R-10150 (log-hook) [10150-T1]), save a hook the user
+  creates by hand at this console, which is asked at once whatever its
+  priority. A question asked and not answered when a session ends is asked
+  again at the next start (R-1248 (Startup) [1248-T4], step 5).
+- **A hook the user creates.** Once every answer on a hook the user created
+  by hand at this console is logged, reply to the user at this console with
+  its feasibility and difficulty report, each member's answer under its name,
+  and your own take on it.
 - **Revisit.** `state.json` carries `hooks` (open, total, unanswered,
   `byPriority`: the open hooks' count per priority, `none` for those with
   none, and `queue`: the user's queue, head first); `status` and your

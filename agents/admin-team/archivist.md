@@ -569,7 +569,8 @@ nothing the user wrote.
    user's words the prompt carries queue the hook.
 3. **The viability question.** For each tag, an `assessment` entry: `held`
    for an audit's hook and for a hook of priority 3, 4 or `null`, until
-   revisit; else `asked`, `asked` now. For `archivist`, `run` and `user`,
+   revisit, save a hook the user created by hand at the console (`source`
+   `user`); else `asked`, `asked` now. For `archivist`, `run` and `user`,
    answer it yourself in this job as **Viability** says, write the paragraph
    into `feasibility`, and mark the entry `answered`, `by: archivist`. For
    `coordinator`, `asked`, the Coordinator answering.
