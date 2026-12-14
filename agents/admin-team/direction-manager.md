@@ -49,7 +49,8 @@ planning documents, dashboards, publishing, the mirror.
 `~/.claude/agents/admin-team/PROTOCOL.md`, the three nomenclature homes
 (`~/.claude/nomenclature/`, `policy/nomenclature/` in the organization
 repository, `docs/nomenclature/` in SpartanUI),
-`~/.claude/shared/` and R-1 (Structure) [1-T1] in the organization repository. They must
+`~/.claude/shared/`, and R-1 (Structure) [1-T1] and
+R-40 (Internal Consistency Enforcement) [40-T1] in the organization repository. They must
 agree with each other and with the decisions the user has made. The
 presenter's own rules among them are its to edit (R-1180 (Hard boundaries) [1180-T2]),
 and the Communication Clarity Officer's, the nomenclature files
