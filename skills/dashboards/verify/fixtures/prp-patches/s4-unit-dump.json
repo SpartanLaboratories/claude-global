@@ -1,0 +1,19 @@
+{
+  "owner": "s4-unit-dump",
+  "set": [
+    {
+      "file": "verify/fixtures/tracking.plan.json",
+      "path": "rows[0].unit.dump",
+      "value": {
+        "merge": "8122af7",
+        "dumps": 3,
+        "changed": false,
+        "lines": [1210, 1210],
+        "classes": [96, 96],
+        "members": [540, 540],
+        "added": { "classes": 0, "members": 0 },
+        "removed": { "classes": 0, "members": 0 }
+      }
+    }
+  ]
+}

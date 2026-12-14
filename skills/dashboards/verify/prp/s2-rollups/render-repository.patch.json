@@ -1,0 +1,42 @@
+{
+ "$comment": "For verify/slots.js render --patch only (not a standard fixture patch): the supersystem template, which draws the repository state board, rendered with a surface (two modules of the template's own systems: system-alpha with an ABI dump and explicit-API mode, system-beta with neither) and the consumers block in its repository form, so its module table is drawn.",
+ "set": [
+  {
+   "file": "templates/state/supersystem.html",
+   "block": "state",
+   "path": "surface",
+   "value": {
+    "computed": { "sha": "sha", "from": "git" },
+    "referenceSite": null,
+    "modules": [
+     { "module": "system-alpha", "explicitApi": true, "version": "x.y.z", "dump": { "path": "system-alpha/api/system-alpha.api", "lines": 96, "classes": 9, "members": 41 } },
+     { "module": "system-beta", "explicitApi": false, "version": "x.y.z", "dump": null }
+    ],
+    "types": [
+     { "name": "Client", "kind": "class", "mods": "", "system": "system-alpha", "set": "main", "file": "system-alpha/src/main/kotlin/org/example/alpha/Client.kt", "line": 18, "ref": null, "tier": "Stable Core", "tierFrom": "sentence", "tierLine": 9, "tierText": "**Stable Core.**", "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 14, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [] },
+     { "name": "Transport", "kind": "interface", "mods": "", "system": "system-alpha", "set": "main", "file": "system-alpha/src/main/kotlin/org/example/alpha/Transport.kt", "line": 22, "ref": null, "tier": "Experimental (implement)", "tierFrom": "sentence", "tierLine": 12, "tierText": "**Experimental (implement).** Implementing needs an opt-in; passing one is Stable Core.", "gate": "ExperimentalAlphaApi", "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": 5, "implementers": [], "plugs": [{ "member": "Client.Builder.setTransport", "system": "system-alpha", "where": "dump" }], "returnedBy": [], "hooks": [] },
+     { "name": "clientOf", "kind": "fun", "mods": "", "system": "system-alpha", "set": "main", "file": "system-alpha/src/main/kotlin/org/example/alpha/Client.kt", "line": 60, "ref": null, "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [] },
+     { "name": "Port", "kind": "interface", "mods": "", "system": "system-beta", "set": "main", "file": "system-beta/src/main/kotlin/org/example/beta/Port.kt", "line": 7, "ref": null, "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": null, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": [] }
+    ],
+    "functions": [
+     { "name": "clientOf", "kind": "fun", "system": "system-alpha", "file": "system-alpha/src/main/kotlin/org/example/alpha/Client.kt", "line": 60, "inDump": true }
+    ],
+    "taken": []
+   }
+  },
+  {
+   "file": "templates/state/supersystem.html",
+   "block": "state",
+   "path": "consumers",
+   "value": {
+    "computed": { "sha": "sha", "from": "git and the sibling checkouts" },
+    "checkedAt": "2026-11-21T09:30:00Z",
+    "scanned": { "read": 4, "noCheckout": 1, "noCheckoutPublic": [] },
+    "systems": [
+     { "slug": "system-alpha", "org": 2, "repos": ["ExampleConsumer"], "inside": 1, "outside": 1 },
+     { "slug": "system-beta", "org": 0, "repos": [], "inside": 1, "outside": 0 }
+    ]
+   }
+  }
+ ]
+}

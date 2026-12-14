@@ -1,0 +1,314 @@
+{
+ "$comment": "The spoken clips of the work boards (GUIDANCE.md §6, \"Sound\"; plan/RULES.md §3, \"Sound\"): each clip, the board key it is played for and its transcript, the words it speaks. Spoken speech only, no generated chime or effect: the boards synthesize their chimes. A step completed is spoken in three clips, the repository's name clip, then its done clip, then the next clip of the step the run moved to (none as the run lands); a stage completed in its one clip. plan/scripts/sounds.js copies the clips into each checkout's git-ignored docs/plans/.live/sounds/; they are never committed to a repository or mirrored. Each MP3 keeps the content credentials it was generated with. The transcripts are checked against the boards' names (verify/cases-sound.js). A repository with no name clip has one made at once, its file and its words as sounds.js missingNames() gives them (plan/RULES.md §3, \"Sound\").",
+ "voice": {
+  "name": "Benjamin - Calm Professional Male Narrator",
+  "id": "rBBV1yn6Ib1hDeOTrn08",
+  "model": "eleven_v4",
+  "processing": "none"
+ },
+ "kind": {
+  "repository": "a repository's name, by its name on GitHub (repo-<the name in lower case>.mp3); spoken first when one of its runs completes a step",
+  "done": "a step completed, by its step key (wip.step): \"has completed <step>.\"",
+  "done-route": "the remediation step completed on the route that re-plans first, which the board names Resolution",
+  "next": "the step a run moved to, by its step key: \"Now starting <step>.\"; sizing is never one, as no step comes before it",
+  "next-route": "the remediation step started on the route that re-plans first (Resolution)",
+  "stage": "a plan or architecture stage completed, by its id",
+  "stage-generic": "any other stage completed: an implementation stage, whose name is free text"
+ },
+ "files": [
+  {
+   "file": "repo-webtools.mp3",
+   "kind": "repository",
+   "key": "WebTools",
+   "text": "WebTools"
+  },
+  {
+   "file": "repo-kotlinbottools.mp3",
+   "kind": "repository",
+   "key": "KotlinBottools",
+   "text": "KotlinBottools"
+  },
+  {
+   "file": "repo-spartangraphics.mp3",
+   "kind": "repository",
+   "key": "SpartanGraphics",
+   "text": "SpartanGraphics"
+  },
+  {
+   "file": "repo-spartanui.mp3",
+   "kind": "repository",
+   "key": "SpartanUI",
+   "text": "SpartanUI"
+  },
+  {
+   "file": "repo-generaltools.mp3",
+   "kind": "repository",
+   "key": "GeneralTools",
+   "text": "GeneralTools"
+  },
+  {
+   "file": "repo-spartanlabsbuildframework.mp3",
+   "kind": "repository",
+   "key": "SpartanLabsBuildFramework",
+   "text": "SpartanLabsBuildFramework"
+  },
+  {
+   "file": "repo-magicbot.mp3",
+   "kind": "repository",
+   "key": "MagicBot",
+   "text": "MagicBot"
+  },
+  {
+   "file": "repo-organizationpage.mp3",
+   "kind": "repository",
+   "key": "OrganizationPage",
+   "text": "OrganizationPage"
+  },
+  {
+   "file": "repo-mygametools.mp3",
+   "kind": "repository",
+   "key": "MyGameTools",
+   "text": "MyGameTools"
+  },
+  {
+   "file": "repo-mygameserver.mp3",
+   "kind": "repository",
+   "key": "MyGameServer",
+   "text": "MyGameServer"
+  },
+  {
+   "file": "repo-mygameclient.mp3",
+   "kind": "repository",
+   "key": "MyGameClient",
+   "text": "MyGameClient"
+  },
+  {
+   "file": "repo-rivenfell.mp3",
+   "kind": "repository",
+   "key": "RivenFell",
+   "text": "RivenFell"
+  },
+  {
+   "file": "done-sizing.mp3",
+   "kind": "done",
+   "key": "sizing",
+   "text": "has completed Sizing."
+  },
+  {
+   "file": "done-interview.mp3",
+   "kind": "done",
+   "key": "interview",
+   "text": "has completed Interview."
+  },
+  {
+   "file": "done-research.mp3",
+   "kind": "done",
+   "key": "research",
+   "text": "has completed Research."
+  },
+  {
+   "file": "done-architecture.mp3",
+   "kind": "done",
+   "key": "architecture",
+   "text": "has completed Architecture."
+  },
+  {
+   "file": "done-sub-issues.mp3",
+   "kind": "done",
+   "key": "sub-issues",
+   "text": "has completed Sub-issues."
+  },
+  {
+   "file": "done-boards.mp3",
+   "kind": "done",
+   "key": "boards",
+   "text": "has completed Boards."
+  },
+  {
+   "file": "done-plan.mp3",
+   "kind": "done",
+   "key": "plan",
+   "text": "has completed Plan."
+  },
+  {
+   "file": "done-branch.mp3",
+   "kind": "done",
+   "key": "branch",
+   "text": "has completed Branch."
+  },
+  {
+   "file": "done-implementation.mp3",
+   "kind": "done",
+   "key": "implementation",
+   "text": "has completed Implementation."
+  },
+  {
+   "file": "done-qa.mp3",
+   "kind": "done",
+   "key": "qa",
+   "text": "has completed Quality Review."
+  },
+  {
+   "file": "done-remediation.mp3",
+   "kind": "done",
+   "key": "remediation",
+   "text": "has completed Correction."
+  },
+  {
+   "file": "done-re-plan-then-remediation.mp3",
+   "kind": "done-route",
+   "key": "re-plan-then-remediation",
+   "text": "has completed Resolution."
+  },
+  {
+   "file": "done-document.mp3",
+   "kind": "done",
+   "key": "document",
+   "text": "has completed Document."
+  },
+  {
+   "file": "done-landing.mp3",
+   "kind": "done",
+   "key": "landing",
+   "text": "has completed Landing."
+  },
+  {
+   "file": "done-state-boards.mp3",
+   "kind": "done",
+   "key": "state-boards",
+   "text": "has completed State boards."
+  },
+  {
+   "file": "done-merge.mp3",
+   "kind": "done",
+   "key": "merge",
+   "text": "has completed Merge."
+  },
+  {
+   "file": "next-interview.mp3",
+   "kind": "next",
+   "key": "interview",
+   "text": "Now starting Interview."
+  },
+  {
+   "file": "next-research.mp3",
+   "kind": "next",
+   "key": "research",
+   "text": "Now starting Research."
+  },
+  {
+   "file": "next-architecture.mp3",
+   "kind": "next",
+   "key": "architecture",
+   "text": "Now starting Architecture."
+  },
+  {
+   "file": "next-sub-issues.mp3",
+   "kind": "next",
+   "key": "sub-issues",
+   "text": "Now starting Sub-issues."
+  },
+  {
+   "file": "next-boards.mp3",
+   "kind": "next",
+   "key": "boards",
+   "text": "Now starting Boards."
+  },
+  {
+   "file": "next-plan.mp3",
+   "kind": "next",
+   "key": "plan",
+   "text": "Now starting Plan."
+  },
+  {
+   "file": "next-branch.mp3",
+   "kind": "next",
+   "key": "branch",
+   "text": "Now starting Branch."
+  },
+  {
+   "file": "next-implementation.mp3",
+   "kind": "next",
+   "key": "implementation",
+   "text": "Now starting Implementation."
+  },
+  {
+   "file": "next-qa.mp3",
+   "kind": "next",
+   "key": "qa",
+   "text": "Now starting Quality Review."
+  },
+  {
+   "file": "next-remediation.mp3",
+   "kind": "next",
+   "key": "remediation",
+   "text": "Now starting Correction."
+  },
+  {
+   "file": "next-re-plan-then-remediation.mp3",
+   "kind": "next-route",
+   "key": "re-plan-then-remediation",
+   "text": "Now starting Resolution."
+  },
+  {
+   "file": "next-document.mp3",
+   "kind": "next",
+   "key": "document",
+   "text": "Now starting Document."
+  },
+  {
+   "file": "next-landing.mp3",
+   "kind": "next",
+   "key": "landing",
+   "text": "Now starting Landing."
+  },
+  {
+   "file": "next-state-boards.mp3",
+   "kind": "next",
+   "key": "state-boards",
+   "text": "Now starting State boards."
+  },
+  {
+   "file": "next-merge.mp3",
+   "kind": "next",
+   "key": "merge",
+   "text": "Now starting Merge."
+  },
+  {
+   "file": "stage-re-pass.mp3",
+   "kind": "stage",
+   "key": "re-pass",
+   "text": "Re-pass complete."
+  },
+  {
+   "file": "stage-write.mp3",
+   "kind": "stage",
+   "key": "write",
+   "text": "Write complete."
+  },
+  {
+   "file": "stage-check.mp3",
+   "kind": "stage",
+   "key": "check",
+   "text": "Check and accept complete."
+  },
+  {
+   "file": "stage-consequences.mp3",
+   "kind": "stage",
+   "key": "consequences",
+   "text": "Write consequences complete."
+  },
+  {
+   "file": "stage-report.mp3",
+   "kind": "stage",
+   "key": "report",
+   "text": "Report complete."
+  },
+  {
+   "file": "stage-generic.mp3",
+   "kind": "stage-generic",
+   "key": "*",
+   "text": "Stage complete."
+  }
+ ]
+}

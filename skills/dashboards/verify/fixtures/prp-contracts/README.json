@@ -1,0 +1,57 @@
+{
+ "$comment": "The display build's contracts: one example per new data block, each file { $comment, block, example }. A data job writes to its contract, a view job draws from it; a contract changes only through the Coordinator, to both (the plan's §4.1). Taken from the prototypes' data of WebTools, a public repository.",
+ "files": [
+  {
+   "file": "asBuilt.footprint.json",
+   "block": "asBuilt.footprint"
+  },
+  {
+   "file": "board.rows.run.json",
+   "block": "rows[].run"
+  },
+  {
+   "file": "impact.api.extendTier.json",
+   "block": "impact.api[].extendTier"
+  },
+  {
+   "file": "impact.dump.json",
+   "block": "impact.dump"
+  },
+  {
+   "file": "org.rows.run.json",
+   "block": "repositories[].board.rows[].run"
+  },
+  {
+   "file": "registry.referenceSite.json",
+   "block": "systems[].referenceSite"
+  },
+  {
+   "file": "state.consumers.json",
+   "block": "consumers"
+  },
+  {
+   "file": "state.figureStamps.json",
+   "block": "figureStamps"
+  },
+  {
+   "file": "state.figures.json",
+   "block": "figures"
+  },
+  {
+   "file": "state.surface.json",
+   "block": "surface"
+  },
+  {
+   "file": "unit.dates.json",
+   "block": "rows[].unit.dates"
+  },
+  {
+   "file": "unit.dump.json",
+   "block": "rows[].unit.dump"
+  },
+  {
+   "file": "unit.run.json",
+   "block": "rows[].unit.run"
+  }
+ ]
+}

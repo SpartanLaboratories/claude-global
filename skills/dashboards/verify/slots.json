@@ -1,0 +1,2617 @@
+{
+ "$comment": "The slots of the display build (verify/slots.js reads this file): regions between two marker comments, /* slot sNN begin */ ... /* slot sNN end */ in code and CSS, <!-- slot sNN begin --> ... <!-- slot sNN end --> in markup, each written by its owner only. A job's new files are the patterns of jobs.<job>.newFiles. A slot's cases are the existing case files its owner runs, alone, one at a time, when it fills it, besides its own verify/cases-prp-<job>.js. A host is the element a display draws into: slot-<slot id>, laid in the markup (a markup slot's) or added at load (a script slot's, in its Tab; or DISPLAY_HOSTS). A Tab's label is in the template's labels block (TAB_LABELS); its places in DISPLAY_TABS. A hook is where an existing renderer asks the slots to add (hook(name, ...)).",
+ "schema": "prp-slots/5",
+ "waves": {
+  "A": "wave A (no new Tab)",
+  "S": "wave S, the state boards",
+  "B": "wave B, the rest of the work boards"
+ },
+ "jobs": {
+  "work-inspector": {
+   "waves": [
+    "A"
+   ],
+   "what": "the inspector on the work boards (sticky right on desktop; under 1100 px after the display used)",
+   "newFiles": [
+    "verify/cases-prp-work-inspector.js",
+    "verify/prp/work-inspector/**",
+    "verify/fixtures/prp-patches/work-inspector.json"
+   ],
+   "slots": [
+    "s24",
+    "s30",
+    "s32",
+    "s38",
+    "s44",
+    "s45"
+   ]
+  },
+  "a3-findings": {
+   "waves": [
+    "A"
+   ],
+   "what": "A3, findings in the Quality Reviews SlotBar and column",
+   "newFiles": [
+    "verify/cases-prp-a3-findings.js",
+    "verify/prp/a3-findings/**",
+    "verify/fixtures/prp-patches/a3-findings.json"
+   ],
+   "slots": [
+    "s01",
+    "s13",
+    "s25",
+    "s33",
+    "s39",
+    "s46",
+    "s82"
+   ]
+  },
+  "s3-dump-data": {
+   "waves": [
+    "A"
+   ],
+   "what": "S3 data at landed (impact.dump), the removal and named-by-an-entry warnings",
+   "newFiles": [
+    "verify/cases-prp-s3-dump-data.js",
+    "verify/prp/s3-dump-data/**",
+    "verify/fixtures/prp-patches/s3-dump-data.json",
+    "plan/scripts/dumpchange.js"
+   ],
+   "slots": [
+    "s69",
+    "s106"
+   ]
+  },
+  "s3-dump-view": {
+   "waves": [
+    "A"
+   ],
+   "what": "the dump line, check mark, named-by-entry line, seams this change opens, the two-tier Badges (impact.api[].extendTier)",
+   "newFiles": [
+    "verify/cases-prp-s3-dump-view.js",
+    "verify/prp/s3-dump-view/**",
+    "verify/fixtures/prp-patches/s3-dump-view.json"
+   ],
+   "slots": [
+    "s02",
+    "s14",
+    "s70",
+    "s83"
+   ]
+  },
+  "s4-unit-dump": {
+   "waves": [
+    "A"
+   ],
+   "what": "S4, each unit's dump figure mirrored on the tracking board, and its growth line",
+   "newFiles": [
+    "verify/cases-prp-s4-unit-dump.js",
+    "verify/prp/s4-unit-dump/**",
+    "verify/fixtures/prp-patches/s4-unit-dump.json"
+   ],
+   "slots": [
+    "s03",
+    "s15",
+    "s71",
+    "s103"
+   ]
+  },
+  "c4-reach": {
+   "waves": [
+    "A",
+    "B"
+   ],
+   "what": "C4 Reach Orbits: the tracking board's Landing Order (A), the repository and org work boards' Tab (B)",
+   "newFiles": [
+    "verify/cases-prp-c4-reach.js",
+    "verify/cases-prp-c4-reach-a.js",
+    "verify/cases-prp-c4-reach-b.js",
+    "verify/prp/c4-reach/**",
+    "verify/fixtures/prp-patches/c4-reach.json"
+   ],
+   "slots": [
+    "s04",
+    "s16",
+    "s27",
+    "s35",
+    "s41",
+    "s48",
+    "s84",
+    "s97"
+   ]
+  },
+  "a2-flow": {
+   "waves": [
+    "A",
+    "B"
+   ],
+   "what": "A2 cumulative flow: the repository and org work boards (A), the tracking board and its units' dates mirror (B)",
+   "newFiles": [
+    "verify/cases-prp-a2-flow.js",
+    "verify/cases-prp-a2-flow-a.js",
+    "verify/cases-prp-a2-flow-b.js",
+    "verify/prp/a2-flow/**",
+    "verify/fixtures/prp-patches/a2-flow.json"
+   ],
+   "slots": [
+    "s05",
+    "s17",
+    "s26",
+    "s31",
+    "s34",
+    "s40",
+    "s47",
+    "s113",
+    "s85",
+    "s98",
+    "s104"
+   ]
+  },
+  "s1-gen": {
+   "waves": [
+    "S"
+   ],
+   "what": "the surface generator, state.json surface, the registry's referenceSite",
+   "newFiles": [
+    "verify/cases-prp-s1-gen.js",
+    "verify/prp/s1-gen/**",
+    "verify/fixtures/prp-patches/s1-gen.json",
+    "system/scripts/surfacelib.js"
+   ],
+   "slots": [
+    "s76",
+    "s80",
+    "s81",
+    "s108"
+   ]
+  },
+  "s1-view": {
+   "waves": [
+    "S"
+   ],
+   "what": "S1, the public-surface Tab on system and supersystem boards",
+   "newFiles": [
+    "verify/cases-prp-s1-view.js",
+    "verify/prp/s1-view/**",
+    "verify/fixtures/prp-patches/s1-view.json"
+   ],
+   "slots": [
+    "s51",
+    "s55",
+    "s59",
+    "s64",
+    "s86"
+   ]
+  },
+  "s2-rollups": {
+   "waves": [
+    "S"
+   ],
+   "what": "S2, the supersystem rollup and flow, the repository module table",
+   "newFiles": [
+    "verify/cases-prp-s2-rollups.js",
+    "verify/prp/s2-rollups/**",
+    "verify/fixtures/prp-patches/s2-rollups.json"
+   ],
+   "slots": [
+    "s60",
+    "s65",
+    "s87"
+   ]
+  },
+  "c6-gen": {
+   "waves": [
+    "S"
+   ],
+   "what": "the consumers scan, state.json consumers",
+   "newFiles": [
+    "verify/cases-prp-c6-gen.js",
+    "verify/prp/c6-gen/**",
+    "verify/fixtures/prp-patches/c6-gen.json",
+    "system/scripts/consumerslib.js"
+   ],
+   "slots": [
+    "s77",
+    "s109"
+   ]
+  },
+  "c6-view": {
+   "waves": [
+    "S"
+   ],
+   "what": "C6, the reach Tab on system and supersystem boards",
+   "newFiles": [
+    "verify/cases-prp-c6-view.js",
+    "verify/prp/c6-view/**",
+    "verify/fixtures/prp-patches/c6-view.json"
+   ],
+   "slots": [
+    "s52",
+    "s56",
+    "s61",
+    "s66",
+    "s88"
+   ]
+  },
+  "a4-gen": {
+   "waves": [
+    "S"
+   ],
+   "what": "A4 figures (state.json figures) and, apart, their change and stamp history",
+   "newFiles": [
+    "verify/cases-prp-a4-gen.js",
+    "verify/prp/a4-gen/**",
+    "verify/fixtures/prp-patches/a4-gen.json",
+    "system/scripts/figureslib.js"
+   ],
+   "slots": [
+    "s78",
+    "s79",
+    "s110",
+    "s111"
+   ]
+  },
+  "a4-view": {
+   "waves": [
+    "S"
+   ],
+   "what": "A4 generated Tiles and bar table, and, apart, their change and stamp line",
+   "newFiles": [
+    "verify/cases-prp-a4-view.js",
+    "verify/prp/a4-view/**",
+    "verify/fixtures/prp-patches/a4-view.json"
+   ],
+   "slots": [
+    "s53",
+    "s54",
+    "s57",
+    "s58",
+    "s62",
+    "s63",
+    "s67",
+    "s68",
+    "s89",
+    "s90"
+   ]
+  },
+  "c1-grid": {
+   "waves": [
+    "B"
+   ],
+   "what": "C1, the Rows against the implementation stages",
+   "newFiles": [
+    "verify/cases-prp-c1-grid.js",
+    "verify/prp/c1-grid/**",
+    "verify/fixtures/prp-patches/c1-grid.json"
+   ],
+   "slots": [
+    "s06",
+    "s18",
+    "s91"
+   ]
+  },
+  "c7-footprint": {
+   "waves": [
+    "B"
+   ],
+   "what": "C7 data at landed (asBuilt.footprint) and its view",
+   "newFiles": [
+    "verify/cases-prp-c7-footprint.js",
+    "verify/prp/c7-footprint/**",
+    "verify/fixtures/prp-patches/c7-footprint.json",
+    "plan/scripts/footprint.js"
+   ],
+   "slots": [
+    "s07",
+    "s19",
+    "s72",
+    "s92",
+    "s107"
+   ]
+  },
+  "c3-coverage": {
+   "waves": [
+    "B"
+   ],
+   "what": "C3, the Rows against the test sets",
+   "newFiles": [
+    "verify/cases-prp-c3-coverage.js",
+    "verify/prp/c3-coverage/**",
+    "verify/fixtures/prp-patches/c3-coverage.json"
+   ],
+   "slots": [
+    "s08",
+    "s20",
+    "s93"
+   ]
+  },
+  "a1-data": {
+   "waves": [
+    "B"
+   ],
+   "what": "each Row's run in board.json, the org pass-through, the units' runs mirror",
+   "newFiles": [
+    "verify/cases-prp-a1-data.js",
+    "verify/prp/a1-data/**",
+    "verify/fixtures/prp-patches/a1-data.json",
+    "plan/scripts/runrecord.js"
+   ],
+   "slots": [
+    "s73",
+    "s74",
+    "s75",
+    "s100",
+    "s101",
+    "s102",
+    "s105"
+   ]
+  },
+  "a1-ledger": {
+   "waves": [
+    "B"
+   ],
+   "what": "A1, the run ledger on the repository work board and the tracking board",
+   "newFiles": [
+    "verify/cases-prp-a1-ledger.js",
+    "verify/prp/a1-ledger/**",
+    "verify/fixtures/prp-patches/a1-ledger.json"
+   ],
+   "slots": [
+    "s09",
+    "s21",
+    "s28",
+    "s36",
+    "s94"
+   ]
+  },
+  "c2-lanes": {
+   "waves": [
+    "B"
+   ],
+   "what": "C2, the run lanes on the repository and org work boards and the tracking board",
+   "newFiles": [
+    "verify/cases-prp-c2-lanes.js",
+    "verify/prp/c2-lanes/**",
+    "verify/fixtures/prp-patches/c2-lanes.json"
+   ],
+   "slots": [
+    "s10",
+    "s22",
+    "s29",
+    "s37",
+    "s42",
+    "s49",
+    "s95"
+   ]
+  },
+  "a5-calendar": {
+   "waves": [
+    "B"
+   ],
+   "what": "A5, the landing calendar on the org work board",
+   "newFiles": [
+    "verify/cases-prp-a5-calendar.js",
+    "verify/prp/a5-calendar/**",
+    "verify/fixtures/prp-patches/a5-calendar.json"
+   ],
+   "slots": [
+    "s43",
+    "s50",
+    "s96"
+   ]
+  },
+  "statements-strip": {
+   "waves": [
+    "A"
+   ],
+   "what": "the as-built statements by state on Final state (the plan's I-3, answered a: wave A)",
+   "newFiles": [
+    "verify/cases-prp-statements-strip.js",
+    "verify/prp/statements-strip/**",
+    "verify/fixtures/prp-patches/statements-strip.json"
+   ],
+   "slots": [
+    "s11",
+    "s12",
+    "s23",
+    "s99"
+   ]
+  },
+  "plan-document": {
+   "waves": [
+    "A"
+   ],
+   "what": "the plan document view: the rendered copy of plan.md with the margin notes of what was built and the redline against the replaced plan (live view only)",
+   "newFiles": [
+    "verify/cases-prp-plan-document.js",
+    "verify/prp/plan-document/**",
+    "verify/fixtures/prp-patches/plan-document.json",
+    "plan/scripts/plandoc.js",
+    "plan/scripts/plandoc-*.js"
+   ],
+   "slots": [
+    "s112"
+   ]
+  }
+ },
+ "slots": [
+  {
+   "id": "s01",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s02",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "s3-dump-view",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-nothing-published.js"
+   ]
+  },
+  {
+   "id": "s03",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "s4-unit-dump",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-blockers.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s04",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "c4-reach",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-blockers.js",
+    "cases-stepbar.js"
+   ]
+  },
+  {
+   "id": "s05",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "a2-flow",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s06",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "c1-grid",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-wip-stages.js",
+    "cases-nested-steps.js"
+   ]
+  },
+  {
+   "id": "s07",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "c7-footprint",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-built-milestone.js",
+    "cases-file-tree.js"
+   ]
+  },
+  {
+   "id": "s08",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "c3-coverage",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-tests-facts.js"
+   ]
+  },
+  {
+   "id": "s09",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "a1-ledger",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ]
+  },
+  {
+   "id": "s10",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ]
+  },
+  {
+   "id": "s11",
+   "file": "templates/work/dashboard.html",
+   "kind": "css",
+   "owner": "statements-strip",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-design-tab-proposals.js",
+    "cases-gap-marks.js"
+   ]
+  },
+  {
+   "id": "s12",
+   "file": "templates/work/dashboard.html",
+   "kind": "markup",
+   "owner": "statements-strip",
+   "wave": "A",
+   "region": "markup: its host on As built → Final state, under the lede (slot-<id>)",
+   "hosts": [
+    "slot-s12"
+   ],
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-design-tab-proposals.js",
+    "cases-gap-marks.js"
+   ]
+  },
+  {
+   "id": "s13",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s14",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "s3-dump-view",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-nothing-published.js"
+   ],
+   "note": "S0b removed the API Card's single tier Badge and its \"stability tier\" Legend line (they repeated impact.api[].tier): on S0b alone, and on any tree without this slot filled, an API Card carries no tier; the slot's \"call · …\" and \"implement · …\" Badges draw both tiers."
+  },
+  {
+   "id": "s15",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "s4-unit-dump",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-blockers.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s16",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "c4-reach",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-blockers.js",
+    "cases-stepbar.js"
+   ]
+  },
+  {
+   "id": "s17",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "a2-flow",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js"
+   ],
+   "hosts": [
+    "slot-s17"
+   ],
+   "tab": "T-5"
+  },
+  {
+   "id": "s18",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "c1-grid",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-wip-stages.js",
+    "cases-nested-steps.js"
+   ],
+   "hosts": [
+    "slot-s18"
+   ],
+   "tab": "T-1"
+  },
+  {
+   "id": "s19",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "c7-footprint",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-built-milestone.js",
+    "cases-file-tree.js"
+   ],
+   "hosts": [
+    "slot-s19"
+   ],
+   "tab": "T-1"
+  },
+  {
+   "id": "s20",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "c3-coverage",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-tests-facts.js"
+   ],
+   "hosts": [
+    "slot-s20"
+   ],
+   "tab": "T-2"
+  },
+  {
+   "id": "s21",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "a1-ledger",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ],
+   "hosts": [
+    "slot-s21"
+   ],
+   "tab": "T-5"
+  },
+  {
+   "id": "s22",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ],
+   "hosts": [
+    "slot-s22"
+   ],
+   "tab": "T-5"
+  },
+  {
+   "id": "s23",
+   "file": "templates/work/dashboard.html",
+   "kind": "script",
+   "owner": "statements-strip",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-code-label.js",
+    "cases-design-tab-proposals.js",
+    "cases-gap-marks.js"
+   ]
+  },
+  {
+   "id": "s24",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s25",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s26",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s27",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "c4-reach",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-blockers.js"
+   ]
+  },
+  {
+   "id": "s28",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "a1-ledger",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ]
+  },
+  {
+   "id": "s29",
+   "file": "templates/work/board.html",
+   "kind": "css",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ]
+  },
+  {
+   "id": "s30",
+   "file": "templates/work/board.html",
+   "kind": "markup",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "markup: the inspector's element, the second column of .work-stage (beside .work-views, which holds the Tab panels)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s31",
+   "file": "templates/work/board.html",
+   "kind": "markup",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "markup: its host on Runs, under the lede (slot-<id>)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js"
+   ],
+   "hosts": [
+    "slot-s31"
+   ]
+  },
+  {
+   "id": "s32",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook); fills WORK_INSPECTOR.show and .clear",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s33",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s34",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s35",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "c4-reach",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-blockers.js"
+   ],
+   "hosts": [
+    "slot-s35"
+   ],
+   "tab": "T-4"
+  },
+  {
+   "id": "s36",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "a1-ledger",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ],
+   "hosts": [
+    "slot-s36"
+   ],
+   "tab": "T-3"
+  },
+  {
+   "id": "s37",
+   "file": "templates/work/board.html",
+   "kind": "script",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-mark-classes.js",
+    "cases-switches.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ],
+   "hosts": [
+    "slot-s37"
+   ],
+   "tab": "T-3"
+  },
+  {
+   "id": "s38",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s39",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s40",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s41",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "c4-reach",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-blockers.js",
+    "cases-stepbar.js"
+   ]
+  },
+  {
+   "id": "s42",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ]
+  },
+  {
+   "id": "s43",
+   "file": "templates/work/org-board.html",
+   "kind": "css",
+   "owner": "a5-calendar",
+   "wave": "B",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js"
+   ]
+  },
+  {
+   "id": "s44",
+   "file": "templates/work/org-board.html",
+   "kind": "markup",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "markup: the inspector's element, the second column of .work-stage (beside .work-views, which holds the Tab panels)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s45",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "work-inspector",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook); fills WORK_INSPECTOR.show and .clear",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js"
+   ]
+  },
+  {
+   "id": "s46",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-quality-review.js",
+    "cases-findings-line.js",
+    "cases-check-labels.js"
+   ]
+  },
+  {
+   "id": "s47",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s48",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "c4-reach",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-blockers.js",
+    "cases-stepbar.js"
+   ],
+   "hosts": [
+    "slot-s48"
+   ],
+   "tab": "T-4"
+  },
+  {
+   "id": "s49",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-unit-landed.js",
+    "cases-timeline-fast-path.js"
+   ],
+   "hosts": [
+    "slot-s49"
+   ],
+   "tab": "T-3"
+  },
+  {
+   "id": "s50",
+   "file": "templates/work/org-board.html",
+   "kind": "script",
+   "owner": "a5-calendar",
+   "wave": "B",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-org-board.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js",
+    "cases-switches.js"
+   ],
+   "hosts": [
+    "slot-s50"
+   ],
+   "tab": "T-3"
+  },
+  {
+   "id": "s51",
+   "file": "templates/state/system.html",
+   "kind": "css",
+   "owner": "s1-view",
+   "wave": "S",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s52",
+   "file": "templates/state/system.html",
+   "kind": "css",
+   "owner": "c6-view",
+   "wave": "S",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s53",
+   "file": "templates/state/system.html",
+   "kind": "css",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "style: the display's CSS (the figures)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s54",
+   "file": "templates/state/system.html",
+   "kind": "css",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "style: the display's CSS (the figures' change since the previous stamp and the stamp line, apart from the figures: PRP2 F)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s55",
+   "file": "templates/state/system.html",
+   "kind": "script",
+   "owner": "s1-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s55"
+   ],
+   "tab": "T-6"
+  },
+  {
+   "id": "s56",
+   "file": "templates/state/system.html",
+   "kind": "script",
+   "owner": "c6-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s56"
+   ],
+   "tab": "T-7"
+  },
+  {
+   "id": "s57",
+   "file": "templates/state/system.html",
+   "kind": "script",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook) (the figures)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s57"
+   ]
+  },
+  {
+   "id": "s58",
+   "file": "templates/state/system.html",
+   "kind": "script",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook) (the figures' change since the previous stamp and the stamp line, apart from the figures: PRP2 F)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s59",
+   "file": "templates/state/supersystem.html",
+   "kind": "css",
+   "owner": "s1-view",
+   "wave": "S",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s60",
+   "file": "templates/state/supersystem.html",
+   "kind": "css",
+   "owner": "s2-rollups",
+   "wave": "S",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s61",
+   "file": "templates/state/supersystem.html",
+   "kind": "css",
+   "owner": "c6-view",
+   "wave": "S",
+   "region": "style: the display's CSS",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s62",
+   "file": "templates/state/supersystem.html",
+   "kind": "css",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "style: the display's CSS (the figures)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s63",
+   "file": "templates/state/supersystem.html",
+   "kind": "css",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "style: the display's CSS (the figures' change since the previous stamp and the stamp line, apart from the figures: PRP2 F)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s64",
+   "file": "templates/state/supersystem.html",
+   "kind": "script",
+   "owner": "s1-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s64"
+   ],
+   "tab": "T-6"
+  },
+  {
+   "id": "s65",
+   "file": "templates/state/supersystem.html",
+   "kind": "script",
+   "owner": "s2-rollups",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s65"
+   ],
+   "tab": "T-6"
+  },
+  {
+   "id": "s66",
+   "file": "templates/state/supersystem.html",
+   "kind": "script",
+   "owner": "c6-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s66"
+   ],
+   "tab": "T-7"
+  },
+  {
+   "id": "s67",
+   "file": "templates/state/supersystem.html",
+   "kind": "script",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook) (the figures)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ],
+   "hosts": [
+    "slot-s67",
+    "slot-s67-b"
+   ]
+  },
+  {
+   "id": "s68",
+   "file": "templates/state/supersystem.html",
+   "kind": "script",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "script: registers the display (addDisplay) and its hooks (addHook) (the figures' change since the previous stamp and the stamp line, apart from the figures: PRP2 F)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-termrefs.js",
+    "cases-switches.js",
+    "cases-inspector-hide.js",
+    "cases-dsl-keyword-id.js",
+    "cases-archived-colours.js",
+    "cases-code-label.js"
+   ]
+  },
+  {
+   "id": "s69",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "s3-dump-data",
+   "wave": "A",
+   "region": "checkPlan(): a check of plan.json (plan, dir, root, rows, tracking, fail, warn, ok in scope); every new check a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-built-milestone.js"
+   ]
+  },
+  {
+   "id": "s70",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "s3-dump-view",
+   "wave": "A",
+   "region": "checkPlan(): a check of plan.json (plan, dir, root, rows, tracking, fail, warn, ok in scope); every new check a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-nothing-published.js"
+   ]
+  },
+  {
+   "id": "s71",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "s4-unit-dump",
+   "wave": "A",
+   "region": "checkPlan(): a check of plan.json (plan, dir, root, rows, tracking, fail, warn, ok in scope); every new check a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-unit-blockers.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s72",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "c7-footprint",
+   "wave": "B",
+   "region": "checkPlan(): a check of plan.json (plan, dir, root, rows, tracking, fail, warn, ok in scope); every new check a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-built-milestone.js",
+    "cases-file-tree.js"
+   ]
+  },
+  {
+   "id": "s73",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "checkPlan(): a check of plan.json (plan, dir, root, rows, tracking, fail, warn, ok in scope); every new check a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-unit-landed.js",
+    "cases-org-board.js"
+   ]
+  },
+  {
+   "id": "s113",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "a2-flow",
+   "wave": "B",
+   "region": "checkPlan(): the units' dates, rows[].unit.dates (plan, dir, root, rows, tracking, fail, warn, ok in scope): their form and staleness; a warning, or a failure of a malformed new field only",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s74",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "checkBoard(): a check of board.json (b, dir, fail, warn, ok in scope): the rows' run",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-unit-landed.js",
+    "cases-org-board.js"
+   ]
+  },
+  {
+   "id": "s75",
+   "file": "plan/scripts/check.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "checkOrgBoard(): a check of the org work board's board.json (b, repos, dir, fail, warn, ok in scope): the rows' run passed through",
+   "cases": [
+    "cases-fill.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-option-d.js",
+    "cases-unit-landed.js",
+    "cases-org-board.js"
+   ]
+  },
+  {
+   "id": "s76",
+   "file": "system/scripts/check-board.js",
+   "kind": "code",
+   "owner": "s1-gen",
+   "wave": "S",
+   "region": "stateChecks(): state.json surface; the registry's referenceSite (s, R, kind, page, dir, problems, notes in scope); a problem fails the board: only a malformed new field",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-archived-colours.js",
+    "cases-mark-classes.js"
+   ]
+  },
+  {
+   "id": "s77",
+   "file": "system/scripts/check-board.js",
+   "kind": "code",
+   "owner": "c6-gen",
+   "wave": "S",
+   "region": "stateChecks(): state.json consumers (s, R, kind, page, dir, problems, notes in scope); a problem fails the board: only a malformed new field",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-archived-colours.js",
+    "cases-mark-classes.js"
+   ]
+  },
+  {
+   "id": "s78",
+   "file": "system/scripts/check-board.js",
+   "kind": "code",
+   "owner": "a4-gen",
+   "wave": "S",
+   "region": "stateChecks(): state.json figures (s, R, kind, page, dir, problems, notes in scope); a problem fails the board: only a malformed new field",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-archived-colours.js",
+    "cases-mark-classes.js"
+   ]
+  },
+  {
+   "id": "s79",
+   "file": "system/scripts/check-board.js",
+   "kind": "code",
+   "owner": "a4-gen",
+   "wave": "S",
+   "region": "stateChecks(): state.json figures: their change and the stamp history, apart (PRP2 F) (s, R, kind, page, dir, problems, notes in scope); a problem fails the board: only a malformed new field",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js",
+    "cases-termrefs.js",
+    "cases-archived-colours.js",
+    "cases-mark-classes.js"
+   ]
+  },
+  {
+   "id": "s80",
+   "file": "system/scripts/statelib.js",
+   "kind": "code",
+   "owner": "s1-gen",
+   "wave": "S",
+   "region": "stateProblems(): the shape of state.json surface (s, p, str in scope)",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-wip-stages.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s81",
+   "file": "system/scripts/statelib.js",
+   "kind": "code",
+   "owner": "s1-gen",
+   "wave": "S",
+   "region": "module level, after module.exports: helpers the surface needs, added to module.exports (Object.assign)",
+   "cases": [
+    "cases-dsl-keyword-id.js",
+    "cases-wip-stages.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s82",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a3-findings",
+   "wave": "A",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave A)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s83",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "s3-dump-view",
+   "wave": "A",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave A)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s84",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c4-reach",
+   "wave": "A",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave A)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s85",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a2-flow",
+   "wave": "A",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave A)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s86",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "s1-view",
+   "wave": "S",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave S)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s87",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "s2-rollups",
+   "wave": "S",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave S)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s88",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c6-view",
+   "wave": "S",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave S)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s89",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave S)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s90",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a4-view",
+   "wave": "S",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (the figures' change and stamp line, apart: PRP2 F) (wave S)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s91",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c1-grid",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s92",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c7-footprint",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s93",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c3-coverage",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s94",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a1-ledger",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s95",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c2-lanes",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s96",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a5-calendar",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s97",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "c4-reach",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s98",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "a2-flow",
+   "wave": "B",
+   "region": "FEATURES: the display's probes, entries each ending with a comma (wave B)",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s99",
+   "file": "system/scripts/features.js",
+   "kind": "code",
+   "owner": "statements-strip",
+   "wave": "A",
+   "region": "FEATURES: the display's probes, entries each ending with a comma",
+   "cases": [
+    "cases-prp-scaffold.js",
+    "cases-mark-classes.js",
+    "cases-stepbar.js",
+    "cases-board-wording.js",
+    "cases-termrefs.js"
+   ]
+  },
+  {
+   "id": "s100",
+   "file": "plan/scripts/board.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "a row of board.json, before it is returned (row, b, u, n in scope): the row's run",
+   "cases": [
+    "cases-org-board.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-seed.js",
+    "cases-work-levels.js"
+   ]
+  },
+  {
+   "id": "s101",
+   "file": "plan/scripts/board.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "board.json as a whole, once made (board, rows in scope)",
+   "cases": [
+    "cases-org-board.js",
+    "cases-stepbar.js",
+    "cases-unit-landed.js",
+    "cases-seed.js",
+    "cases-work-levels.js"
+   ]
+  },
+  {
+   "id": "s102",
+   "file": "plan/scripts/org-board.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "buildRepo(): a repository's work-board data before it is kept (raw, r, srcDir, privates in scope): the rows' run passed through, its paths kept out",
+   "cases": [
+    "cases-org-board.js",
+    "cases-private-names.js",
+    "cases-unit-landed.js"
+   ]
+  },
+  {
+   "id": "s103",
+   "file": "plan/scripts/embed.js",
+   "kind": "code",
+   "owner": "s4-unit-dump",
+   "wave": "A",
+   "region": "displayMirrors() (embedOne() and apply-event.js writeBoard()): the units' dump figure, mirrored from each unit's board (t, src, data, linked, dir, opts in scope; a change pushes its line to linked, which rewrites plan.json)",
+   "cases": [
+    "cases-unit-landed.js",
+    "cases-tracking-plan-events.js",
+    "cases-carry-merge.js",
+    "cases-seed.js",
+    "cases-fill.js",
+    "cases-unit-blockers.js"
+   ]
+  },
+  {
+   "id": "s104",
+   "file": "plan/scripts/embed.js",
+   "kind": "code",
+   "owner": "a2-flow",
+   "wave": "B",
+   "region": "displayMirrors() (embedOne() and apply-event.js writeBoard()): the units' dates, mirrored from the repository work board (t, src, data, linked, dir, opts in scope; a change pushes its line to linked, which rewrites plan.json)",
+   "cases": [
+    "cases-unit-landed.js",
+    "cases-tracking-plan-events.js",
+    "cases-carry-merge.js",
+    "cases-seed.js",
+    "cases-fill.js"
+   ]
+  },
+  {
+   "id": "s105",
+   "file": "plan/scripts/embed.js",
+   "kind": "code",
+   "owner": "a1-data",
+   "wave": "B",
+   "region": "displayMirrors() (embedOne() and apply-event.js writeBoard()): the units' runs, mirrored from each unit's board (t, src, data, linked, dir, opts in scope; a change pushes its line to linked, which rewrites plan.json)",
+   "cases": [
+    "cases-unit-landed.js",
+    "cases-tracking-plan-events.js",
+    "cases-carry-merge.js",
+    "cases-seed.js",
+    "cases-fill.js",
+    "cases-org-board.js"
+   ]
+  },
+  {
+   "id": "s106",
+   "file": "plan/scripts/apply-event.js",
+   "kind": "code",
+   "owner": "s3-dump-data",
+   "wave": "A",
+   "region": "case \"landed\": the dumps' change, written to plan.impact.dump, before asBuilt is set (plan, next, facts, req, sha, pr, DIR, applied, WARNINGS, enrich in scope); never fails the event",
+   "cases": [
+    "cases-built-milestone.js",
+    "cases-timeline-fast-path.js",
+    "cases-unit-landed.js",
+    "cases-seed.js",
+    "cases-carry-merge.js"
+   ]
+  },
+  {
+   "id": "s107",
+   "file": "plan/scripts/apply-event.js",
+   "kind": "code",
+   "owner": "c7-footprint",
+   "wave": "B",
+   "region": "case \"landed\": the change's footprint, written to next.footprint (asBuilt), before asBuilt is set (plan, next, facts, req, sha, pr, DIR, applied, WARNINGS, enrich in scope); never fails the event",
+   "cases": [
+    "cases-built-milestone.js",
+    "cases-timeline-fast-path.js",
+    "cases-unit-landed.js",
+    "cases-seed.js",
+    "cases-carry-merge.js",
+    "cases-file-tree.js"
+   ]
+  },
+  {
+   "id": "s108",
+   "file": "system/scripts/apply-state.js",
+   "kind": "code",
+   "owner": "s1-gen",
+   "wave": "S",
+   "region": "main(), each board in scope: state.json surface (s.surface) at the stamp (e, s, R, regEdit, ROOT, DASH, sha, shaFull, asIs, old, S in scope); never fails the stamp",
+   "cases": [
+    "cases-atomic-write.js",
+    "cases-wip-stages.js",
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s109",
+   "file": "system/scripts/apply-state.js",
+   "kind": "code",
+   "owner": "c6-gen",
+   "wave": "S",
+   "region": "main(), each board in scope: state.json consumers (s.consumers) at the stamp (e, s, R, regEdit, ROOT, DASH, sha, shaFull, asIs, old, S in scope); never fails the stamp",
+   "cases": [
+    "cases-atomic-write.js",
+    "cases-wip-stages.js",
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s110",
+   "file": "system/scripts/apply-state.js",
+   "kind": "code",
+   "owner": "a4-gen",
+   "wave": "S",
+   "region": "main(), each board in scope: state.json figures (s.figures) at the stamp (e, s, R, regEdit, ROOT, DASH, sha, shaFull, asIs, old, S in scope); never fails the stamp",
+   "cases": [
+    "cases-atomic-write.js",
+    "cases-wip-stages.js",
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s111",
+   "file": "system/scripts/apply-state.js",
+   "kind": "code",
+   "owner": "a4-gen",
+   "wave": "S",
+   "region": "main(), each board in scope: the figures' change and stamp history (apart: PRP2 F) at the stamp (e, s, R, regEdit, ROOT, DASH, sha, shaFull, asIs, old, S in scope); never fails the stamp",
+   "cases": [
+    "cases-atomic-write.js",
+    "cases-wip-stages.js",
+    "cases-dsl-keyword-id.js",
+    "cases-private-names.js"
+   ]
+  },
+  {
+   "id": "s112",
+   "file": "plan/scripts/mdcopy.js",
+   "kind": "code",
+   "owner": "plan-document",
+   "wave": "A",
+   "region": "copyDocs(): a copy's HTML before it is written (html, md, rel, src, out, root, link, title, opts in scope; opts.plan the board's plan.json); a failure keeps the plain copy",
+   "cases": [
+    "cases-switches.js",
+    "cases-prp-scaffold.js"
+   ]
+  }
+ ],
+ "tabs": {
+  "T-1": {
+   "what": "As built's fourth sub-Tab: the Rows against the stages, and the change's footprint",
+   "templates": {
+    "templates/work/dashboard.html": [
+     "s18",
+     "s19"
+    ]
+   }
+  },
+  "T-2": {
+   "what": "Tests' new first sub-Tab: the Rows against the test sets",
+   "templates": {
+    "templates/work/dashboard.html": [
+     "s20"
+    ]
+   }
+  },
+  "T-5": {
+   "what": "the tracking board's Tab of its units' runs (ledger, lanes, flow)",
+   "templates": {
+    "templates/work/dashboard.html": [
+     "s21",
+     "s22",
+     "s17"
+    ]
+   }
+  },
+  "T-3": {
+   "what": "the landed-record Tab (repository work board: the ledger and the lanes; org work board: the lanes and the calendar)",
+   "templates": {
+    "templates/work/board.html": [
+     "s36",
+     "s37"
+    ],
+    "templates/work/org-board.html": [
+     "s49",
+     "s50"
+    ]
+   }
+  },
+  "T-4": {
+   "what": "the reach Tab of the work boards",
+   "templates": {
+    "templates/work/board.html": [
+     "s35"
+    ],
+    "templates/work/org-board.html": [
+     "s48"
+    ]
+   }
+  },
+  "T-6": {
+   "what": "the state boards' public-surface Tab",
+   "templates": {
+    "templates/state/system.html": [
+     "s55"
+    ],
+    "templates/state/supersystem.html": [
+     "s65",
+     "s64"
+    ]
+   }
+  },
+  "T-7": {
+   "what": "the state boards' reach Tab",
+   "templates": {
+    "templates/state/system.html": [
+     "s56"
+    ],
+    "templates/state/supersystem.html": [
+     "s66"
+    ]
+   }
+  }
+ },
+ "hooks": [
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "review-tile",
+   "args": "qa (the passes drawn), qmax (the slots)",
+   "where": "the Quality Reviews Tile, under its SlotBar, above its Legend",
+   "for": [
+    "a3-findings"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "built-cell",
+   "args": "r (the Row)",
+   "where": "every As built Cell of the Design Tab, under its run line (a tracking board's unit Row among them)",
+   "for": [
+    "s4-unit-dump"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "built-inspector",
+   "args": "r (the Row)",
+   "where": "the As built entry in the inspector (inspectBuilt(): a unit chosen on Landing Order too), as <dt>/<dd> pairs before Detail",
+   "for": [
+    "s4-unit-dump",
+    "c4-reach"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "impact-api-tags",
+   "args": "x (the impact.api entry)",
+   "where": "the tags of an API changes Card on Consequences (and in its inspector entry), after its tier Badge",
+   "for": [
+    "s3-dump-view"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "impact-section",
+   "args": "key (the section: downstream, adaptation, api, conversion), xs (its entries)",
+   "where": "the head of each section of Consequences, under its question",
+   "for": [
+    "s3-dump-view",
+    "s4-unit-dump"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "impact-legend",
+   "args": "",
+   "where": "the end of the Consequences Legend",
+   "for": [
+    "s3-dump-view",
+    "s4-unit-dump"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "chain-card",
+   "args": "r (the unit Row), box {w, h}",
+   "where": "inside each unit card of Landing Order, SVG in the card's own coordinates",
+   "for": [
+    "c4-reach"
+   ]
+  },
+  {
+   "template": "templates/work/dashboard.html",
+   "name": "chain-legend",
+   "args": "",
+   "where": "the end of the Landing Order Legend",
+   "for": [
+    "c4-reach"
+   ]
+  },
+  {
+   "template": "templates/work/board.html",
+   "name": "review-cell",
+   "args": "r (the run's Row), p (the pass)",
+   "where": "each pass in the Quality Reviews column of the runs table",
+   "for": [
+    "a3-findings"
+   ]
+  },
+  {
+   "template": "templates/work/board.html",
+   "name": "runs-legend",
+   "args": "",
+   "where": "the end of the Runs Legend",
+   "for": [
+    "a3-findings"
+   ]
+  },
+  {
+   "template": "templates/work/org-board.html",
+   "name": "review-cell",
+   "args": "r (the run's Row), p (the pass)",
+   "where": "each pass in the Quality Reviews column of the runs table (inside a repository Panel: CUR, D and ROWS are that repository's)",
+   "for": [
+    "a3-findings"
+   ]
+  },
+  {
+   "template": "templates/work/org-board.html",
+   "name": "runs-legend",
+   "args": "",
+   "where": "the end of a repository Panel's Legend (runsLegend(), inside the Panel)",
+   "for": [
+    "a3-findings"
+   ]
+  },
+  {
+   "template": "templates/work/org-board.html",
+   "name": "repo-panel",
+   "args": "r (the repository, entered: CUR, D, ROWS)",
+   "where": "a repository Panel with work-board data, under its head, above its tree",
+   "for": [
+    "a2-flow"
+   ]
+  },
+  {
+   "template": "templates/state/system.html",
+   "name": "structure-inspector",
+   "args": "n (the component map's node, MODEL.structure.nodes[])",
+   "where": "the component map's entry in the inspector (selectNode()), as <dt>/<dd> pairs before its end",
+   "for": [
+    "s1-view"
+   ]
+  },
+  {
+   "template": "templates/state/supersystem.html",
+   "name": "structure-inspector",
+   "args": "n (the component map's node, MODEL.structure.nodes[])",
+   "where": "the component map's entry in the inspector (selectNode()), as <dt>/<dd> pairs before its end",
+   "for": [
+    "s1-view"
+   ]
+  }
+ ],
+ "contracts": "verify/fixtures/prp-contracts/ (one example per new data block; README.json lists them)",
+ "notes": {
+  "selection": "One selection per board (the displays block): selectKey(key, display id) chooses a key, selectKey([keys], display id) or selectKeys() several (a day of the flow choosing its issues), selectKey(null) none; every element whose data-sel-key is a chosen key is marked .sel (and aria-pressed where it has one); the choosing display's inspect() gets what was chosen, a key or the list, and gets it again after a live redraw. selectedKeys() reads the keys.",
+  "issueKey": "An issue's selection key is the same in every display and on every board: issueKey(repo, n), \"<owner>/<name>#<n>\" (the issue's repository in full, from board.json repo on the repository work board, a repository Panel's owner/name on the org work board, plan.json repo on an issue or tracking board). A display marks an issue with data-sel-key=\"${issueKey(repo,n)}\" and chooses it so; other kinds of key take a prefix of their own (\"day:2026-11-03\").",
+  "probes": "A display's feature probe (its features.js slot) passes a board drawn before the display, until that board's next re-render (plan §5). A display that draws through a hook begins test: h => drawnBefore(h, \"<its hook>\") || need(...); one that draws through no hook (its own Tab or host) begins test: h => drawnBefore(h, null) || slotEmpty(h, \"<its script slot in that template>\") || need(...). Its since is PRP_SINCE.<its wave> (\"wave-A\", \"wave-S\", \"wave-B\" until set).",
+  "rebase": "A job's copy moves onto a newer scaffold with verify/slots.js apply <its copy's dashboards> <a fresh copy of the newer scaffold's dashboards> --owner <job> --base <the dashboards its copy was made from: S0, S0b, S0c, S0d>, then confined against the newer scaffold.",
+  "fixtures": "After a fixture patch to the worked example's plan.json, run embed.js on its folder (plan/examples/38-handshake-empty-name/): its dashboard.html embeds the file.",
+  "repositoryForms": "The repository state board embeds only its own state: its consumers and figures blocks take the repository form (contracts' repositoryExample: one row per system), which the module table and the bar table read.",
+  "since": "The join of a wave sets the wave's number with one command, node verify/slots.js since <skill> --set <wave>=<n> (or <wave>=next): the number is the skill step the wave's placing takes, one more than the highest since FEATURES holds before it (next computes that); verify/slots.js since <skill> --check fails while a wave whose probe slots are filled still holds its placeholder, and cases-26.js requires every probe's since to be a number.",
+  "rowKey": "An issue or tracking board's Row is chosen by one key in every display there: rowKey(id), \"row:<id>\" (the Row's id from plan.json rows[].id), so the Rows against the stages and the change's footprint select the same Row."
+ }
+}

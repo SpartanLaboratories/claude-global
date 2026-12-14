@@ -1,0 +1,19 @@
+{
+ "$comment": "docs/dashboards/systems.json: referenceSite, the API reference's published root (P3-Q7 (b)): an absolute https URL ending in \"/\", written by the presenter from the link the repository's README commits to its reference site; on the repository's entry (kind \"repo\"), and on a system's entry only where that module publishes a reference of its own (it wins for that system). Absent, or null: no site root committed, and no link drawn. The public-surface Tab draws one link to it (s1-view); check-board.js fails a malformed one (s1-gen's slot). The example's URL is the form, invented: no README committed one in the prototypes' data (Q7).",
+ "block": "systems[].referenceSite",
+ "example": {
+  "systems": [
+   {
+    "slug": "webtools",
+    "kind": "repo",
+    "name": "WebTools",
+    "referenceSite": "https://reference.example.org/webtools/"
+   },
+   {
+    "slug": "webtools-http",
+    "kind": "system",
+    "referenceSite": null
+   }
+  ]
+ }
+}

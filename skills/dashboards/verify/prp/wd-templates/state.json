@@ -1,0 +1,20 @@
+{
+  "$comment": "Fixture of verify/cases-prp-wd-state.js: a board's own words (MODEL.words), a component on three threads of the three sides, decision-path ends with and without a status, and the scripts that put the same data on pages laid from the system and supersystem templates for the user's look (system/RULES.md §2). Made-up data.",
+  "words": {
+    "chip": "sample tag",
+    "sends": "Hands over",
+    "threads": { "eager": "spawned when the sample starts", "lazy": "spawned on the first request", "cond": "spawned only when asked", "process": "a helper process the sample starts" }
+  },
+  "sides": { "server": "side A", "client": "side B", "wire": "shared" },
+  "nodes": [
+    { "id": "hello", "side": "wire", "vis": "pub", "chip": true, "t": "HELLO", "d": { "role": "A sample tag.", "vis": "public · tag", "files": [], "threads": [] } },
+    { "id": "core", "side": "server", "vis": "int", "t": "CoreEngine", "d": { "role": "Does the work.", "vis": "internal", "files": [], "threads": ["a-loop", "b-loop", "shared-pump"] } }
+  ],
+  "threads": {
+    "a-loop": { "side": "server", "created": "eagerly, at construction", "runs": "the side A loop.", "sends": ["a sample reply"], "note": "" },
+    "b-loop": { "side": "client", "created": "lazily, on first use", "runs": "the side B loop.", "sends": [], "note": "" },
+    "shared-pump": { "side": "wire", "created": "only when asked", "runs": "the shared pump.", "sends": ["a sample frame"], "note": "" }
+  },
+  "systemPage": "(function(){ MODEL.threads[\"b-loop\"]={side:\"client\",created:\"lazily, on first use\",runs:\"the side B loop.\",sends:[\"a sample request\"],note:\"\"}; MODEL.threads[\"shared-pump\"]={side:\"wire\",created:\"only when asked\",runs:\"the shared pump.\",sends:[],note:\"\"}; const core=MODEL.structure.nodes.find(n=>n.id===\"core\"); if(core) core.d.threads=[\"main-worker\",\"b-loop\",\"shared-pump\"]; const F=MODEL.flows[0]; F.controls[0].options.push([\"c\",\"case C\"]); F.names.c=\"case C\"; F.nodes.B.status=\"warning\"; F.nodes.C={c:2,r:2,k:\"t\",lvl:\"DROP\",status:\"critical\",t:[\"outcome C\"]}; F.edges.push([\"Q\",\"C\",\"c\"]); F.rules=function(s){ const p=[\"IN\",\"Q\"]; if(s.input===\"a\"){ p.push(\"A\"); return {path:p,outcome:\"Case A is delivered.\",irrelevant:[]}; } if(s.input===\"c\"){ p.push(\"C\"); return {path:p,outcome:\"Case C is dropped.\",irrelevant:[]}; } p.push(\"B\"); return {path:p,outcome:\"Case B is delivered after a retry.\",irrelevant:[]}; }; })();",
+  "supersystemPage": "(function(){ const F=MODEL.flows[0]; F.nodes.NONE.status=\"critical\"; F.nodes.LATE={c:3,r:3,k:\"t\",lvl:\"LATE\",status:\"warning\",t:[\"later\",\"after a retry\"]}; F.edges.push([\"RT\",\"LATE\",\"later\"]); })();"
+}

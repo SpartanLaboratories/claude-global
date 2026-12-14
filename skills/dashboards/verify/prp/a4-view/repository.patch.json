@@ -1,0 +1,10 @@
+{
+ "owner": "a4-view",
+ "$comment": "A rendering of the repository state board (the supersystem template's sample, slug repo) with the repository form of the figures: its systems side by side on the Systems Tab, one with no ABI dump and no tests counted. Invented samples. For verify/slots.js render --patch, and read by verify/cases-prp-a4-view.js.",
+ "set": [
+  { "file": "templates/state/supersystem.html", "block": "state", "path": "figures", "value": {"computed": {"sha": "9c8d7e6", "from": "git"}, "systems": [
+   {"slug": "system-alpha", "source": {"files": 9, "lines": 820}, "types": {"public": 2, "internal": 3}, "seams": 1, "dump": {"lines": 64, "classes": 6, "members": 27}, "tests": {"classes": 6, "tests": 34}},
+   {"slug": "system-beta", "source": {"files": 7, "lines": 540}, "types": {"public": 2, "internal": 2}, "seams": 1, "dump": null, "tests": null}
+  ]} }
+ ]
+}

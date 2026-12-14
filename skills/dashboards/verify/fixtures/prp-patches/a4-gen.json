@@ -1,0 +1,22 @@
+{
+ "owner": "a4-gen",
+ "$comment": "The figures (state.json figures, contract state.figures.json) and, apart, their stamp history (figureStamps, contract state.figureStamps.json, every point carrying all five figures) on the system fixtures. The system template's sample is a system board's form; the supersystem template's sample state is the repository's (slug repo), so it takes the repository state board's form, each system side by side, and no stamp history. The samples are invented and agree with the public surface s1-gen's patch samples (each module's dump, each system's public types and seams). The worked example (system/examples/webtools-udp) is left as it is: its board embeds its state.json, and only the file is a standard fixture, so a patch of one would make the embed differ.",
+ "set": [
+  { "file": "templates/state/system.html", "block": "state", "path": "figures", "value": {"computed": {"sha": "sha", "from": "git"}, "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}} },
+  { "file": "templates/state/system.html", "block": "state", "path": "figureStamps", "value": [
+   {"sha": "0a1b2c3", "date": "2026-01-12T10:00:00Z", "source": {"files": 11, "lines": 980}, "types": {"public": 5, "internal": 4}, "seams": 1, "dump": {"lines": 74, "classes": 7, "members": 30}, "tests": {"classes": 5, "tests": 26}},
+   {"sha": "4d5e6f7", "date": "2026-02-09T10:00:00Z", "source": {"files": 13, "lines": 1170}, "types": {"public": 6, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 6, "tests": 33}},
+   {"sha": "sha", "date": "2026-03-02T10:00:00Z", "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}}
+  ] },
+  { "file": "templates/state/state.json", "path": "figures", "value": {"computed": {"sha": "sha", "from": "git"}, "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}} },
+  { "file": "templates/state/state.json", "path": "figureStamps", "value": [
+   {"sha": "0a1b2c3", "date": "2026-01-12T10:00:00Z", "source": {"files": 11, "lines": 980}, "types": {"public": 5, "internal": 4}, "seams": 1, "dump": {"lines": 74, "classes": 7, "members": 30}, "tests": {"classes": 5, "tests": 26}},
+   {"sha": "4d5e6f7", "date": "2026-02-09T10:00:00Z", "source": {"files": 13, "lines": 1170}, "types": {"public": 6, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 6, "tests": 33}},
+   {"sha": "sha", "date": "2026-03-02T10:00:00Z", "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}}
+  ] },
+  { "file": "templates/state/supersystem.html", "block": "state", "path": "figures", "value": {"computed": {"sha": "sha", "from": "git"}, "systems": [
+   {"slug": "system-alpha", "source": {"files": 9, "lines": 820}, "types": {"public": 2, "internal": 3}, "seams": 1, "dump": {"lines": 64, "classes": 6, "members": 27}, "tests": {"classes": 6, "tests": 34}},
+   {"slug": "system-beta", "source": {"files": 7, "lines": 540}, "types": {"public": 2, "internal": 2}, "seams": 1, "dump": null, "tests": null}
+  ]} }
+ ]
+}

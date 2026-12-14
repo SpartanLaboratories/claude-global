@@ -1,0 +1,75 @@
+{
+ "$comment": "state.json figures (a system board, a supersystem board): the board's figures at the stamped commit, one definition each: source, its files and raw lines (blank lines included) under the registry's paths; types, the top-level types, public and internal (the public share a StatBar); seams, the public interfaces and abstract or open classes; dump, the ABI dump's raw lines, classes and members (null: no dump); tests, {classes, tests}, the test classes and their tests, only where the registry's paths cover the test files (null otherwise). Written by a4-gen at the stamp (system/scripts/apply-state.js and figureslib.js, its first slot; check-board.js, its first slot); drawn by a4-view as generated Tiles, and on the repository state board as a bar table. The repository state board holds the other form, repositoryExample: {computed, systems: [{slug, source, types, seams, dump, tests}]}, each system it draws side by side (figureslib.js computeFigures()' bySystem), its bar table on the Systems Tab reading it. Their change and the stamps are apart: state.figureStamps.json. From the prototypes' data of WebTools webtools-http-budget at 5f221ce. (The tests figure in the example is illustrative of its form: the prototypes' data counted none for this system.)",
+ "block": "figures",
+ "example": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git"
+  },
+  "source": {
+   "files": 28,
+   "lines": 2414
+  },
+  "types": {
+   "public": 21,
+   "internal": 16
+  },
+  "seams": 6,
+  "dump": {
+   "lines": 892,
+   "classes": 120,
+   "members": 532
+  },
+  "tests": {
+   "classes": 12,
+   "tests": 87
+  }
+ },
+ "repositoryExample": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git"
+  },
+  "systems": [
+   {
+    "slug": "webtools-http-budget",
+    "source": {
+     "files": 28,
+     "lines": 2414
+    },
+    "types": {
+     "public": 21,
+     "internal": 16
+    },
+    "seams": 6,
+    "dump": {
+     "lines": 892,
+     "classes": 120,
+     "members": 532
+    },
+    "tests": {
+     "classes": 12,
+     "tests": 87
+    }
+   },
+   {
+    "slug": "webtools-http-cache",
+    "source": {
+     "files": 9,
+     "lines": 812
+    },
+    "types": {
+     "public": 6,
+     "internal": 5
+    },
+    "seams": 1,
+    "dump": {
+     "lines": 892,
+     "classes": 120,
+     "members": 532
+    },
+    "tests": null
+   }
+  ]
+ }
+}

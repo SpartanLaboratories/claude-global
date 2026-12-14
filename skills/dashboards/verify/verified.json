@@ -1,0 +1,1444 @@
+{
+  "$comment": "Written by verify/verify-templates.js: each template's sha256 (line endings normalised to LF) at its last verification, when every check that needs no browser passed (its modes: \"--auto --no-browser\"; a run with --browser, made only when a person asks for it, lists the browser passes instead). check-board.js --auto and check.js --auto trust a template only while its hash matches. Each template's history lists every verified version, its text kept in verify/history/<file> for system/scripts/splice.js's three-way merge. verify/history/ is a local cache, kept out of the .github mirror: a version whose file is missing (or no longer hashes to its sha256) is rebuilt on demand by system/scripts/history.js from the git history of SpartanLaboratories/claude-global (skills/dashboards/<template path>), then of the mirror (SpartanLaboratories/.github, claude/skills/dashboards/<template path>, and for a version still missing the path its cached copy once had there, claude/skills/dashboards/verify/history/<its file>), from a local clone of either with --history-repo, else through gh api, matched by this sha256 and written back; a version nothing matches is warned on, and with none left the splice is two-way.",
+  "templates": {
+    "templates/work/dashboard.html": {
+      "sha256": "30d378c8e8e345860b1541507d61459177b497f872869f7e96c22d758de01d1b",
+      "verified": "2026-12-14",
+      "fixtures": [
+        "plan",
+        "tracking",
+        "sub-issue",
+        "live-issue",
+        "placeholder"
+      ],
+      "modes": [
+        "--auto --no-browser"
+      ],
+      "history": [
+        {
+          "sha256": "3f0d0eb39de65ad3544c84dfcf4c6d069b7b7086206ac41a0440c700943da7e7",
+          "verified": "2026-10-22",
+          "file": "dashboard/3f0d0eb39de6.html",
+          "note": "the template as the .github mirror held it at fc75233"
+        },
+        {
+          "sha256": "156816b19adf5b04c062cee5835aa7b34fe29f06ef8f37bd9239eb824b99097d",
+          "verified": "2026-10-22",
+          "file": "dashboard/156816b19adf.html",
+          "note": "the template as the .github mirror held it at 8d75833"
+        },
+        {
+          "sha256": "168298b9c727f1d4098006f9dc36f6824a1c1bf63c86c2cbc05a64d2b493f792",
+          "verified": "2026-10-22",
+          "file": "dashboard/168298b9c727.html",
+          "note": "the template as the .github mirror held it at e145c8d"
+        },
+        {
+          "sha256": "1631b15625178e763bd7dfbf9faf827449262235740be2438b9abcff73a50bd6",
+          "verified": "2026-10-23",
+          "file": "dashboard/1631b1562517.html",
+          "note": "the template as the .github mirror held it at cb0b0ff"
+        },
+        {
+          "sha256": "df0c7103755d1d16b62c9837a1615d2fe5d5dbc23c14bc5c0213a4a0b4409232",
+          "verified": "2026-10-23",
+          "file": "dashboard/df0c7103755d.html",
+          "note": "the template as the .github mirror held it at bfe42d5"
+        },
+        {
+          "sha256": "c718f3afb2e1bef98f50d24901b66f09e48009acc9ad6350e31de5fcd11df1bf",
+          "verified": "2026-10-23",
+          "file": "dashboard/c718f3afb2e1.html",
+          "note": "the template as the .github mirror held it at 5b08542"
+        },
+        {
+          "sha256": "de072fbdafe8845f2dd6fc1e2329631291341497f256d253fcec437304b7c7bd",
+          "verified": "2026-10-23",
+          "file": "dashboard/de072fbdafe8.html",
+          "note": "the template as the .github mirror held it at 9042177"
+        },
+        {
+          "sha256": "40620ebde367a36ac37a59c8a4019a2e8ed3d583dd07f9aac530a9454f70d38b",
+          "verified": "2026-10-23",
+          "file": "dashboard/40620ebde367.html",
+          "note": "the template as the .github mirror held it at bc918b4"
+        },
+        {
+          "sha256": "ba7d371be6aab7a2b7969447896dc3ac30381faa0675db9081ccad547fcad95d",
+          "verified": "2026-10-25",
+          "file": "dashboard/ba7d371be6aa.html",
+          "note": "the template as the .github mirror held it at b2ed279"
+        },
+        {
+          "sha256": "040822453c213972e7bfcd3f1065cdd80960801d20d1dc416dd2c9d396c87499",
+          "verified": "2026-10-25",
+          "file": "dashboard/040822453c21.html",
+          "note": "the template as the .github mirror held it at 1971cc4"
+        },
+        {
+          "sha256": "30711b6bbff71b728c392ea54816b8fa64e789f9ac2d3459f9805a7cc9803cf2",
+          "verified": "2026-10-25",
+          "file": "dashboard/30711b6bbff7.html",
+          "note": "the template as the .github mirror held it at 72d07f0"
+        },
+        {
+          "sha256": "90ca937b5ed45f29e55d350c70cdebc5ac670360382adbeb423a3aa02e627d76",
+          "verified": "2026-10-25",
+          "file": "dashboard/90ca937b5ed4.html",
+          "note": "the template as the .github mirror held it at a3de3ee"
+        },
+        {
+          "sha256": "4796ac06efe2710fb80e9d52a21788a8a19f26d2afe8e3f04932a1ec4c014e26",
+          "verified": "2026-10-25",
+          "file": "dashboard/4796ac06efe2.html",
+          "note": "the template as the .github mirror held it at 5408ea0"
+        },
+        {
+          "sha256": "2480cfe00cd815d0ad77dd8f27e992f3c3c89b6be6fed39d1fd862ba18ba4698",
+          "verified": "2026-10-25",
+          "file": "dashboard/2480cfe00cd8.html",
+          "note": "the template as the .github mirror held it at 736845e"
+        },
+        {
+          "sha256": "a9f46e0c1530dae8032f93ef1876f1cdbe6637f295fb080d3b9908f4f580a5c6",
+          "verified": "2026-10-25",
+          "file": "dashboard/a9f46e0c1530.html",
+          "note": "the template as the .github mirror held it at af26fb7"
+        },
+        {
+          "sha256": "ee564b47eef7c15c60505777523bc5730e6710f40c7093444167c7de27f34989",
+          "verified": "2026-10-25",
+          "file": "dashboard/ee564b47eef7.html",
+          "note": "the template as the .github mirror held it at 19b02be"
+        },
+        {
+          "sha256": "dc84571afc518d57c32f54715da4116f7c0fd7f2f8fcf1704e520a4ed5e9f7d5",
+          "verified": "2026-10-25",
+          "file": "dashboard/dc84571afc51.html",
+          "note": "the template as admin-team/dashboards-skill/25 left it"
+        },
+        {
+          "sha256": "2d86258847b9edc6e00f349afc6533d7a5d5838e8506eb1d8f7653c86334e2b3",
+          "verified": "2026-10-25",
+          "file": "dashboard/2d86258847b9.html",
+          "note": "the template as admin-team/dashboards-skill/26 left it"
+        },
+        {
+          "sha256": "12a332c9f74e14e213898bfe2f69e4aae7edf76d66d152982e45234773d2af32",
+          "verified": "2026-10-25",
+          "file": "dashboard/12a332c9f74e.html",
+          "note": "an intermediate of admin-team/dashboards-skill/22 (verified, then superseded within the run; kept for a board re-rendered from it meanwhile)"
+        },
+        {
+          "sha256": "3099bd3d4968744f9c2d93328f273724f648ea142f845d3225579f41ff010aa0",
+          "verified": "2026-10-25",
+          "file": "dashboard/3099bd3d4968.html",
+          "note": "the template as admin-team/dashboards-skill/22 left it"
+        },
+        {
+          "sha256": "9db637172c0d2bb5aadffa93267bf6d5682893835576eb2f647cf2233c5b149b",
+          "verified": "2026-10-25",
+          "file": "dashboard/9db637172c0d.html",
+          "note": "the template as admin-team/dashboards-skill/23 left it"
+        },
+        {
+          "sha256": "3ba4eb7e4ee8bbb1304dbea37423db1307f0881eb32ba251c3e743034e16630e",
+          "verified": "2026-10-25",
+          "file": "dashboard/3ba4eb7e4ee8.html",
+          "note": "the template as admin-team/dashboards-skill/24 left it"
+        },
+        {
+          "sha256": "252716c6cebfa55f77fa78736332c21311a29ffa3d2f5bb95e7ccf6501b85d4f",
+          "verified": "2026-10-25",
+          "file": "dashboard/252716c6cebf.html"
+        },
+        {
+          "sha256": "c25289581f83f1620eba4c9acfa8deec6006735dd99f184b161f52d576c86458",
+          "verified": "2026-10-25",
+          "file": "dashboard/c25289581f83.html"
+        },
+        {
+          "sha256": "a9c3b5818f016506374c5efc77b5048032c85279982765552b18931ca67ca18e",
+          "verified": "2026-10-25",
+          "file": "dashboard/a9c3b5818f01.html"
+        },
+        {
+          "sha256": "9f4696394fb7831d3e143842b9f57d02c7477a760bb5514f6776a159f9a434b8",
+          "verified": "2026-10-25",
+          "file": "dashboard/9f4696394fb7.html"
+        },
+        {
+          "sha256": "05b89cc63f0ac8129919eabfe5af836f9ba36e38391fced0367857f7be9b7c39",
+          "verified": "2026-10-25",
+          "file": "dashboard/05b89cc63f0a.html"
+        },
+        {
+          "sha256": "9885214de2ba17982894d325e7a736663da2d99b8a978be0555a409e0e1ac1b5",
+          "verified": "2026-10-26",
+          "file": "dashboard/9885214de2ba.html"
+        },
+        {
+          "sha256": "0bcbb80687917b549dd15f610ea8c6686a896e21ba08242a663c50d52d9661aa",
+          "verified": "2026-10-26",
+          "file": "dashboard/0bcbb8068791.html"
+        },
+        {
+          "sha256": "39875c45625e264143993e72b3a051112e725d0fd0e3111b2b30c982d1d5e9f7",
+          "verified": "2026-10-27",
+          "file": "dashboard/39875c45625e.html"
+        },
+        {
+          "sha256": "1924f3347ca098ff980b0d8216c102032571ae0d95eafd497c7e59aa345aab63",
+          "verified": "2026-11-01",
+          "file": "dashboard/1924f3347ca0.html"
+        },
+        {
+          "sha256": "7aa912ad7929f98f28eb8240195d233e3aecd009d96e91b76ddf057598fe9cc8",
+          "verified": "2026-11-01",
+          "file": "dashboard/7aa912ad7929.html"
+        },
+        {
+          "sha256": "71fa9b5382ffde53d8f9a1d92a25221aca1b9fac83b1b9018fa4b725ec524769",
+          "verified": "2026-11-02",
+          "file": "dashboard/71fa9b5382ff.html"
+        },
+        {
+          "sha256": "98fff17c7730a24fbf2e05a59462e332147f039c4f51843025776b6994b66fbf",
+          "verified": "2026-11-02",
+          "file": "dashboard/98fff17c7730.html"
+        },
+        {
+          "sha256": "9c38ce9acf34ae2ca61c95c187ee9c51d4fd3cabfedc7c50fff8a64160fd5039",
+          "verified": "2026-11-02",
+          "file": "dashboard/9c38ce9acf34.html"
+        },
+        {
+          "sha256": "01c0a3b9dbfba20b2196e90a6369179545398be1dbfe75b267c185c8271e3505",
+          "verified": "2026-11-02",
+          "file": "dashboard/01c0a3b9dbfb.html"
+        },
+        {
+          "sha256": "65a174a34973e8a2163b3d833e8e96c1589073a7efba0551c954ea3516d53057",
+          "verified": "2026-11-03",
+          "file": "dashboard/65a174a34973.html"
+        },
+        {
+          "sha256": "4a07ef237fed070d158d7d69579da05c15469612c4752be0f093136f2227974e",
+          "verified": "2026-11-03",
+          "file": "dashboard/4a07ef237fed.html"
+        },
+        {
+          "sha256": "c7ee6804b793fa587f8bb9741f10d0deabcac947a985d7485ad25b9c96f8c706",
+          "verified": "2026-11-03",
+          "file": "dashboard/c7ee6804b793.html"
+        },
+        {
+          "sha256": "79e6df7b911770b4214d473cbd5d71f16bd66ec526fa9e57a07c8ad01d4168d8",
+          "verified": "2026-11-03",
+          "file": "dashboard/79e6df7b9117.html"
+        },
+        {
+          "sha256": "31dd04033b33099334c968d78b539beb3f48fa6f4376e85bcfe0b19b80105e34",
+          "verified": "2026-11-03",
+          "file": "dashboard/31dd04033b33.html"
+        },
+        {
+          "sha256": "c5b352752ef1d7c7586ce0aef58d6e27bbea9e280772161b85f9b6d8c0975f51",
+          "verified": "2026-11-03",
+          "file": "dashboard/c5b352752ef1.html"
+        },
+        {
+          "sha256": "ad4437df8240f04e8d31f70f8c9752b936675b1b24eea7a68f6e8db95fdc8d69",
+          "verified": "2026-11-05",
+          "file": "dashboard/ad4437df8240.html"
+        },
+        {
+          "sha256": "5988e2a160f61581f4127b37634c3b2149c8442ed38f2e36c1ac9cd07b374044",
+          "verified": "2026-11-06",
+          "file": "dashboard/5988e2a160f6.html"
+        },
+        {
+          "sha256": "a4a7667523914352e2f46f26fb05fb729d3f31c0126ef13ab4acd29c824d13af",
+          "verified": "2026-11-06",
+          "file": "dashboard/a4a766752391.html"
+        },
+        {
+          "sha256": "bc2bd62992c3edda559cf8b15f9603d3148528eac9de5bbc7e68d071304abeac",
+          "verified": "2026-11-06",
+          "file": "dashboard/bc2bd62992c3.html"
+        },
+        {
+          "sha256": "91dac98f9379ec5892a6da6286f76a7240385b4f9aa74781c155a685b1a1d82d",
+          "verified": "2026-11-06",
+          "file": "dashboard/91dac98f9379.html"
+        },
+        {
+          "sha256": "cc6a79d0a34bd91720f52ff1a7f3162566202b68d6917c4151f65038cdd3f846",
+          "verified": "2026-11-07",
+          "file": "dashboard/cc6a79d0a34b.html"
+        },
+        {
+          "sha256": "0f84aadae184d6ddb440221619d9588e45fb40dcb775cb9bb3b0a3090d0cbe5e",
+          "verified": "2026-11-07",
+          "file": "dashboard/0f84aadae184.html"
+        },
+        {
+          "sha256": "0f71a54eb3a288d506c8f7a10299a187863d7309d5fc652023014f36579bfe01",
+          "verified": "2026-11-07",
+          "file": "dashboard/0f71a54eb3a2.html"
+        },
+        {
+          "sha256": "d1b4ba09ac77d04a917ea7be62c136bf597449de98b1c1fb58fa2ed02cb78159",
+          "verified": "2026-11-07",
+          "file": "dashboard/d1b4ba09ac77.html"
+        },
+        {
+          "sha256": "51df2d3972fca32e0afadebe97d432b2fb9b104b948cc9ccf38076f427a6e026",
+          "verified": "2026-11-07",
+          "file": "dashboard/51df2d3972fc.html"
+        },
+        {
+          "sha256": "ab92a01cfae33312f090b971802cd3ddc01a29c37ed0ada90d2b4a415d5fe2c7",
+          "verified": "2026-11-07",
+          "file": "dashboard/ab92a01cfae3.html"
+        },
+        {
+          "sha256": "e1dbc6beca6c55190c0c78ae424739d98e1c2dc5c3f4b4e85f56255fb42869a2",
+          "verified": "2026-11-08",
+          "file": "dashboard/e1dbc6beca6c.html"
+        },
+        {
+          "sha256": "7dd113b613290ccecb937b97b75ddafdb4f225d92210d95704a8139ae0372887",
+          "verified": "2026-11-08",
+          "file": "dashboard/7dd113b61329.html"
+        },
+        {
+          "sha256": "12031525f953efe402e32425b58f2797214703c60b3a922edb2a1b7162b2f93b",
+          "verified": "2026-11-08",
+          "file": "dashboard/12031525f953.html"
+        },
+        {
+          "sha256": "0ce851b873632a779cba34a1287853d006f9b9dbf1428a9a7f8d0b5da32cbccf",
+          "verified": "2026-11-08",
+          "file": "dashboard/0ce851b87363.html"
+        },
+        {
+          "sha256": "1d7ed5d0ffae14cf1c51bea7b7e99a749080ef2a1816563cc1f45c8826417084",
+          "verified": "2026-11-08",
+          "file": "dashboard/1d7ed5d0ffae.html"
+        },
+        {
+          "sha256": "721edfa281c94196be0f34fba50e7baf0718b3508e6bed32dafe25d7248d57b3",
+          "verified": "2026-11-08",
+          "file": "dashboard/721edfa281c9.html"
+        },
+        {
+          "sha256": "da5775b75d06200513c171ddee8549b05cce4ed89333cb34bdcb1fc7398827e3",
+          "verified": "2026-11-08",
+          "file": "dashboard/da5775b75d06.html"
+        },
+        {
+          "sha256": "98ac1d79642725fa216d223522689c457ea74510bd48385b07d6a8e57aa2ee31",
+          "verified": "2026-11-08",
+          "file": "dashboard/98ac1d796427.html"
+        },
+        {
+          "sha256": "ffbe87bfb53416ad9dd5e818767fb98cce2da59efb9d6703d6ad7128f64b3254",
+          "verified": "2026-11-08",
+          "file": "dashboard/ffbe87bfb534.html"
+        },
+        {
+          "sha256": "8c651841d644bf3020d087de0c47c3362de3afde207dcd750520a1f2b7dbc885",
+          "verified": "2026-11-08",
+          "file": "dashboard/8c651841d644.html"
+        },
+        {
+          "sha256": "71c6441fd7a8248803185cc2d6e104433415a0febd15708ae754ce918af6c861",
+          "verified": "2026-11-09",
+          "file": "dashboard/71c6441fd7a8.html"
+        },
+        {
+          "sha256": "91ccd01dce384943e9a4cbc59ad55f69b4abc021c7dd5a69e442e2a5388a614a",
+          "verified": "2026-11-09",
+          "file": "dashboard/91ccd01dce38.html"
+        },
+        {
+          "sha256": "8f6015fded6a8cd0e294de1986aa3c3e3a61b0f495f84fe9ad44143127a186ed",
+          "verified": "2026-11-09",
+          "file": "dashboard/8f6015fded6a.html"
+        },
+        {
+          "sha256": "b4132fbcf0317c01c59712b6114dfcb5e0fe314953eaaf2d0e751513f36b38a2",
+          "verified": "2026-11-11",
+          "file": "dashboard/b4132fbcf031.html"
+        },
+        {
+          "sha256": "1052cb71dd3590ac5f4775393bc1ebc71cd99632041dace32ccca9d593263acf",
+          "verified": "2026-11-11",
+          "file": "dashboard/1052cb71dd35.html"
+        },
+        {
+          "sha256": "0a32b32b9333f7e26c792f5d43d48748fe9600b778d5bfad70740da66b81bf1b",
+          "verified": "2026-11-12",
+          "file": "dashboard/0a32b32b9333.html"
+        },
+        {
+          "sha256": "358d73d7e53057bb089a829e1d87e8b0c2db4ff7041cb2145f2edaf7598b87cd",
+          "verified": "2026-11-13",
+          "file": "dashboard/358d73d7e530.html"
+        },
+        {
+          "sha256": "6d4eb62a3bc9d8eebb3817f1d6bc0c4a0c7170d73221e61362a338723ddb142d",
+          "verified": "2026-11-14",
+          "file": "dashboard/6d4eb62a3bc9.html"
+        },
+        {
+          "sha256": "0cb3b952ffed103bbe88f7ac8df4c15f32ca866c99c93502851b5d1cdf19c2f6",
+          "verified": "2026-11-14",
+          "file": "dashboard/0cb3b952ffed.html"
+        },
+        {
+          "sha256": "9fdf666021a26f31fc3999db3726582fd7f02bea418926bc6c0e084bcc1d11c2",
+          "verified": "2026-11-14",
+          "file": "dashboard/9fdf666021a2.html"
+        },
+        {
+          "sha256": "52c2b29a1af7dadf548c9224ae6580e78cf9706aa970471268c013d863253c6e",
+          "verified": "2026-11-15",
+          "file": "dashboard/52c2b29a1af7.html"
+        },
+        {
+          "sha256": "504e5bc10a2ef3a59f24e3d6a3306d34e37e2041aabb6f3a7a5250df3b0f6026",
+          "verified": "2026-11-15",
+          "file": "dashboard/504e5bc10a2e.html"
+        },
+        {
+          "sha256": "c8a82676f50e069f879ceefe17b879c86f17abfeb1f73799bdc6c7c59d02e6a9",
+          "verified": "2026-11-16",
+          "file": "dashboard/c8a82676f50e.html"
+        },
+        {
+          "sha256": "be5180a3ee274d189c13732a5948ab075413e51c5b461f271eec628cad90cc27",
+          "verified": "2026-11-17",
+          "file": "dashboard/be5180a3ee27.html"
+        },
+        {
+          "sha256": "c3cb6fc883b92aff39fafe86da31a75f5eb602882583cc3014f3e33a4014331c",
+          "verified": "2026-11-17",
+          "file": "dashboard/c3cb6fc883b9.html"
+        },
+        {
+          "sha256": "0235096ee962d33beca60d3882ddb57793eac00b84738f12915f751e2da8b286",
+          "verified": "2026-11-17",
+          "file": "dashboard/0235096ee962.html"
+        },
+        {
+          "sha256": "45cb4e9cc7cd8c450f45a1135b0d528591136b45a6c12502e753b0420866cb06",
+          "verified": "2026-11-20",
+          "file": "dashboard/45cb4e9cc7cd.html"
+        },
+        {
+          "sha256": "9df64e764c1f4f4cd9545747f1ab135aa9dc703e022ad6e45c6e56691e217331",
+          "verified": "2026-11-20",
+          "file": "dashboard/9df64e764c1f.html"
+        },
+        {
+          "sha256": "023db0dd40cb3d45c7d8cbf165d9b7adf71f8ef4c6e92f2559f816fb108217d5",
+          "verified": "2026-11-21",
+          "file": "dashboard/023db0dd40cb.html"
+        },
+        {
+          "sha256": "bc3fe9521a64ed70feb981d7a05ed9b81dae0adb3d5b15a4cbb1c5e874f97b95",
+          "verified": "2026-11-21",
+          "file": "dashboard/bc3fe9521a64.html"
+        },
+        {
+          "sha256": "01224e4e2bcb59e3a349ce60bfde0093a02f101451287de3b82e9e5a382b293d",
+          "verified": "2026-11-22",
+          "file": "dashboard/01224e4e2bcb.html"
+        },
+        {
+          "sha256": "c46d70d34cd89a1e00cdab417d5c047df7edd95021cfa8bc0989dec7a2e51286",
+          "verified": "2026-11-22",
+          "file": "dashboard/c46d70d34cd8.html"
+        },
+        {
+          "sha256": "46e976b358cc9d81313178a45ad50139c7e75369f44fb3e8a2c62af657b6b271",
+          "verified": "2026-11-23",
+          "file": "dashboard/46e976b358cc.html"
+        },
+        {
+          "sha256": "cb0b57df8facab34233da891d81dfc5311273d78a7d4801f5f98952399a123a2",
+          "verified": "2026-12-04",
+          "file": "dashboard/cb0b57df8fac.html"
+        },
+        {
+          "sha256": "3bb9b72f933c685c77e539d0a578ef3083420e147866bb8fcf52cf47836c0ed4",
+          "verified": "2026-12-06",
+          "file": "dashboard/3bb9b72f933c.html"
+        },
+        {
+          "sha256": "ae0e13bb5706a39735d0c553f37255586d95ce02138343ffc35fe7e5dbdba7af",
+          "verified": "2026-12-06",
+          "file": "dashboard/ae0e13bb5706.html"
+        },
+        {
+          "sha256": "5893c164c8010518d357c5a8c76c77bdb259e40b4e0388ebc5778b31d20764b9",
+          "verified": "2026-12-08",
+          "file": "dashboard/5893c164c801.html"
+        },
+        {
+          "sha256": "056c68c1886886ebee7e50acf74c0bd3400ac332fab827cc99d697d3d8bc390d",
+          "verified": "2026-12-08",
+          "file": "dashboard/056c68c18868.html"
+        },
+        {
+          "sha256": "fedc41706d6a5221f6af2a35380844b16cf4e3b53678df84a7d40a83c5d68780",
+          "verified": "2026-12-08",
+          "file": "dashboard/fedc41706d6a.html"
+        },
+        {
+          "sha256": "91ceb8d8d8fad15972a76c78c1a7e001ee1024a7514f97e67c6b173fe4ca4679",
+          "verified": "2026-12-13",
+          "file": "dashboard/91ceb8d8d8fa.html"
+        },
+        {
+          "sha256": "c7059585ba43707b8132c2ad232343c2a0cbe39655567eb38e8bd6e2ca7c0cfe",
+          "verified": "2026-12-13",
+          "file": "dashboard/c7059585ba43.html"
+        },
+        {
+          "sha256": "91fa051566d33c169222ae97ad4da66f77c20161bdbadb28a855b820bb487a74",
+          "verified": "2026-12-13",
+          "file": "dashboard/91fa051566d3.html"
+        },
+        {
+          "sha256": "75f9fdb162fb45e79647e6da1991cf0f6a7ad71008a4d18fce1f8800758ff2d0",
+          "verified": "2026-12-13",
+          "file": "dashboard/75f9fdb162fb.html"
+        },
+        {
+          "sha256": "ae6a95e146c8783935470ad63b65647e6a3ad582faee41a13369ff21cfdbbe26",
+          "verified": "2026-12-13",
+          "file": "dashboard/ae6a95e146c8.html"
+        },
+        {
+          "sha256": "30d378c8e8e345860b1541507d61459177b497f872869f7e96c22d758de01d1b",
+          "verified": "2026-12-13",
+          "file": "dashboard/30d378c8e8e3.html"
+        }
+      ]
+    },
+    "templates/work/board.html": {
+      "sha256": "18a5940c5387e9e324f40fca76ffe8398b286862fb2fe9ba33371d48eb78d7fc",
+      "verified": "2026-12-14",
+      "fixtures": [
+        "work-board",
+        "work-board-live",
+        "placeholder"
+      ],
+      "modes": [
+        "--auto --no-browser"
+      ],
+      "history": [
+        {
+          "sha256": "a64e05242cb3408383888ea7bf17a68e76202d2d7079f0f0554704c4f900e55a",
+          "verified": "2026-10-22",
+          "file": "board/a64e05242cb3.html",
+          "note": "the template as the .github mirror held it at fc75233"
+        },
+        {
+          "sha256": "f810b2201f2954445805c1a24a26e96e1b78008c95c6f61bc4c89c596a80c17d",
+          "verified": "2026-10-22",
+          "file": "board/f810b2201f29.html",
+          "note": "the template as the .github mirror held it at 8d75833"
+        },
+        {
+          "sha256": "7d4160b6b6fe11b36765ffbb2569110b9c43ed9625441a2f8b43ebdf3cfa544c",
+          "verified": "2026-10-22",
+          "file": "board/7d4160b6b6fe.html",
+          "note": "the template as the .github mirror held it at ca81916"
+        },
+        {
+          "sha256": "4e08facf9a61e42a86729765789f692cd20641e5d0e53773bfb639fc9b485606",
+          "verified": "2026-10-22",
+          "file": "board/4e08facf9a61.html",
+          "note": "the template as the .github mirror held it at e145c8d"
+        },
+        {
+          "sha256": "8d7db6a3613eaa83ba1c9410682314b0e406768d2b8797cbab95a422c71e60d2",
+          "verified": "2026-10-23",
+          "file": "board/8d7db6a3613e.html",
+          "note": "the template as the .github mirror held it at cb0b0ff"
+        },
+        {
+          "sha256": "ed39a6db3fdf08a64062cd97d4f1c7089e53adb0a0d71d255c1c30c5cd1c9fc4",
+          "verified": "2026-10-23",
+          "file": "board/ed39a6db3fdf.html",
+          "note": "the template as the .github mirror held it at bfe42d5"
+        },
+        {
+          "sha256": "f38d1a6bc0fedcfe52e7798fefe2373941a8b132b6966733a41614a01570a233",
+          "verified": "2026-10-23",
+          "file": "board/f38d1a6bc0fe.html",
+          "note": "the template as the .github mirror held it at 5b08542"
+        },
+        {
+          "sha256": "5917a2ccef709e153bdba4cd65eb9875a3a09e5d51df6fcedc9e720b398bf5e5",
+          "verified": "2026-10-23",
+          "file": "board/5917a2ccef70.html",
+          "note": "the template as the .github mirror held it at 9042177"
+        },
+        {
+          "sha256": "dae12c9812c79bad3adfce4a9a6a94a6c80294895c7cb3ca7ddd17924308d98b",
+          "verified": "2026-10-25",
+          "file": "board/dae12c9812c7.html",
+          "note": "the template as the .github mirror held it at 936bb20"
+        },
+        {
+          "sha256": "0cf4347cbd14033697c0058cbf0cb50a4d6420c7dc6ec3d47b3cff06b8d23c38",
+          "verified": "2026-10-25",
+          "file": "board/0cf4347cbd14.html",
+          "note": "the template as the .github mirror held it at 1971cc4"
+        },
+        {
+          "sha256": "759f09637132a3565e7f7cdb9383a35a716f30d2471d88a3a8816ab8b16849bc",
+          "verified": "2026-10-25",
+          "file": "board/759f09637132.html",
+          "note": "the template as the .github mirror held it at 72d07f0"
+        },
+        {
+          "sha256": "dded6b026fcd95ad02a826fb38204ad2d573405762204d5ea20db8708145d431",
+          "verified": "2026-10-25",
+          "file": "board/dded6b026fcd.html",
+          "note": "the template as the .github mirror held it at a3de3ee"
+        },
+        {
+          "sha256": "535a785cfd1caf0a554a148e543524a579c17ad558c1db4c53ea6f7b19fabea8",
+          "verified": "2026-10-25",
+          "file": "board/535a785cfd1c.html",
+          "note": "the template as the .github mirror held it at 736845e"
+        },
+        {
+          "sha256": "310c0eea821fffcb8881e62f127f57890d09ab9712c000db961c67114760ec1e",
+          "verified": "2026-10-25",
+          "file": "board/310c0eea821f.html",
+          "note": "the template as the .github mirror held it at af26fb7"
+        },
+        {
+          "sha256": "16f02537531755d434d907245d93225701da6f124f11cfb32eb017f9b2afaaf7",
+          "verified": "2026-10-25",
+          "file": "board/16f025375317.html",
+          "note": "the template as the .github mirror held it at 19b02be"
+        },
+        {
+          "sha256": "49bf5233c174d675586f8a64b1c01099d17ea3839a69bdee3aa08befcc9e53e3",
+          "verified": "2026-10-25",
+          "file": "board/49bf5233c174.html",
+          "note": "the template as admin-team/dashboards-skill/25 left it"
+        },
+        {
+          "sha256": "8b2363370f2f0ece6d6070b26abbb5ef5fd03aa0fb18c7ed0e702322ff45b1ae",
+          "verified": "2026-10-25",
+          "file": "board/8b2363370f2f.html"
+        },
+        {
+          "sha256": "ce88331c00e792bd6534144e7cb92cc3139daa4881ee73928d02d9f4de2b6259",
+          "verified": "2026-10-25",
+          "file": "board/ce88331c00e7.html",
+          "note": "the template as admin-team/dashboards-skill/26 left it"
+        },
+        {
+          "sha256": "3697606b498575c18f735f6abf3ce70c2995ab6720d143bffb1976dfe97798c4",
+          "verified": "2026-10-25",
+          "file": "board/3697606b4985.html",
+          "note": "the template as admin-team/dashboards-skill/22 left it"
+        },
+        {
+          "sha256": "f4ddc9e3f7913f8299918c3bca841bdc1ee000773b9e65e6935b60ce1607d4e1",
+          "verified": "2026-10-25",
+          "file": "board/f4ddc9e3f791.html"
+        },
+        {
+          "sha256": "5d4c69b120c066106facb909a9736c00f8e4daf90e3c8119a4e6aa0e63de7b76",
+          "verified": "2026-10-25",
+          "file": "board/5d4c69b120c0.html"
+        },
+        {
+          "sha256": "ee10c2c23f5da3db013e65efd348a1a463bd9cce762625cc1fc2292c0bb52c22",
+          "verified": "2026-10-25",
+          "file": "board/ee10c2c23f5d.html"
+        },
+        {
+          "sha256": "21f6ac0975ffa10e1edd328f7e76ee83b85121e136883685310a08e370782262",
+          "verified": "2026-10-25",
+          "file": "board/21f6ac0975ff.html"
+        },
+        {
+          "sha256": "e431878c5bf15e36eb95953427160565b2354caa144163fa65403167c40efb80",
+          "verified": "2026-10-26",
+          "file": "board/e431878c5bf1.html"
+        },
+        {
+          "sha256": "42b0d335519764000b05e196cfa4ef801d7396494c53bf8fcbf5021dde4ffe9b",
+          "verified": "2026-10-26",
+          "file": "board/42b0d3355197.html"
+        },
+        {
+          "sha256": "4644e0e9191150164bf8237e8fc5ee6dbd09ec15f4c8b6d4c42879e64454798f",
+          "verified": "2026-10-27",
+          "file": "board/4644e0e91911.html"
+        },
+        {
+          "sha256": "22c91cc746ab1f5fe994568d41ccf837253852cb84e6b6542438e332e3f45629",
+          "verified": "2026-11-01",
+          "file": "board/22c91cc746ab.html"
+        },
+        {
+          "sha256": "914d3ac47286df4a99d49292641e9384a464f127597da9d4033cbf1de5283810",
+          "verified": "2026-11-03",
+          "file": "board/914d3ac47286.html"
+        },
+        {
+          "sha256": "bdc3cb42f811c967178c663d35b97b5fc7157beb06374112578f9dafadc6bd5e",
+          "verified": "2026-11-03",
+          "file": "board/bdc3cb42f811.html"
+        },
+        {
+          "sha256": "2e0aaf997fc7453bf3b596d12afb8cd88c5b7b93dd74b4362b3e3685c7340841",
+          "verified": "2026-11-06",
+          "file": "board/2e0aaf997fc7.html"
+        },
+        {
+          "sha256": "eedc0880dcb834b05c17529596b49f98111e5b22cea52bf966d3736f9a17f861",
+          "verified": "2026-11-06",
+          "file": "board/eedc0880dcb8.html"
+        },
+        {
+          "sha256": "17d8de23f35ede4c124dc94d669cc3567847f87829a0358c78e1e4ed07f1e557",
+          "verified": "2026-11-06",
+          "file": "board/17d8de23f35e.html"
+        },
+        {
+          "sha256": "f71869b118d2b19c7b7b53284ae767f87721e5babce27be9a44b6f91c171eaa4",
+          "verified": "2026-11-07",
+          "file": "board/f71869b118d2.html"
+        },
+        {
+          "sha256": "0f6b626c205316eab521547ca54b0cd72c61a8501d90d21fa3c371d493bb41b1",
+          "verified": "2026-11-07",
+          "file": "board/0f6b626c2053.html"
+        },
+        {
+          "sha256": "c22a407ef64b98195b353198579ad104b82ce73159a398fb67cafba788e94dc4",
+          "verified": "2026-11-08",
+          "file": "board/c22a407ef64b.html"
+        },
+        {
+          "sha256": "ab932bcf2199333c9472c5bae8de818494870b688b1e6656a729e15be9eb17e9",
+          "verified": "2026-11-08",
+          "file": "board/ab932bcf2199.html"
+        },
+        {
+          "sha256": "86fe1c385c4aae99dd47d031c63f88c7258cbe9f22c0521ae70e995bd173fd37",
+          "verified": "2026-11-08",
+          "file": "board/86fe1c385c4a.html"
+        },
+        {
+          "sha256": "5d2c8aa9e13095d10ff46c2f4dde817b5e5f683c805942ae02e7540fec06ed6c",
+          "verified": "2026-11-08",
+          "file": "board/5d2c8aa9e130.html"
+        },
+        {
+          "sha256": "30fd67e9c85bbdb96bdf74e2e37d01627919215f74795af46e18fdc729197309",
+          "verified": "2026-11-08",
+          "file": "board/30fd67e9c85b.html"
+        },
+        {
+          "sha256": "461e24e34d55e403a146947e8a87c323e35edc3f27294a35ee4f962b87c58bfe",
+          "verified": "2026-11-09",
+          "file": "board/461e24e34d55.html"
+        },
+        {
+          "sha256": "92c2b3176c8dba967bb25000081ffa85f252eb7de3bf93671cae226e5736f2bd",
+          "verified": "2026-11-09",
+          "file": "board/92c2b3176c8d.html"
+        },
+        {
+          "sha256": "5450b9c4d89ec6b634ef223e44bbb4b9611c4d6e517cd4fffa4f642f3117a82d",
+          "verified": "2026-11-09",
+          "file": "board/5450b9c4d89e.html"
+        },
+        {
+          "sha256": "4eb749c9ed9b7ca3cd81711faca67ead634a7776ccfa490baa76712b4bbb359a",
+          "verified": "2026-11-09",
+          "file": "board/4eb749c9ed9b.html"
+        },
+        {
+          "sha256": "a92158a6ecbdf9d27311acd00688cb1ec59b10511311a23b5102359b8f815522",
+          "verified": "2026-11-13",
+          "file": "board/a92158a6ecbd.html"
+        },
+        {
+          "sha256": "5b71a0521e8a903c396344d701e25845393c08b3b50daf547021829407b69d53",
+          "verified": "2026-11-14",
+          "file": "board/5b71a0521e8a.html"
+        },
+        {
+          "sha256": "5554121e4986e48cf05ef7dd4ef3ed6e7f7b448fee9d682e33bb85f17113578c",
+          "verified": "2026-11-17",
+          "file": "board/5554121e4986.html"
+        },
+        {
+          "sha256": "cbe8917e3adcbf8ba759d4e0d176cdbfa759b06e5e54ec51a2f0f6069e789331",
+          "verified": "2026-11-22",
+          "file": "board/cbe8917e3adc.html"
+        },
+        {
+          "sha256": "4a4f3ca40dd22bb2f3e08301ec0ba143d090a0950c52fd4f213ef94c45145c25",
+          "verified": "2026-11-23",
+          "file": "board/4a4f3ca40dd2.html"
+        },
+        {
+          "sha256": "148676999f37715288615d3bde5b0f5e4cb5203b290d82b9fca8bc6b14709ab3",
+          "verified": "2026-12-04",
+          "file": "board/148676999f37.html"
+        },
+        {
+          "sha256": "1dada87833702671ee67a73c88e02749bcccb0f2214c95b7eaa091f714adca03",
+          "verified": "2026-12-04",
+          "file": "board/1dada8783370.html"
+        },
+        {
+          "sha256": "4a8e462ad5a8feba79c09708aaa3139411020d2b06faf200cf5ecddec925015c",
+          "verified": "2026-12-06",
+          "file": "board/4a8e462ad5a8.html"
+        },
+        {
+          "sha256": "6268d13e9525ba4cdafc097682257c96cc9989e8f0a59d1951ee48ff282b2498",
+          "verified": "2026-12-08",
+          "file": "board/6268d13e9525.html"
+        },
+        {
+          "sha256": "bb97ae8f2fd80a1ccd8f7c2c33abaa6f52b9ea27d3bdc2b1c23eeb4fb0e5eb4d",
+          "verified": "2026-12-13",
+          "file": "board/bb97ae8f2fd8.html"
+        },
+        {
+          "sha256": "18a5940c5387e9e324f40fca76ffe8398b286862fb2fe9ba33371d48eb78d7fc",
+          "verified": "2026-12-13",
+          "file": "board/18a5940c5387.html"
+        }
+      ]
+    },
+    "templates/state/system.html": {
+      "sha256": "3732942a353cd130d9c8913f1e44a8f20bd51604e39fdd80685ad3015e6024f9",
+      "verified": "2026-12-14",
+      "fixtures": [
+        "placeholder"
+      ],
+      "modes": [
+        "--auto --no-browser"
+      ],
+      "history": [
+        {
+          "sha256": "f21fac3fd2fb89b3d765533ad110edf7a21a6b97260ad0d852a24286cb27c168",
+          "verified": "2026-10-22",
+          "file": "system/f21fac3fd2fb.html",
+          "note": "the template as the .github mirror held it at fc75233"
+        },
+        {
+          "sha256": "8aa315f0d6527db3a3d45f3368181418fb23123afb775955ca720d4b409550d9",
+          "verified": "2026-10-22",
+          "file": "system/8aa315f0d652.html",
+          "note": "the template as the .github mirror held it at 96682a5"
+        },
+        {
+          "sha256": "75864b3f739dacde24f823be3da43d26917c4ddfa922a58ac4170877a76719f3",
+          "verified": "2026-10-22",
+          "file": "system/75864b3f739d.html",
+          "note": "the template as the .github mirror held it at 8d75833"
+        },
+        {
+          "sha256": "0d6b6c9a903d1e83e9896ad1bf3be7434cb29f0eec50675d2ba456ecea41e6eb",
+          "verified": "2026-10-23",
+          "file": "system/0d6b6c9a903d.html",
+          "note": "the template as the .github mirror held it at bfe42d5"
+        },
+        {
+          "sha256": "9bb945b231913106bac84fd5556d8fb658f464afde597371f54efe35097041fd",
+          "verified": "2026-10-23",
+          "file": "system/9bb945b23191.html",
+          "note": "the template as the .github mirror held it at 5b08542"
+        },
+        {
+          "sha256": "bb7b5fd1a164201401582a03c782add015ea563efeb8ea940c1b509b7de7b729",
+          "verified": "2026-10-23",
+          "file": "system/bb7b5fd1a164.html",
+          "note": "the template as the .github mirror held it at 9042177"
+        },
+        {
+          "sha256": "7d64b053de8a3eda9a7c7ebd8cf2b624769e9b7a4f48039eef6e0cac9340221a",
+          "verified": "2026-10-25",
+          "file": "system/7d64b053de8a.html",
+          "note": "the template as the .github mirror held it at 936bb20"
+        },
+        {
+          "sha256": "dd5e309c790c4007b4a29eaf27f7bc02c6cd0d4f24333f31377509e3fa1befcf",
+          "verified": "2026-10-25",
+          "file": "system/dd5e309c790c.html",
+          "note": "the template as the .github mirror held it at 72d07f0"
+        },
+        {
+          "sha256": "38571c8715a895107e1112334c30f6f14062fb3bee8f2f994790a69f6a75f55d",
+          "verified": "2026-10-25",
+          "file": "system/38571c8715a8.html",
+          "note": "the template as the .github mirror held it at a3de3ee"
+        },
+        {
+          "sha256": "719a6592abcf78ea16632b10c5a23f57670981033fbfc8090cc29a04944acaa0",
+          "verified": "2026-10-25",
+          "file": "system/719a6592abcf.html",
+          "note": "the template as the .github mirror held it at 736845e"
+        },
+        {
+          "sha256": "13b25108adb3986840bb5793114984aa1a46f0d89b53252d3759ba8a8a91459f",
+          "verified": "2026-10-25",
+          "file": "system/13b25108adb3.html",
+          "note": "the template as the .github mirror held it at e208988"
+        },
+        {
+          "sha256": "cb1c69615c819c1a1b527242061e54d187d9ade0b1347fa92f0498f10b8d9a39",
+          "verified": "2026-10-25",
+          "file": "system/cb1c69615c81.html",
+          "note": "the template as admin-team/dashboards-skill/25 left it"
+        },
+        {
+          "sha256": "fb27a74989e9db907edc72553cf67f0aa3fef28b5c9dba2a8e118ff9b8c9b122",
+          "verified": "2026-10-25",
+          "file": "system/fb27a74989e9.html",
+          "note": "the template as admin-team/dashboards-skill/26 left it"
+        },
+        {
+          "sha256": "9904fd7eefd6aa30761435a74c31290ce640cb4206fe104257491429374e45aa",
+          "verified": "2026-10-25",
+          "file": "system/9904fd7eefd6.html"
+        },
+        {
+          "sha256": "7079cdecca5003a941ea43eec54b220106ef84e3aac9245fefb7c9ca2d349526",
+          "verified": "2026-10-25",
+          "file": "system/7079cdecca50.html"
+        },
+        {
+          "sha256": "355806d3fe4d05745a97b0abef05fb745ef903413eeef6249e975d0f72a957f7",
+          "verified": "2026-10-27",
+          "file": "system/355806d3fe4d.html"
+        },
+        {
+          "sha256": "559953c08e361297d8e727cbae8a3c4b1bbf3fac0aa278a836cb12fd4499979f",
+          "verified": "2026-11-01",
+          "file": "system/559953c08e36.html"
+        },
+        {
+          "sha256": "74b952b96000dc735dd2afb7df2474b26770eaab6f6f06e6aabdd27786237405",
+          "verified": "2026-11-03",
+          "file": "system/74b952b96000.html"
+        },
+        {
+          "sha256": "92aaf9a6ee08d6c338078719a378dcb4a4c1c74bca2801760e7588277f2102eb",
+          "verified": "2026-11-06",
+          "file": "system/92aaf9a6ee08.html"
+        },
+        {
+          "sha256": "5f057c0a8cf582d3f159e776ad1e9544760f79848d5efddf52be0e5037a7c945",
+          "verified": "2026-11-06",
+          "file": "system/5f057c0a8cf5.html"
+        },
+        {
+          "sha256": "7e98b13e83c11357a2060fb01b99653724deaf3f4e7c453e9fc04cbe1b0f2789",
+          "verified": "2026-11-06",
+          "file": "system/7e98b13e83c1.html"
+        },
+        {
+          "sha256": "c74a4b31eaab91ee9a33752c55fbc2edce1ee648b97a3107502a8153ad579666",
+          "verified": "2026-11-06",
+          "file": "system/c74a4b31eaab.html"
+        },
+        {
+          "sha256": "d1714983bc74a25f8d1f10d61934a92ac0c2eaed26ceabe8905863233992519b",
+          "verified": "2026-11-07",
+          "file": "system/d1714983bc74.html"
+        },
+        {
+          "sha256": "75b6d13e5ebba0f4dc7ad08027ef503de9f49881a57c30b927054246a8573044",
+          "verified": "2026-11-07",
+          "file": "system/75b6d13e5ebb.html"
+        },
+        {
+          "sha256": "861afb6b19f57cf8a5b129d306357888a12d7520f39cc88ea6d36413aae4568e",
+          "verified": "2026-11-07",
+          "file": "system/861afb6b19f5.html"
+        },
+        {
+          "sha256": "805d4be371e01f6f604cdb10955aecf52da3b30d994bff7e760082f225599f75",
+          "verified": "2026-11-07",
+          "file": "system/805d4be371e0.html"
+        },
+        {
+          "sha256": "098a00eb84bb228bcc73dd41e3bf72aefcb5a92598249465c70d4c3f2f234b13",
+          "verified": "2026-11-08",
+          "file": "system/098a00eb84bb.html"
+        },
+        {
+          "sha256": "fefd84832eee0975e781a6f49cf060076bfbf1172a6fd54707e0d0af8fbf7384",
+          "verified": "2026-11-09",
+          "file": "system/fefd84832eee.html"
+        },
+        {
+          "sha256": "65d4a662f5f3d4b58a499083601d700279d26b9907dab622190f8c87c33e0b59",
+          "verified": "2026-11-09",
+          "file": "system/65d4a662f5f3.html"
+        },
+        {
+          "sha256": "eccc24b4c5cf89fc0546050f9c29cf07fc731b95f768fe3925586b121a9e1b8c",
+          "verified": "2026-11-14",
+          "file": "system/eccc24b4c5cf.html"
+        },
+        {
+          "sha256": "6c25e78f67b8c9bfc5ac3364f3598b29b3837a4cc65fa2ecd3dafbb8c7e5315a",
+          "verified": "2026-11-17",
+          "file": "system/6c25e78f67b8.html"
+        },
+        {
+          "sha256": "e12c8e452cdce294448127cea117a4596cef83bfc6fda8271fdb8e3b817a6b82",
+          "verified": "2026-11-22",
+          "file": "system/e12c8e452cdc.html"
+        },
+        {
+          "sha256": "024053ee1f61335ae73b26494341633d9c4271d3e3405300ab7d663e86e52841",
+          "verified": "2026-11-23",
+          "file": "system/024053ee1f61.html"
+        },
+        {
+          "sha256": "7228a0325deb9f3a11634422ec4ca61e285f5fc098809e59e7e31d95ef600ef6",
+          "verified": "2026-12-04",
+          "file": "system/7228a0325deb.html"
+        },
+        {
+          "sha256": "2b00738b867e17568575eeb0ebb7b9ff8a1ba684a3e2e10eb51c1085748dfc16",
+          "verified": "2026-12-06",
+          "file": "system/2b00738b867e.html"
+        },
+        {
+          "sha256": "fffd27ec2d34a4cb2fa9d29ef47856ae628a4bba25704c5534323bb0f0a991c6",
+          "verified": "2026-12-08",
+          "file": "system/fffd27ec2d34.html"
+        },
+        {
+          "sha256": "8c65fdede0e61245f09ed5b8b3ef8602b5c2fcbd498adb5c23e9c5f9b5282764",
+          "verified": "2026-12-13",
+          "file": "system/8c65fdede0e6.html"
+        },
+        {
+          "sha256": "782ba82166eb6a7185aaee8a96a3bdb6f5ee1d2858f31e7aa391305e1f94c446",
+          "verified": "2026-12-13",
+          "file": "system/782ba82166eb.html"
+        },
+        {
+          "sha256": "3732942a353cd130d9c8913f1e44a8f20bd51604e39fdd80685ad3015e6024f9",
+          "verified": "2026-12-13",
+          "file": "system/3732942a353c.html"
+        }
+      ]
+    },
+    "templates/state/supersystem.html": {
+      "sha256": "db9e53353132e6f6c268c37d142e7329d530e1bcb6572e6a36706ecedcd9607d",
+      "verified": "2026-12-14",
+      "fixtures": [
+        "placeholder"
+      ],
+      "modes": [
+        "--auto --no-browser"
+      ],
+      "history": [
+        {
+          "sha256": "03a37618f2b9a8fe3917d8daf384b15088270d2d47f72b7bfe3c97b5482144fb",
+          "verified": "2026-10-22",
+          "file": "supersystem/03a37618f2b9.html",
+          "note": "the template as the .github mirror held it at fc75233"
+        },
+        {
+          "sha256": "f03609a4c480c796efe627ca9dd2bc8de9cdcce291907719c3deb2b15eb24802",
+          "verified": "2026-10-22",
+          "file": "supersystem/f03609a4c480.html",
+          "note": "the template as the .github mirror held it at 96682a5"
+        },
+        {
+          "sha256": "d33c94efcf8ca0bfb5a1b2db3417682f55920d6210699f4419d34a2f85767db8",
+          "verified": "2026-10-22",
+          "file": "supersystem/d33c94efcf8c.html",
+          "note": "the template as the .github mirror held it at 8d75833"
+        },
+        {
+          "sha256": "d7ca6f1ca85534bc130ae76f961a044db506ff75aacd080c18f537124c380228",
+          "verified": "2026-10-22",
+          "file": "supersystem/d7ca6f1ca855.html",
+          "note": "the template as the .github mirror held it at ca81916"
+        },
+        {
+          "sha256": "c857a9ac62feeb4aa8f97055a4a6ccbecba75b006c35e3e49def136c847e54f8",
+          "verified": "2026-10-23",
+          "file": "supersystem/c857a9ac62fe.html",
+          "note": "the template as the .github mirror held it at bfe42d5"
+        },
+        {
+          "sha256": "ceb2a9360cc1eddf732edb2e6ac25910aaba4b2dbed6470a4e0169e275094fb4",
+          "verified": "2026-10-23",
+          "file": "supersystem/ceb2a9360cc1.html",
+          "note": "the template as the .github mirror held it at 5b08542"
+        },
+        {
+          "sha256": "348defb341c1cfb23a5af19f75ae9deaa3bc83a458a344db6cc3fa983cbdf003",
+          "verified": "2026-10-23",
+          "file": "supersystem/348defb341c1.html",
+          "note": "the template as the .github mirror held it at 9042177"
+        },
+        {
+          "sha256": "3844aa7f3603efd8b2c022fdb909a18ffbfd48eeaab9ecd06deca0baed02736e",
+          "verified": "2026-10-25",
+          "file": "supersystem/3844aa7f3603.html",
+          "note": "the template as the .github mirror held it at 936bb20"
+        },
+        {
+          "sha256": "bc67b4c30310e35fd21263f794f99d8d09d1387bf9591d68d97fcf0922880b64",
+          "verified": "2026-10-25",
+          "file": "supersystem/bc67b4c30310.html",
+          "note": "the template as the .github mirror held it at 72d07f0"
+        },
+        {
+          "sha256": "bbd3057f44c0e90050cdefabe482db458a77f38c6fc8d86d30fd71ab0cdd0b6b",
+          "verified": "2026-10-25",
+          "file": "supersystem/bbd3057f44c0.html",
+          "note": "the template as the .github mirror held it at a3de3ee"
+        },
+        {
+          "sha256": "4bfd92c464de925ad5fd22633048e0ac6ee61cf3cd52ec41472b0dc409000241",
+          "verified": "2026-10-25",
+          "file": "supersystem/4bfd92c464de.html",
+          "note": "the template as the .github mirror held it at 736845e"
+        },
+        {
+          "sha256": "1a1739eecb482f9cd58a76ea7bd296af7e7df43170562a05e0790d6a84deed7d",
+          "verified": "2026-10-25",
+          "file": "supersystem/1a1739eecb48.html",
+          "note": "the template as the .github mirror held it at e208988"
+        },
+        {
+          "sha256": "f9c135b6098dd29432e52c88a80e3fa26431e1ff953e1981b64e595bb5fe0d42",
+          "verified": "2026-10-25",
+          "file": "supersystem/f9c135b6098d.html",
+          "note": "the template as admin-team/dashboards-skill/25 left it"
+        },
+        {
+          "sha256": "94273edcff045760f57eee10ac0066a2eec3b8008f0859c8cd245599fcbeeb7c",
+          "verified": "2026-10-25",
+          "file": "supersystem/94273edcff04.html",
+          "note": "the template as admin-team/dashboards-skill/26 left it"
+        },
+        {
+          "sha256": "9b877b5e17b6704369763ab18d87feb4e61b71ae8c61a91dbdc6bc80d3fa2214",
+          "verified": "2026-10-25",
+          "file": "supersystem/9b877b5e17b6.html"
+        },
+        {
+          "sha256": "a4683c42f4c52e6922328794b352afb99194d243aa2a63474dd24430cee5f070",
+          "verified": "2026-10-25",
+          "file": "supersystem/a4683c42f4c5.html"
+        },
+        {
+          "sha256": "e1088741285ac0b3b1e0d35e8e921069d48bce22c5b8becd558c8223c5164a65",
+          "verified": "2026-10-25",
+          "file": "supersystem/e1088741285a.html"
+        },
+        {
+          "sha256": "0dfaeff5566295ea1236a4285eb7e75d254cca997d94b6d9e640eb1b44489cab",
+          "verified": "2026-10-26",
+          "file": "supersystem/0dfaeff55662.html"
+        },
+        {
+          "sha256": "5890e83894f2488b05099e8bae302526316f3822eafdd00d9f65c20bc0d4e3be",
+          "verified": "2026-10-27",
+          "file": "supersystem/5890e83894f2.html"
+        },
+        {
+          "sha256": "ce35840766c1ca9b9ccd7a7cea785237296fb867a0d9d13bc94ce6930193a566",
+          "verified": "2026-10-27",
+          "file": "supersystem/ce35840766c1.html"
+        },
+        {
+          "sha256": "8cb2448eb5779c7b1dd5e67cf8fbca2f5f89dae7380561956519d94783aac3bc",
+          "verified": "2026-11-01",
+          "file": "supersystem/8cb2448eb577.html"
+        },
+        {
+          "sha256": "36bf47e677c153afe5a40503e77a52da3ec664155241a41c1dca03f8ba017c6a",
+          "verified": "2026-11-03",
+          "file": "supersystem/36bf47e677c1.html"
+        },
+        {
+          "sha256": "408a037a8841946d99c856553ec085a2ceefde3a4bfdabc207ac34950ebce65f",
+          "verified": "2026-11-03",
+          "file": "supersystem/408a037a8841.html"
+        },
+        {
+          "sha256": "0347e2f0e7458a832876dda17d0720b649bf3f771301c4fb87f2fa895fb6801c",
+          "verified": "2026-11-06",
+          "file": "supersystem/0347e2f0e745.html"
+        },
+        {
+          "sha256": "59a9cf10ae923f1ace701e1cf8eeede9ab45ccd77242e0729e7bd4e569d5cb55",
+          "verified": "2026-11-06",
+          "file": "supersystem/59a9cf10ae92.html"
+        },
+        {
+          "sha256": "58283fa5f232c029f298b00d21f119120d11915106de04b1f3932e620a4d76a2",
+          "verified": "2026-11-06",
+          "file": "supersystem/58283fa5f232.html"
+        },
+        {
+          "sha256": "ef72ff71941b80e36318e26e73fe851fcfbd16822d6f8e57c775d73a5f61bbf4",
+          "verified": "2026-11-06",
+          "file": "supersystem/ef72ff71941b.html"
+        },
+        {
+          "sha256": "bbc8627adcf9dbc4dba3a2c63116a97d3008ec0d7745a1a4ea9c5065c02e1184",
+          "verified": "2026-11-07",
+          "file": "supersystem/bbc8627adcf9.html"
+        },
+        {
+          "sha256": "7afec6ded329c7965fd809303d3c1d02ee66f399ef3911d7809edc47894b1b9f",
+          "verified": "2026-11-07",
+          "file": "supersystem/7afec6ded329.html"
+        },
+        {
+          "sha256": "0ad2bcd2510029b6224f704d424f496ccdf8458b98947c2cf5e1fdbd8747efc4",
+          "verified": "2026-11-07",
+          "file": "supersystem/0ad2bcd25100.html"
+        },
+        {
+          "sha256": "eafb79db578a0b9c4449ac5b6ac3fe36c9e76a6c9defaaab2b40a99a9be2a50a",
+          "verified": "2026-11-07",
+          "file": "supersystem/eafb79db578a.html"
+        },
+        {
+          "sha256": "7a65a0a8513f2d99b2b2233a3a3ddac4d7cf239e01f9f0586b049973c6591083",
+          "verified": "2026-11-08",
+          "file": "supersystem/7a65a0a8513f.html"
+        },
+        {
+          "sha256": "7d72089e55782774eeba155e20ea60407ee06fff673d8befaeb12e43ae2bf4a5",
+          "verified": "2026-11-08",
+          "file": "supersystem/7d72089e5578.html"
+        },
+        {
+          "sha256": "706c4765e28291e96e1a8004a265b53f0518d6db5f1d686e5260d37bf3dbee01",
+          "verified": "2026-11-09",
+          "file": "supersystem/706c4765e282.html"
+        },
+        {
+          "sha256": "5b36bef42d1107404a801fe8d11bc8ad425cf5ffa1c30de1752bc530bcd2a3c5",
+          "verified": "2026-11-09",
+          "file": "supersystem/5b36bef42d11.html"
+        },
+        {
+          "sha256": "f8b5f40aa918fd9f328bf9aa28acb6d96567097c88ad05f887a9415a8d40bc9d",
+          "verified": "2026-11-09",
+          "file": "supersystem/f8b5f40aa918.html"
+        },
+        {
+          "sha256": "c1639710a70ca7c5644e09898576ef0d381ae63318285ac7ef944ceecd212928",
+          "verified": "2026-11-14",
+          "file": "supersystem/c1639710a70c.html"
+        },
+        {
+          "sha256": "d8ea450052e826384212968be83b61595ed11cc762bcca5ffd138519c6056617",
+          "verified": "2026-11-17",
+          "file": "supersystem/d8ea450052e8.html"
+        },
+        {
+          "sha256": "348f4e5547e16740c8cf975d1ecdfb50c2947a1da3ba25a419c9f1dfe64a172f",
+          "verified": "2026-11-22",
+          "file": "supersystem/348f4e5547e1.html"
+        },
+        {
+          "sha256": "cc6b5baa3cffe81cd35417d6ef19ae8b7649f8a7fc27b4360c81eeff4b6f0a29",
+          "verified": "2026-11-23",
+          "file": "supersystem/cc6b5baa3cff.html"
+        },
+        {
+          "sha256": "b144d980fc3c834de976bd17053568474aafc63d2b70284ca3d4556a85217366",
+          "verified": "2026-12-04",
+          "file": "supersystem/b144d980fc3c.html"
+        },
+        {
+          "sha256": "799a6909013e64f859b2c36b6bc1d74ede3a660ddddde9d658e280f346b34f7e",
+          "verified": "2026-12-06",
+          "file": "supersystem/799a6909013e.html"
+        },
+        {
+          "sha256": "0575079d82a003dd5c6b06365fdd07a9f200e4a79f91c013ef5120964adab475",
+          "verified": "2026-12-08",
+          "file": "supersystem/0575079d82a0.html"
+        },
+        {
+          "sha256": "bf10ee6d85f4e5c39d14e7a44ca05a079166506dfd45cfad108f9aed1d2c948a",
+          "verified": "2026-12-13",
+          "file": "supersystem/bf10ee6d85f4.html"
+        },
+        {
+          "sha256": "6709baa06662274bd1ce007b7b99cba73d0c83a802787b2b84d915edf1dc62ea",
+          "verified": "2026-12-13",
+          "file": "supersystem/6709baa06662.html"
+        },
+        {
+          "sha256": "43524b5f78733843c39d29b847f763275023756dc74c47249542b8ccb22a521a",
+          "verified": "2026-12-13",
+          "file": "supersystem/43524b5f7873.html"
+        },
+        {
+          "sha256": "7c10beab78fb9f1bf11175ec1ca195208f1c8dd5877d07084efef7f0792349c7",
+          "verified": "2026-12-13",
+          "file": "supersystem/7c10beab78fb.html"
+        },
+        {
+          "sha256": "db9e53353132e6f6c268c37d142e7329d530e1bcb6572e6a36706ecedcd9607d",
+          "verified": "2026-12-13",
+          "file": "supersystem/db9e53353132.html"
+        }
+      ]
+    },
+    "templates/work/org-board.html": {
+      "sha256": "06022cc01dd6fb725055115421b121892cc818f1f11e6ddc12a2835736d90aa2",
+      "verified": "2026-12-14",
+      "fixtures": [
+        "org-work-board",
+        "placeholder"
+      ],
+      "modes": [
+        "--auto --no-browser"
+      ],
+      "history": [
+        {
+          "sha256": "b8b0158c14e9454cb1f4811e7312d15cf73f84e10fcc1dbdc8f900176fc90ddf",
+          "verified": "2026-11-08",
+          "file": "org-board/b8b0158c14e9.html"
+        },
+        {
+          "sha256": "199511b3439443f2162031e07cc5a861b975839aedf29b7f8715d71c38703d57",
+          "verified": "2026-11-08",
+          "file": "org-board/199511b34394.html"
+        },
+        {
+          "sha256": "7396447f7eec6f3ebb7dc76c93919e4dd0b04fd584d7941023c271f8ea7c6909",
+          "verified": "2026-11-08",
+          "file": "org-board/7396447f7eec.html"
+        },
+        {
+          "sha256": "4ac48fd061da85b33c85f1d9419e8a9c8834173d6608db1dbe3b886dbc94e0ee",
+          "verified": "2026-11-08",
+          "file": "org-board/4ac48fd061da.html"
+        },
+        {
+          "sha256": "0315e3da51c1406a093eb43f4592600bc3125e18eddacc9ba38af99e66187d43",
+          "verified": "2026-11-09",
+          "file": "org-board/0315e3da51c1.html"
+        },
+        {
+          "sha256": "a53b82aefe987c5cc51d43a442badb120ff9e4b388bbe2fb146b02ff93788d3b",
+          "verified": "2026-11-09",
+          "file": "org-board/a53b82aefe98.html"
+        },
+        {
+          "sha256": "c63b0eec6af65bdb6d7c8a132e0149997e36f8edfc34d5dfdcbb70c1ad019e86",
+          "verified": "2026-11-09",
+          "file": "org-board/c63b0eec6af6.html"
+        },
+        {
+          "sha256": "65ccbba074678c78b2a95ecc175aa037887c3559b4c7692ff2db58d33a37c541",
+          "verified": "2026-11-09",
+          "file": "org-board/65ccbba07467.html"
+        },
+        {
+          "sha256": "02fd8bccbee5f37f07a8f19c9324c5df8bb422cf0ea074990200059dc041f4b8",
+          "verified": "2026-11-13",
+          "file": "org-board/02fd8bccbee5.html"
+        },
+        {
+          "sha256": "f03d062f81e225d04245dd1af1cd18aa27d82fa9f6fd7a668a5bf382e2c50511",
+          "verified": "2026-11-14",
+          "file": "org-board/f03d062f81e2.html"
+        },
+        {
+          "sha256": "69424144b5b81ce1414f2f19ea6e8f4e2c2eb949b98bf9af281050ff15e53bfd",
+          "verified": "2026-11-17",
+          "file": "org-board/69424144b5b8.html"
+        },
+        {
+          "sha256": "a07dfecccc6df192639a84ccedb0322bb691b8b5bd8c6c5c73b7b468154faced",
+          "verified": "2026-11-17",
+          "file": "org-board/a07dfecccc6d.html"
+        },
+        {
+          "sha256": "242551bea2c1472a832412373143afbc38f3253aa7c74d0ef7c913d0dfabbd9c",
+          "verified": "2026-11-22",
+          "file": "org-board/242551bea2c1.html"
+        },
+        {
+          "sha256": "f57ca5d869bc952bbb25dd36ce31fd64a93036d49a6f0db5ebb61042ab8c57c1",
+          "verified": "2026-11-23",
+          "file": "org-board/f57ca5d869bc.html"
+        },
+        {
+          "sha256": "2afd1f28c9cd7a28ce64b509c7cec99deee0c8e781454ff5c633f91d7773d60e",
+          "verified": "2026-12-04",
+          "file": "org-board/2afd1f28c9cd.html"
+        },
+        {
+          "sha256": "26664d1fa8c5bf1b50077ed29e4e8da48ba7feb42a77d34f8824c93bab5b2735",
+          "verified": "2026-12-04",
+          "file": "org-board/26664d1fa8c5.html"
+        },
+        {
+          "sha256": "2be1f9b6342d43232e650ebb0e8bb9dfc5d2c774fe3cad6c0ee064015c672c47",
+          "verified": "2026-12-06",
+          "file": "org-board/2be1f9b6342d.html"
+        },
+        {
+          "sha256": "a1f8bb1435381071c7bae4abb01564653de458c54b343fa74cfdce94e7369a32",
+          "verified": "2026-12-08",
+          "file": "org-board/a1f8bb143538.html"
+        },
+        {
+          "sha256": "523e67cc6ae5c8ac2bd46f1b4f45873892069a97cca6d02c4aed7cac97b9fc85",
+          "verified": "2026-12-13",
+          "file": "org-board/523e67cc6ae5.html"
+        },
+        {
+          "sha256": "0ab4e33f445604fa61483e3255a15e5bfcb5274ca2194e0bf47a4629d1af87ed",
+          "verified": "2026-12-13",
+          "file": "org-board/0ab4e33f4456.html"
+        },
+        {
+          "sha256": "a6f943111a59857b2fa32c3a17d3333b8b951573b1c65c442b2ab90a544e997e",
+          "verified": "2026-12-13",
+          "file": "org-board/a6f943111a59.html"
+        },
+        {
+          "sha256": "06022cc01dd6fb725055115421b121892cc818f1f11e6ddc12a2835736d90aa2",
+          "verified": "2026-12-13",
+          "file": "org-board/06022cc01dd6.html"
+        }
+      ]
+    }
+  }
+}

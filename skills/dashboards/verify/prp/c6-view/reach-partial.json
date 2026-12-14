@@ -1,0 +1,11 @@
+{
+  "$comment": "A system board's state whose reach block lacks parts (no artifact, org, outside or scanned key; inside not a list), for the display's \"not recorded\" lines (verify/cases-prp-c6-view.js). The stamp never writes this form (check-board.js fails it); the board still draws it without an error. Invented names.",
+  "slug": "system-slug",
+  "version": null,
+  "asIs": {"ref": "main", "sha": "1a2b3c4", "date": "2026-01-15"},
+  "consumers": {
+    "computed": {"sha": "1a2b3c4", "from": "git"},
+    "checkedAt": "2026-01-15T09:30:00Z",
+    "inside": "not a list"
+  }
+}

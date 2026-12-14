@@ -1,0 +1,5 @@
+{
+ "$comment": "s1-view sets no standard fixture path: the surface block in the state-board fixtures is the data job's (s1-gen, its contract verify/fixtures/prp-contracts/state.surface.json), and two patches may not set one path. The view's own data is in verify/prp/s1-view/, drawn by verify/cases-prp-s1-view.js and by the render patches beside it there.",
+ "owner": "s1-view",
+ "set": []
+}

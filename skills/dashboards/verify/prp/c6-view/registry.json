@@ -1,0 +1,9 @@
+{
+  "$comment": "The registry a supersystem board embeds, cut to what the display reads (its board's entry, the repository's of kind repo), for verify/cases-prp-c6-view.js. Invented names but the repository's.",
+  "repo": "SpartanLaboratories/WebTools",
+  "systems": [
+    {"slug": "webtools", "name": "WebTools", "kind": "repo", "parent": null, "status": "built"},
+    {"slug": "system-alpha", "name": "system-alpha", "kind": "system", "parent": "webtools", "status": "built"},
+    {"slug": "system-beta", "name": "system-beta", "kind": "system", "parent": "webtools", "status": "built"}
+  ]
+}

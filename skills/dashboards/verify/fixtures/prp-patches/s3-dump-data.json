@@ -1,0 +1,65 @@
+{
+  "owner": "s3-dump-data",
+  "set": [
+    {
+      "file": "plan/examples/38-handshake-empty-name/plan.json",
+      "path": "impact.dump",
+      "value": {
+        "computed": { "base": "85cfbbe", "merge": "806ce8e", "from": "git" },
+        "dumps": [
+          {
+            "path": "webtools-feeds/api/webtools-feeds.api",
+            "module": "webtools-feeds",
+            "changed": false,
+            "before": { "lines": 321, "classes": 38, "members": 207 },
+            "after": { "lines": 321, "classes": 38, "members": 207 },
+            "classes": { "added": [], "removed": [] },
+            "members": { "added": 0, "removed": [] },
+            "addedKinds": {},
+            "seams": []
+          },
+          {
+            "path": "webtools-http/api/webtools-http.api",
+            "module": "webtools-http",
+            "changed": false,
+            "before": { "lines": 1031, "classes": 135, "members": 626 },
+            "after": { "lines": 1031, "classes": 135, "members": 626 },
+            "classes": { "added": [], "removed": [] },
+            "members": { "added": 0, "removed": [] },
+            "addedKinds": {},
+            "seams": []
+          }
+        ]
+      }
+    },
+    {
+      "file": "verify/fixtures/sub-issue.plan.json",
+      "path": "impact.dump",
+      "value": {
+        "computed": { "base": "85cfbbe", "merge": "806ce8e", "from": "git" },
+        "dumps": [
+          {
+            "path": "webtools-udp/api/webtools-udp.api",
+            "module": "webtools-udp",
+            "changed": true,
+            "before": { "lines": 412, "classes": 41, "members": 233 },
+            "after": { "lines": 421, "classes": 43, "members": 236 },
+            "classes": { "added": ["HandshakeDefect", "HandshakeDefect$Malformed"], "removed": [] },
+            "members": { "added": 4, "removed": ["MultiConnectionUDPServer public fun admit (Ljava/lang/String;)Z"] },
+            "addedKinds": { "interface": 1, "nested": 1 },
+            "seams": [
+              {
+                "name": "HandshakeDefect",
+                "kind": "interface",
+                "members": 1,
+                "implementations": [{ "name": "HandshakeDefect.Malformed", "nested": true, "isNew": true }],
+                "takenBy": ["MultiConnectionUDPServer.onRefused"],
+                "returnedBy": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

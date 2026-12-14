@@ -1,0 +1,541 @@
+{
+  "$comment": "The issue board's data model (plan/RULES.md §2-§3). fixOf: a fix to an earlier plan's work names the landed issue it fixes, { issue, title?, board } (embed.js sets board from the folders on disk; plan/RULES.md §1), else null. new.js copies this file, fills the header fields, and empties rows, milestones, trail, followUps and documents; every value still written <like this> is a placeholder that check.js refuses. The three rows show the shapes: an issue board's row (all four option verdicts; an option whose name stands for a signature keeps a short name, the signature in signature), a Left-for-later row, and a tracking board's unit row (kind tracking only). The Verdict and As built cells are lists of statements (plan/RULES.md §2, \"Statements\"): verdict.statements, one decision each, ending with ref, the relative link to the plan section it rests on (\"plan.md#<GitHub heading anchor>\", or the plan-<unit>.md it came from; architecture.md for a unit row), bullets or, with verdict.list \"numbered\", numbered when the order matters; asBuilt.statements, one per verdict statement in the same order, each with its adaptation as state (as-planned | amended | deviated), from which the row's outcome is derived. Each statement's excerpt {ref, heading, paragraph, hash} is copied by embed.js from the section its ref names and never written by hand; check.js warns once that section has changed since. A verdict written before the statements keeps one paragraph in verdict.summary. Links to other issues' boards are never written by hand: embed.js sets parent.board (on a sub-issue's board, {\"issue\": n, \"board\": \"../dashboard.html\" or null}), each unit's unit.board, and issueBoards ({\"<issue>\": \"<path to its dashboard.html>\"} for every other issue the board names whose board exists in the tree), from the folders on disk (plan/RULES.md §1). On a tracking board, embed.js also writes unit.live on each unit in wip.current: a mirror of that sub-issue board's run (its wip step, since, updated, detail, steps, waitingOn, resume, qa, qaMax, and its status and branch), refreshed at every embed of either board and never written by hand (plan/RULES.md §3); and unit.landing on each unit whose own board has landed: { pr, merge }, that board's pull request and merge commit, which the As built cell draws as the PR chip and the merge chip (plan/RULES.md §3, \"The units' landings\"; a unit with no board keeps its merge and pr on its row's asBuilt), copied at every embed of the tracking board and never written by hand. A board keeps no sizing: not as data (check.js fails level, unit.level or wip.proposedLevel on a board not landed; a landed board keeps what it landed with, plan/scripts/levels.js) and not in its text (GUIDANCE.md §4; check.js fails it). Until an excerpt is copied, embed.js writes the statement's refNumber {ref, label, from}: the section number its anchor names, read from the referenced file's headings (from headings: GitHub's anchor drops the dots, so 42-… is §4.2 or §42 and the headings decide), else the anchor's leading number, from anchor, which the board marks \"§42?\"; never written by hand. foundation (absent, or set only by apply-event.js at a sized with no board, plan/RULES.md §4, \"The foundation\"): { at, function?, considered? }, what is still being written on a foundation laid on the fast path (function: the stand-in sentence the function was laid with; considered: true where the Considered column comes at sized too); never written by hand, and embed.js clears it once the function is another sentence and the columns are written. sized is the run's start (an ISO date-time): new.js stamps it at the foundation, apply-event.js at sized on a board laid before its run (null until then), and the Timeline tile of a landed board reads it with the verdict milestone, the qa passes' at (else date) and asBuilt.date for its phases (plan/RULES.md §2, \"The KPI tiles\"). Delete every $comment.",
+  "schema": "plan-board/1",
+  "repo": "<owner/name>",
+  "issue": 0,
+  "slug": "<issue>-<slug>",
+  "folder": "docs/plans/<issue>-<slug>",
+  "kind": "issue",
+  "title": "<short name of the change>",
+  "issueTitle": "<the issue's title, verbatim: never reworded or elided; one that names a sizing is a defect in the issue, flagged>",
+  "function": "<one paragraph: what the issue asked, and what this run does about it>",
+  "status": "planned",
+  "sized": "<ISO date-time the run was sized: new.js stamps it at the foundation, apply-event.js at sized on a board laid before its run>",
+  "parent": null,
+  "fixOf": null,
+  "branch": "<the run's branch, once cut>",
+  "baseline": {
+    "ref": "master",
+    "sha": "<sha>",
+    "date": "<YYYY-MM-DD>"
+  },
+  "asBuilt": null,
+  "systems": [
+    {
+      "slug": "<registry slug>",
+      "name": "<registry name>",
+      "slot": 1,
+      "top": "<the top-level system's name>",
+      "status": "built",
+      "board": "docs/dashboards/<slug>/index.html"
+    }
+  ],
+  "wip": {
+    "$comment": "step: sizing | interview | research | architecture | plan | branch | implementation | qa | remediation | document | landing | merge | sub-issues (a tracking board's, after its plan's merge; boards as well, on an older board) | landed | halted | escalated | cancelled (state-boards: an older board's step, on a board that reached its landing before the document step; plan/RULES.md §3). document: the Document step's tasks, { tasks: [{ id, name, state }] }, ids documentation-review | reconcile-documentation | dokka-check | reconcile-plan | readme-changelog | state-boards, state done | current | todo, several current at once where they run in parallel; the document event writes it. open[]: { text, raised, ref, copy?, resolved? }: a ref naming a build output outside the tree is plain text, copy the path of the report's copy under docs/plans/.live/open/ the live view links; every open point is resolved at the landing. qa[]: its report, the test report's path (build/reports/tests/index.html, plain text), reportCopy its live copy. current: <row-id>.<column> addresses or a column name (gap, considered, verdict, built), the work in progress, exactly the cells being worked on however many (no count limit); it follows step by the step-to-column map (plan/RULES.md §3): interview the cell the question concerns or nothing, research the <row-id>.considered cells of the rows the questions being researched or verified name , between the last return and the verification the returned questions' rows (the whole considered column only while the rows are unknown: no question recorded, none researching, verifying or returned, or a glowing question naming no row; an issue board at research with no rows once its research has started is a defect, NO ROWS AT RESEARCH, as its rows are named from the gaps before the research starts; during research planning, with no question recorded yet, considered on a board with rows and nothing on a board with none), architecture considered, plan (writing or verifying a plan) considered and verdict, implementation and remediation the touched rows <row-id>.built (a tracking board: its units in progress), and the whole As built column, built, for an implementation stage that touches no rows (such as the as-built record) or while no stage is current, qa built, a tracking board's sub-issues (and an older board's boards) the label cell of each unit row not yet done in the step (<unit-id>.units: a unit with no issue yet, on an older board then one with no board yet; each stops glowing as it is done), sizing, branch, landing, landed and cancelled nothing; halted and escalated keep the glow of the step in resume, held still. A column address (gap, considered, verdict, built) is drawn as one glow on the column itself, its band and head (on the As built tab, round the cards; on a phone, where no columns are drawn, on each of its cells), never each row's cell lit; a <row-id>.<column> address lights its cell. next: on a tracking board only, the id of the next unit in landing order (the first unit row that is pending, not in current and not left for later: a unit whose verdict is kind leave is skipped), or null when none is left; it is kept so at every landing and every unit start, so the board always names what is coming. On a tracking board, step is the tracking issue's own phase: implementation while its units run (each unit's own step is in its row's unit.live), never a unit's step. While halted: resume (the step to return to) and waitingOn. The step panel's facts (plan/RULES.md §3, \"The step panel\"), each optional: event, the last event {name, at, note}; interview, the interview's questions {text, options: the options it offers (from the halted event's facts.questions), answer: null while it waits, asked, answered}; research {phase: planning | research | verification | complete, drafted: the questions drafted so far, since: {<phase>: when it began}}; questions, the research questions {question: <slug>, rows: [<row-id>], findings: null until it returns, then the findings path, state: planning | researching | returned | verifying | complete, started, returned}, written by research-started, research-returned, verification-started and researched, kept complete until plan-accepted (on a tracking board, architecture-signed-off), which clears them with research; plan {state: writing | re-pass, from: parent | qa | existing (a re-pass's source: the parent's plan, a qa pass, or an existing plan verified against the base), pass: the qa pass a re-pass answers, against: the ref an existing plan is verified against (e.g. main), since}; stages, the implementation stages of plan.md {id, name, state: done | current | todo, rows}; open, the run's open points {text, raised: the event or stage that raised it, ref: a link (optional), resolved: how it was settled, left out while open}, listed in the step panel until resolved, then kept in the trail; remediation {pass: the qa pass it answers, route: on-the-spot | remediation | re-plan-then-remediation (the older ids, ending in -dev, read alike), steps: [{name, state}] (what is the older name of name)}. qa[].verdict: approved | changes-requested | running; qa[].findings counts by kind, qa[].severity by severity (minor: easily made, no fallout; other), qa[].route the route step 5 takes from them; qaMax the most passes (3). blockers from the tracker's blocked-by links; repo only when another repository's. history (plan/RULES.md §3, \"Finished steps\"): each finished step's visits, oldest first, frozen by apply-event.js as each ended, never written by hand: { since: when the visit began (when the visit before it ended), ended, endedBy: the event that ended it, to: the step the run moved to, held: true when it ended while the run waited on the user, event: its last event, detail: its last detail line, open: the open points still open, and the step's own facts as they stood (lib.js HISTORY_FIELDS): interview; research and questions; plan; branch; stages; qa, the passes of the visit (every qa verdict is a visit of qa); remediation with qa, the pass it answers (every remediation loop is a visit of its own); units {done, total} at sub-issues and boards }. A finished step with no snapshot (it ended before the snapshots) is reconstructed on the board from the trail, the milestones, the stages and the qa passes.",
+    "step": "research",
+    "since": "<YYYY-MM-DD or an ISO date-time>",
+    "updated": "<ISO date-time of this board update>",
+    "detail": "<one line: which stage, which qa pass, what waits on you>",
+    "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "document",
+      "landing",
+      "merge",
+      "landed"
+    ],
+    "current": [
+      "considered"
+    ],
+    "questions": [
+      {
+        "question": "<question-slug>",
+        "rows": [
+          "<row-id>"
+        ],
+        "findings": null,
+        "state": "researching",
+        "started": "<ISO date-time>"
+      }
+    ],
+    "research": {
+      "phase": "research",
+      "drafted": 0,
+      "since": {
+        "planning": "<ISO date-time>",
+        "research": "<ISO date-time>"
+      }
+    },
+    "interview": [
+      {
+        "text": "<the question asked>",
+        "answer": null,
+        "asked": "<ISO date-time>"
+      }
+    ],
+    "plan": {
+      "state": "writing",
+      "from": null,
+      "pass": null
+    },
+    "stages": [
+      {
+        "id": "A",
+        "name": "<the stage, as plan.md names it>",
+        "state": "current",
+        "brief": "<what the stage establishes: the plan's stage table, copied verbatim at branch-cut>",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "<step-id>",
+            "name": "<its name>"
+          }
+        ],
+        "ref": "plan.md#<its-heading>",
+        "rows": [
+          "<row-id>"
+        ]
+      }
+    ],
+    "remediation": null,
+    "document": null,
+    "event": {
+      "name": "research-started",
+      "at": "<ISO date-time>"
+    },
+    "history": {
+      "sizing": [
+        {
+          "since": null,
+          "ended": "<ISO date-time>",
+          "endedBy": "sized",
+          "to": "research"
+        }
+      ]
+    },
+    "next": null,
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "changes-requested",
+        "date": "<YYYY-MM-DD>",
+        "findings": {
+          "documentation": 0,
+          "test": 0,
+          "code": 0
+        },
+        "note": "<optional>",
+        "severity": {
+          "<severity word>": 0
+        }
+      }
+    ],
+    "qaMax": 3,
+    "waitingOn": null,
+    "resume": null,
+    "blockers": {
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 0,
+          "repo": "<owner/name, only for another repository>"
+        }
+      ]
+    },
+    "landing": null
+  },
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "Research verified",
+      "date": "<YYYY-MM-DD>",
+      "ref": "research/README.md",
+      "note": "<optional>"
+    }
+  ],
+  "trail": [
+    {
+      "date": "<YYYY-MM-DD>",
+      "column": "gap",
+      "label": "<a dated event: issue opened, research, review round, merge>",
+      "ref": "<sha, PR #n, #n or a relative path>"
+    }
+  ],
+  "rows": [
+    {
+      "id": "<kebab-case, stable: the cell address>",
+      "group": "Code",
+      "name": "<the part a reader could point at>",
+      "system": "<registry slug>",
+      "where": "<path, abbreviated as notes.paths says>",
+      "gap": {
+        "kind": "bug",
+        "summary": "<the hole, never the fix, in two to four lines>",
+        "detail": "",
+        "evidence": [
+          "<path:line — what it shows, at the baseline>"
+        ],
+        "source": "<research/README.md §…>",
+        "link": "<research/README.md#heading-anchor: the Markdown section that holds the rest>"
+      },
+      "options": [
+        {
+          "id": "<option-id>",
+          "name": "<the option taken: a short name, the bare identifier where it is code>",
+          "signature": "<optional: the signature the name stands for, as written in the code (no backticks); the board draws it beneath the name, set as a block; left out when there is none>",
+          "summary": "",
+          "verdict": "accepted",
+          "why": "<why it was taken>",
+          "source": "<architecture.md §…>",
+          "link": "<architecture.md#alternatives-anchor>"
+        },
+        {
+          "id": "<option-id>",
+          "name": "<an option adopted in part>",
+          "summary": "",
+          "verdict": "partial",
+          "chosen": false,
+          "why": "<what was taken and what wasn't>",
+          "source": "<architecture.md §…>"
+        },
+        {
+          "id": "<option-id>",
+          "name": "<an option left open at plan time>",
+          "summary": "",
+          "verdict": "deferred",
+          "why": "<why it was left open; column 4 settles it with a change carrying settles>",
+          "source": "<plan.md §…>"
+        },
+        {
+          "id": "<option-id>",
+          "name": "<an option ruled out>",
+          "summary": "",
+          "verdict": "declined",
+          "why": "<the trade-off that ruled it out>",
+          "wins": "<when it would have been right>",
+          "source": "<architecture.md §…>"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "bullets",
+        "statements": [
+          {
+            "text": "<one decision, in a sentence: what the work does to this part>",
+            "ref": "<plan.md#heading-anchor: the plan section it rests on>"
+          },
+          {
+            "text": "<the next decision, one per statement>",
+            "ref": "<plan.md#heading-anchor>"
+          }
+        ],
+        "defense": "<why it beats the options declined>",
+        "steps": [
+          {
+            "id": "<plan's own label>",
+            "what": "<one sentence naming the file and anchor>",
+            "files": [
+              "<path>"
+            ],
+            "check": "<the command or observation that proves it>",
+            "link": "<plan.md#step-anchor>"
+          }
+        ],
+        "tests": [
+          "<its set — the class and the claim>"
+        ],
+        "risks": [
+          "<a risk and what bounds it>"
+        ],
+        "source": "<plan.md §…>",
+        "link": "<plan.md#section-anchor>"
+      },
+      "asBuilt": {
+        "$comment": "state: pending | in-progress | partially-built | as-planned | amended | deviated | dropped | deferred | complete | landed. Before the outcome (plan/RULES.md §2): while the run is live, wip.stages decide it until the row's last stage is done (a current stage: in-progress; a done stage and a later one to come: partially-built, its summary saying what is built and what is left; only stages to come: pending), and the board derives it; a unit in wip.current reads in-progress and is never partially-built. statements: one per verdict statement, in the same order, each {text, state: as-planned | amended | deviated, ref (optional: the as-built record's section)}, written at the row's outcome; the outcome is derived from them (deviated if any deviated, else amended if any amended, else as planned) and never contradicts asBuilt.state; a unit row, a dropped and a deferred row have none. amended and deviated list changes[]; a change that settles a deferred option carries settles: {option, verdict}. dropped states its reason in summary; deferred names issue. complete (implemented and qa passed, not merged yet; set by the qa-pass event, or for a unit with no board by the team's seed) and landed (merged; set by the unit's landed, or for a unit with no board by the team's unit-landed, which also records merge and pr on the row) are for a tracking board's unit rows only: a unit goes pending, complete, landed. An issue board's rows keep as-planned, amended, deviated.",
+        "state": "pending",
+        "statements": [
+          {
+            "text": "<what was built for the first verdict statement, past tense>",
+            "state": "as-planned",
+            "ref": "<final-implementation.md#heading-anchor>"
+          },
+          {
+            "text": "<what was built for the second, and how it differs>",
+            "state": "amended",
+            "ref": "<final-implementation.md#heading-anchor>"
+          }
+        ],
+        "summary": "",
+        "changes": [
+          {
+            "what": "<what moved>",
+            "why": "<why>",
+            "when": "<the stage or review round>",
+            "ref": "<sha>",
+            "settles": {
+              "option": "<option-id>",
+              "verdict": "accepted"
+            }
+          }
+        ],
+        "files": [],
+        "tests": "",
+        "commits": [],
+        "verified": "",
+        "link": "<final-implementation.md#section-anchor>"
+      }
+    },
+    {
+      "id": "<kebab-case>",
+      "group": "Left for later",
+      "name": "<a scope item the plan deliberately leaves alone>",
+      "system": "<registry slug>",
+      "where": "<path>",
+      "gap": {
+        "kind": "risk",
+        "summary": "<what stays wrong>",
+        "evidence": [
+          "<path:line>"
+        ],
+        "source": "<architecture.md §…>"
+      },
+      "options": [
+        {
+          "id": "<option-id>",
+          "name": "<leave it, to the issue that owns it>",
+          "verdict": "accepted",
+          "why": "<why leaving it is right here>"
+        },
+        {
+          "id": "<option-id>",
+          "name": "<fix it here>",
+          "verdict": "declined",
+          "why": "<why not in this change>"
+        }
+      ],
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "<not changed; what pins the decision>",
+            "ref": "<plan.md#non-goals-anchor>"
+          }
+        ],
+        "defense": "<why>",
+        "steps": [],
+        "tests": [],
+        "risks": [],
+        "source": "<plan.md §…>"
+      },
+      "asBuilt": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "<unit slug>",
+      "group": "<the unit's group, e.g. its system>",
+      "name": "<the unit's name>",
+      "system": "<registry slug>",
+      "where": "<placement>",
+      "unit": {
+        "n": 1,
+        "slug": "<unit slug>",
+        "issue": 0,
+        "blockedBy": [],
+        "versions": "<versions moved>",
+        "branch": null,
+        "folder": "<NN-slug/ once it exists, else null>",
+        "board": "<set by embed.js: NN-slug/dashboard.html once that board exists in this tree, else null (plan/RULES.md §1)>"
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "<what the unit's system lacks at the baseline>",
+        "evidence": [
+          "<path:line>"
+        ],
+        "source": "<architecture.md §…>",
+        "link": "<architecture.md#anchor>"
+      },
+      "options": [
+        {
+          "id": "<option-id>",
+          "name": "<the architecture's design for the unit>",
+          "verdict": "accepted",
+          "why": "<why>",
+          "source": "<architecture.md §…>"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "list": "numbered",
+        "statements": [
+          {
+            "text": "<the unit's scope from the decomposition, one decision each>",
+            "ref": "<architecture.md#decomposition-anchor>"
+          }
+        ],
+        "defense": "<why the unit is scoped as it is: one system, a bug fix, docs only; never its sizing>",
+        "steps": [],
+        "tests": [
+          "<the test sets the unit's plan must cover>"
+        ],
+        "leaves": [
+          "<what it leaves to other units>"
+        ],
+        "risks": [],
+        "source": "<architecture.md §…>",
+        "link": "<architecture.md#decomposition>"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": ""
+      }
+    }
+  ],
+  "impact": {
+    "$comment": "The Consequences tab (plan/RULES.md §2, Consequences; named the Impact tab before, its data key impact kept). new.js sets impact to null; the plan-accepted event writes it from consequences.md (impact.md in a folder older than the rename) (and plan.md where it states API or migration facts) with basis plan; its changes[] accumulate as the work lands while basis stays plan (an implementation stage's deviation; on a tracking board, each unit's landing); the landed event (a tracking board's at its last unit's) reconciles it from final-implementation.md and the reconciled consequences.md with basis as-built, keeping each difference from the planned impact in changes[]. basis stores plan or as-built and nothing else: the reconciliation state (planned, partial, as-built) is derived from the data (plan/scripts/lib.js reconciliation(); the template's reconciliationOf()), never stored. none: a plain statement that no downstream impact is recorded, and why, when that is the case (common on a small fix; a small feature with release.bump none says so). release.bump: none | fix | feat | major; release.unreleased: true (optional) marks a change whose downstream effect lands on a new artifact that has never been released: no existing version moves (bump none) and its first release is its own; record that artifact as a downstream entry of kind artifact. release.nothingPublished: true (optional) marks a change that touches no published artifact, as consequences.md's published-artifacts section records: no version moves (bump none), and the release warnings count none of its downstream effects. release.rides: \"<version>\" (optional) marks a change that lands into a version already set and not yet released on the branch it lands into, and is released with it: no version moves (bump none), the mark stands in place of release.version, and the version Badge reads \"rides <version>, unreleased\". A unit entry's release (units[], below) takes any of the marks, as the change's own does. downstream[].kind: consumer | system | repository | artifact | operator; effect: none | additive | behaviour | breaking. adaptation[].need: none | optional | required. api[].change: added | changed | deprecated | removed; tier: stable-core | supported-extension | experimental | internal | null (not stated). conversion[] is ordered. system: a registry slug in systems, or null for a party outside the repository's systems. compat (every entry, optional): compatible | notable | breaking, raising never lowering what the entry's effect, change or need makes it; the Impact tab draws breaking red, notable yellow, compatible in the system's colour (GUIDANCE.md §1). units[] (tracking boards only): one entry per unit row id, summarising that unit's own impact; the board links the unit's board; its changes[] are the unit's own differences from its planned impact, written when its entry is reconciled. changes[]: each difference from the planned impact, recorded as the work lands, never on the Impact tab: the As built tab shows them, beside the rows' changes. unit (tracking boards only): the unit row id whose landing recorded the entry; every landed unit records its effect on the initiative's impact, either the changes it made (each with unit) or one \"no change\" entry {unit, when, none: true}, which names no entry; check.js warns on a landed unit with neither. entry (optional): the entry it changed, as <section>.<index>, which the As built card links on the Impact tab; system (optional): the registry slug it concerns, else its entry's, else none (muted). Summaries and links only: no listings.",
+    "basis": "plan",
+    "summary": "<two to four lines: what the change means outside itself>",
+    "none": null,
+    "release": {
+      "bump": "fix",
+      "version": "<artifact version>",
+      "note": "<optional>"
+    },
+    "downstream": [
+      {
+        "who": "<the party affected>",
+        "kind": "consumer",
+        "system": "<registry slug, or null>",
+        "effect": "behaviour",
+        "summary": "<what it sees, before and after>",
+        "link": "<consequences.md#section-anchor>"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "<the party that must adapt>",
+        "system": "<registry slug, or null>",
+        "need": "required",
+        "summary": "<what it must change>",
+        "link": "<consequences.md#section-anchor>"
+      }
+    ],
+    "api": [
+      {
+        "surface": "<the public type or member, in `code`>",
+        "system": "<registry slug>",
+        "change": "added",
+        "tier": "stable-core",
+        "summary": "<what moves>",
+        "link": "<plan.md#section-anchor>"
+      }
+    ],
+    "conversion": [
+      {
+        "what": "<one migration step, in order>",
+        "link": "<consequences.md#section-anchor>"
+      }
+    ],
+    "units": [
+      {
+        "unit": "<unit row id>",
+        "basis": "plan",
+        "summary": "<the unit's own impact in a sentence or two>",
+        "release": {
+          "bump": "none",
+          "version": null
+        },
+        "source": "<NN-slug/consequences.md>",
+        "link": "<NN-slug/consequences.md#section-anchor>",
+        "changes": []
+      }
+    ],
+    "changes": [
+      {
+        "what": "<what moved from the planned impact>",
+        "why": "<why>",
+        "when": "<the stage or review round>",
+        "unit": "<unit row id: tracking boards only; leave out on an issue board>",
+        "ref": "<sha>",
+        "entry": "<downstream | adaptation | api | conversion>.<index>",
+        "system": "<registry slug, or null>"
+      },
+      {
+        "unit": "<unit row id>",
+        "when": "#<issue> landing",
+        "none": true
+      }
+    ],
+    "source": "consequences.md",
+    "link": "<consequences.md#section-anchor>"
+  },
+  "tests": {
+    "$comment": "The Tests tab (plan/RULES.md §2, \"The Tests tab\"); absent or null until a class is recorded, and never on a tracking board (embed.js mirrors each unit's into its row as unit.tests). base: the ref the branch's diff is taken against; updated: the last change. added: the test classes new on the branch; amended: the existing classes the branch changed (both from the diff, growing with each implementation stage); relevant: unchanged existing classes that exercise the new code anyway (what the qa pass's test inspection ran, less added and amended; with each qa pass). A class is in one list only, added before amended before relevant. Each class: class (its name, fully qualified where it has a package), module, testSet (gating | component | integration | deterministic | e2e | nonfunctional | uat: its test set by its name; absent when its package or path names its set's folder, testing.<segment>; a board written before 2026-11-14 holds testLevel, the set by its old number, 1 | 2 | 3 | 4a | 4b | 4c | 5, which a closed board keeps and an open one has written by name at its next rewrite), path, tests (its test count), rows (the ids of the board rows it verifies), stage (the implementation stage that last added or changed it), result {state: passed | failed | skipped | not-run, passed, failed, skipped, pass (the qa pass), at}. other: {byModule: {<module>: {<test set, or none>: <classes> | {classes, tests}}}}, counts only: never run for this change. apply-event.js writes it from an event's facts.tests (testslib.js mergeTests()); otherwise the presenter fills it from the diff and the qa report.",
+    "base": "<the ref of the diff, e.g. master>",
+    "updated": "<ISO date-time>",
+    "added": [
+      {
+        "class": "<com.example.testing.component.module.ClassNameTest>",
+        "module": "<module>",
+        "testSet": "component",
+        "path": "<module/src/test/kotlin/com/example/testing/component/module/ClassNameTest.kt>",
+        "tests": 0,
+        "rows": [
+          "<row-id>"
+        ],
+        "stage": "<S1>",
+        "result": {
+          "state": "passed",
+          "passed": 0,
+          "failed": 0,
+          "skipped": 0,
+          "pass": 1,
+          "at": "<ISO date-time>"
+        }
+      }
+    ],
+    "amended": [],
+    "relevant": [],
+    "other": {
+      "byModule": {
+        "<module>": {
+          "gating": 0,
+          "component": {
+            "classes": 0,
+            "tests": 0
+          }
+        }
+      }
+    }
+  },
+  "roadmap": null,
+  "followUps": [
+    {
+      "issue": 0,
+      "title": "<the issue's title, optional: with it the number opens the GitHub issue and the title its board>",
+      "note": "<how it relates>"
+    },
+    {
+      "name": "<an unfiled follow-up's name>",
+      "note": "<what it would do>"
+    }
+  ],
+  "documents": [
+    {
+      "label": "Research",
+      "path": "research/README.md",
+      "note": "<what it holds>"
+    }
+  ],
+  "notes": {
+    "paths": "<how paths are abbreviated on this board>",
+    "corrections": []
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "owner": "c7-footprint",
+  "set": [
+    {
+      "file": "plan/examples/38-handshake-empty-name/plan.json",
+      "path": "asBuilt.footprint",
+      "value": {
+        "computed": {
+          "base": "85cfbbe",
+          "merge": "806ce8e",
+          "from": "git diff --numstat --no-renames"
+        },
+        "totals": {
+          "files": 25,
+          "add": 6053,
+          "del": 106,
+          "byKind": {
+            "code": {
+              "files": 4,
+              "add": 141,
+              "del": 45
+            },
+            "tests": {
+              "files": 5,
+              "add": 218,
+              "del": 18
+            },
+            "build": {
+              "files": 1,
+              "add": 1,
+              "del": 1
+            },
+            "documents": {
+              "files": 9,
+              "add": 644,
+              "del": 11
+            },
+            "boards": {
+              "files": 6,
+              "add": 5049,
+              "del": 31
+            }
+          }
+        },
+        "tree": [
+          {
+            "path": "docs/",
+            "files": 13,
+            "add": 5673,
+            "del": 39,
+            "kinds": {
+              "documents": 632,
+              "boards": 5080
+            },
+            "system": null,
+            "children": [
+              {
+                "path": "docs/plans/",
+                "files": 8,
+                "add": 5595,
+                "del": 0,
+                "kinds": {
+                  "documents": 595,
+                  "boards": 5000
+                },
+                "system": null,
+                "children": [
+                  {
+                    "path": "docs/plans/38-handshake-empty-name/",
+                    "files": 8,
+                    "add": 5595,
+                    "del": 0,
+                    "kinds": {
+                      "documents": 595,
+                      "boards": 5000
+                    },
+                    "system": null,
+                    "children": [
+                      {
+                        "path": "docs/plans/38-handshake-empty-name/research/",
+                        "files": 1,
+                        "add": 60,
+                        "del": 0,
+                        "kinds": {
+                          "documents": 60
+                        },
+                        "system": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "path": "docs/dashboards/",
+                "files": 3,
+                "add": 49,
+                "del": 31,
+                "kinds": {
+                  "boards": 80
+                },
+                "system": null,
+                "children": [
+                  {
+                    "path": "docs/dashboards/webtools-udp/",
+                    "files": 1,
+                    "add": 40,
+                    "del": 22,
+                    "kinds": {
+                      "boards": 62
+                    },
+                    "system": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "webtools-udp/",
+            "files": 10,
+            "add": 360,
+            "del": 64,
+            "kinds": {
+              "code": 186,
+              "tests": 236,
+              "build": 2
+            },
+            "system": "webtools-udp",
+            "children": [
+              {
+                "path": "webtools-udp/src/",
+                "files": 9,
+                "add": 359,
+                "del": 63,
+                "kinds": {
+                  "code": 186,
+                  "tests": 236
+                },
+                "system": "webtools-udp",
+                "children": [
+                  {
+                    "path": "webtools-udp/src/test/",
+                    "files": 5,
+                    "add": 218,
+                    "del": 18,
+                    "kinds": {
+                      "tests": 236
+                    },
+                    "system": "webtools-udp",
+                    "children": [
+                      {
+                        "path": "webtools-udp/src/test/kotlin/",
+                        "files": 5,
+                        "add": 218,
+                        "del": 18,
+                        "kinds": {
+                          "tests": 236
+                        },
+                        "system": "webtools-udp"
+                      }
+                    ]
+                  },
+                  {
+                    "path": "webtools-udp/src/main/",
+                    "files": 4,
+                    "add": 141,
+                    "del": 45,
+                    "kinds": {
+                      "code": 186
+                    },
+                    "system": "webtools-udp",
+                    "children": [
+                      {
+                        "path": "webtools-udp/src/main/kotlin/",
+                        "files": 4,
+                        "add": 141,
+                        "del": 45,
+                        "kinds": {
+                          "code": 186
+                        },
+                        "system": "webtools-udp"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "largest": [
+          {
+            "path": "docs/plans/38-handshake-empty-name/dashboard.html",
+            "add": 3200,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.js",
+            "add": 900,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.json",
+            "add": 900,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.md",
+            "add": 210,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/architecture.md",
+            "add": 160,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/e2e/udp/HandshakeMalformedE2ETest.kt",
+            "add": 96,
+            "del": 0,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/final-implementation.md",
+            "add": 95,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/impact.md",
+            "add": 70,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/webtools-udp/index.html",
+            "add": 40,
+            "del": 22,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/research/README.md",
+            "add": 60,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeProtocol.kt",
+            "add": 48,
+            "del": 12,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/gating/udp/HandshakeParseGatingTest.kt",
+            "add": 54,
+            "del": 0,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeCoordinator.kt",
+            "add": 31,
+            "del": 18,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/MultiConnectionUDPServer.kt",
+            "add": 40,
+            "del": 9,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/component/udp/HandshakeCoordinatorTest.kt",
+            "add": 38,
+            "del": 11,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/deterministic/udp/HandshakeProtocolTest.kt",
+            "add": 27,
+            "del": 4,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "docs/webtools-udp-protocol.md",
+            "add": 24,
+            "del": 6,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeWireFormat.kt",
+            "add": 22,
+            "del": 6,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "CHANGELOG.md",
+            "add": 12,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/index.html",
+            "add": 6,
+            "del": 6,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "README.md",
+            "add": 8,
+            "del": 3,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/webtools-udp-architecture.md",
+            "add": 5,
+            "del": 2,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/systems.json",
+            "add": 3,
+            "del": 3,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/integration/udp/ChannelByteGuardIntegrationTest.kt",
+            "add": 3,
+            "del": 3,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/build.gradle.kts",
+            "add": 1,
+            "del": 1,
+            "bin": false,
+            "kind": "build",
+            "system": "webtools-udp"
+          }
+        ],
+        "rest": {
+          "files": 0,
+          "add": 0,
+          "del": 0
+        }
+      }
+    },
+    {
+      "file": "verify/fixtures/sub-issue.plan.json",
+      "path": "asBuilt.footprint",
+      "value": {
+        "computed": {
+          "base": "85cfbbe",
+          "merge": "806ce8e",
+          "from": "git diff --numstat --no-renames"
+        },
+        "totals": {
+          "files": 26,
+          "add": 6061,
+          "del": 106,
+          "byKind": {
+            "code": {
+              "files": 4,
+              "add": 141,
+              "del": 45
+            },
+            "tests": {
+              "files": 5,
+              "add": 218,
+              "del": 18
+            },
+            "dump": {
+              "files": 1,
+              "add": 8,
+              "del": 0
+            },
+            "build": {
+              "files": 1,
+              "add": 1,
+              "del": 1
+            },
+            "documents": {
+              "files": 9,
+              "add": 644,
+              "del": 11
+            },
+            "boards": {
+              "files": 6,
+              "add": 5049,
+              "del": 31
+            }
+          }
+        },
+        "tree": [
+          {
+            "path": "docs/",
+            "files": 13,
+            "add": 5673,
+            "del": 39,
+            "kinds": {
+              "documents": 632,
+              "boards": 5080
+            },
+            "system": null,
+            "children": [
+              {
+                "path": "docs/plans/",
+                "files": 8,
+                "add": 5595,
+                "del": 0,
+                "kinds": {
+                  "documents": 595,
+                  "boards": 5000
+                },
+                "system": null,
+                "children": [
+                  {
+                    "path": "docs/plans/38-handshake-empty-name/",
+                    "files": 8,
+                    "add": 5595,
+                    "del": 0,
+                    "kinds": {
+                      "documents": 595,
+                      "boards": 5000
+                    },
+                    "system": null,
+                    "children": [
+                      {
+                        "path": "docs/plans/38-handshake-empty-name/research/",
+                        "files": 1,
+                        "add": 60,
+                        "del": 0,
+                        "kinds": {
+                          "documents": 60
+                        },
+                        "system": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "path": "docs/dashboards/",
+                "files": 3,
+                "add": 49,
+                "del": 31,
+                "kinds": {
+                  "boards": 80
+                },
+                "system": null,
+                "children": [
+                  {
+                    "path": "docs/dashboards/webtools-udp/",
+                    "files": 1,
+                    "add": 40,
+                    "del": 22,
+                    "kinds": {
+                      "boards": 62
+                    },
+                    "system": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "webtools-udp/",
+            "files": 11,
+            "add": 368,
+            "del": 64,
+            "kinds": {
+              "code": 186,
+              "tests": 236,
+              "dump": 8,
+              "build": 2
+            },
+            "system": "webtools-udp",
+            "children": [
+              {
+                "path": "webtools-udp/src/",
+                "files": 9,
+                "add": 359,
+                "del": 63,
+                "kinds": {
+                  "code": 186,
+                  "tests": 236
+                },
+                "system": "webtools-udp",
+                "children": [
+                  {
+                    "path": "webtools-udp/src/test/",
+                    "files": 5,
+                    "add": 218,
+                    "del": 18,
+                    "kinds": {
+                      "tests": 236
+                    },
+                    "system": "webtools-udp",
+                    "children": [
+                      {
+                        "path": "webtools-udp/src/test/kotlin/",
+                        "files": 5,
+                        "add": 218,
+                        "del": 18,
+                        "kinds": {
+                          "tests": 236
+                        },
+                        "system": "webtools-udp"
+                      }
+                    ]
+                  },
+                  {
+                    "path": "webtools-udp/src/main/",
+                    "files": 4,
+                    "add": 141,
+                    "del": 45,
+                    "kinds": {
+                      "code": 186
+                    },
+                    "system": "webtools-udp",
+                    "children": [
+                      {
+                        "path": "webtools-udp/src/main/kotlin/",
+                        "files": 4,
+                        "add": 141,
+                        "del": 45,
+                        "kinds": {
+                          "code": 186
+                        },
+                        "system": "webtools-udp"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "path": "webtools-udp/api/",
+                "files": 1,
+                "add": 8,
+                "del": 0,
+                "kinds": {
+                  "dump": 8
+                },
+                "system": "webtools-udp"
+              }
+            ]
+          }
+        ],
+        "largest": [
+          {
+            "path": "docs/plans/38-handshake-empty-name/dashboard.html",
+            "add": 3200,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.js",
+            "add": 900,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.json",
+            "add": 900,
+            "del": 0,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/plan.md",
+            "add": 210,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/architecture.md",
+            "add": 160,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/e2e/udp/HandshakeMalformedE2ETest.kt",
+            "add": 96,
+            "del": 0,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/final-implementation.md",
+            "add": 95,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/impact.md",
+            "add": 70,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/webtools-udp/index.html",
+            "add": 40,
+            "del": 22,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "docs/plans/38-handshake-empty-name/research/README.md",
+            "add": 60,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeProtocol.kt",
+            "add": 48,
+            "del": 12,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/gating/udp/HandshakeParseGatingTest.kt",
+            "add": 54,
+            "del": 0,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeCoordinator.kt",
+            "add": 31,
+            "del": 18,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/MultiConnectionUDPServer.kt",
+            "add": 40,
+            "del": 9,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/component/udp/HandshakeCoordinatorTest.kt",
+            "add": 38,
+            "del": 11,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/deterministic/udp/HandshakeProtocolTest.kt",
+            "add": 27,
+            "del": 4,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "docs/webtools-udp-protocol.md",
+            "add": 24,
+            "del": 6,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/main/kotlin/com/spartanlabs/webtools/udp/HandshakeWireFormat.kt",
+            "add": 22,
+            "del": 6,
+            "bin": false,
+            "kind": "code",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "CHANGELOG.md",
+            "add": 12,
+            "del": 0,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/index.html",
+            "add": 6,
+            "del": 6,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "README.md",
+            "add": 8,
+            "del": 3,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/api/webtools-udp.api",
+            "add": 8,
+            "del": 0,
+            "bin": false,
+            "kind": "dump",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "docs/webtools-udp-architecture.md",
+            "add": 5,
+            "del": 2,
+            "bin": false,
+            "kind": "documents",
+            "system": null
+          },
+          {
+            "path": "docs/dashboards/systems.json",
+            "add": 3,
+            "del": 3,
+            "bin": false,
+            "kind": "boards",
+            "system": null
+          },
+          {
+            "path": "webtools-udp/src/test/kotlin/com/spartanlabs/testing/integration/udp/ChannelByteGuardIntegrationTest.kt",
+            "add": 3,
+            "del": 3,
+            "bin": false,
+            "kind": "tests",
+            "system": "webtools-udp"
+          },
+          {
+            "path": "webtools-udp/build.gradle.kts",
+            "add": 1,
+            "del": 1,
+            "bin": false,
+            "kind": "build",
+            "system": "webtools-udp"
+          }
+        ],
+        "rest": {
+          "files": 0,
+          "add": 0,
+          "del": 0
+        }
+      }
+    }
+  ]
+}

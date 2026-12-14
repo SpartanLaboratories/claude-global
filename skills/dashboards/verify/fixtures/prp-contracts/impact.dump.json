@@ -1,0 +1,214 @@
+{
+ "$comment": "plan.json impact.dump (an issue board): the ABI dumps' change at the landing, from git show <merge>^1:<dump> and <merge>:<dump> through system/scripts/dumplib.js. Written by s3-dump-data at landed (plan/scripts/apply-event.js, its slot); drawn by s3-dump-view at the head of Consequences → API changes. dumps lists every dump the repository holds at either commit; a dump that did not change has changed false and no seams; no dump in the repository: dumps [] (the line reads \"no ABI dump in this repository\"). computed names the two commits and that it was read from git. Lines are raw dump lines, blank lines included. From the prototypes' data of WebTools #67.",
+ "block": "impact.dump",
+ "example": {
+  "computed": {
+   "base": "8122af7",
+   "merge": "5f221ce",
+   "from": "git"
+  },
+  "dumps": [
+   {
+    "path": "webtools-http/api/webtools-http.api",
+    "module": "webtools-http",
+    "changed": true,
+    "before": {
+     "lines": 557,
+     "classes": 77,
+     "members": 326
+    },
+    "after": {
+     "lines": 892,
+     "classes": 120,
+     "members": 532
+    },
+    "classes": {
+     "added": [
+      "BudgetEvent",
+      "BudgetEvent$Granted",
+      "BudgetEvent$HardStop",
+      "BudgetEvent$Paused",
+      "BudgetEvent$Reconciled",
+      "BudgetEvent$Refused",
+      "BudgetEvent$Restored",
+      "BudgetEvent$StoreFailed",
+      "BudgetObserver",
+      "BudgetObserver$None",
+      "BudgetSnapshot",
+      "BudgetSnapshot$Companion",
+      "BudgetStore",
+      "BudgetUtilisation",
+      "CallBudget",
+      "CallBudget$DefaultImpls",
+      "CallBudget$Unlimited",
+      "InMemoryBudgetStore",
+      "Lane",
+      "Lane$Companion",
+      "PauseSource",
+      "PauseSource$Companion",
+      "Permit",
+      "Permit$DefaultImpls",
+      "RateSignals",
+      "RateSignals$Builder",
+      "RateSignals$Companion",
+      "RateSignalsKt",
+      "RateSignalsReader",
+      "RateSignalsReader$Standard",
+      "RateWindow",
+      "RateWindow$Builder",
+      "RateWindowKt",
+      "RetryAfter",
+      "StoreOperation",
+      "StoreOperation$Companion",
+      "WindowReading",
+      "WindowSnapshot",
+      "WindowUtilisation",
+      "WindowedCallBudget",
+      "WindowedCallBudget$Builder",
+      "WindowedCallBudgetKt",
+      "WithPermitKt"
+     ],
+     "removed": []
+    },
+    "members": {
+     "added": 206,
+     "removed": []
+    },
+    "addedKinds": {
+     "abstract": 1,
+     "nested": 20,
+     "interface": 5,
+     "final": 17
+    },
+    "seams": [
+     {
+      "name": "BudgetEvent",
+      "kind": "abstract",
+      "members": 1,
+      "implementations": [
+       {
+        "name": "BudgetEvent.Granted",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.HardStop",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.Paused",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.Reconciled",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.Refused",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.Restored",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "BudgetEvent.StoreFailed",
+        "nested": true,
+        "isNew": true
+       }
+      ],
+      "takenBy": [
+       "BudgetObserver.onEvent",
+       "BudgetObserver.None.onEvent"
+      ],
+      "returnedBy": []
+     },
+     {
+      "name": "BudgetObserver",
+      "kind": "interface",
+      "members": 1,
+      "implementations": [
+       {
+        "name": "BudgetObserver.None",
+        "nested": true,
+        "isNew": true
+       }
+      ],
+      "takenBy": [
+       "WindowedCallBudget.Builder.setObserver"
+      ],
+      "returnedBy": [
+       "WindowedCallBudget.Builder.getObserver"
+      ]
+     },
+     {
+      "name": "BudgetStore",
+      "kind": "interface",
+      "members": 2,
+      "implementations": [
+       {
+        "name": "InMemoryBudgetStore",
+        "nested": false,
+        "isNew": true
+       }
+      ],
+      "takenBy": [
+       "WindowedCallBudget.Builder.setStore"
+      ],
+      "returnedBy": [
+       "WindowedCallBudget.Builder.getStore"
+      ]
+     },
+     {
+      "name": "CallBudget",
+      "kind": "interface",
+      "members": 4,
+      "implementations": [
+       {
+        "name": "CallBudget.Unlimited",
+        "nested": true,
+        "isNew": true
+       },
+       {
+        "name": "WindowedCallBudget",
+        "nested": false,
+        "isNew": true
+       }
+      ],
+      "takenBy": [
+       "WithPermitKt.withPermit"
+      ],
+      "returnedBy": []
+     },
+     {
+      "name": "Permit",
+      "kind": "interface",
+      "members": 5,
+      "implementations": [],
+      "takenBy": [],
+      "returnedBy": []
+     },
+     {
+      "name": "RateSignalsReader",
+      "kind": "interface",
+      "members": 1,
+      "implementations": [
+       {
+        "name": "RateSignalsReader.Standard",
+        "nested": true,
+        "isNew": true
+       }
+      ],
+      "takenBy": [],
+      "returnedBy": []
+     }
+    ]
+   }
+  ]
+ }
+}

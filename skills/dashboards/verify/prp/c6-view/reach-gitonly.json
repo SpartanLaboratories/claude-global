@@ -1,0 +1,15 @@
+{
+  "$comment": "A supersystem board's state whose reach was read from git alone: no checkout of the organization's repositories on this machine, four with none, one public by name; a public artifact; one system of the repository with a relationship into it (verify/cases-prp-c6-view.js). Invented names.",
+  "slug": "system-alpha",
+  "version": "x.y.z",
+  "asIs": {"ref": "main", "sha": "1a2b3c4", "date": "2026-01-15"},
+  "consumers": {
+    "computed": {"sha": "1a2b3c4", "from": "git"},
+    "checkedAt": "2026-01-15T09:30:00Z",
+    "inside": [{"slug": "system-beta", "element": "repo.beta", "status": "built", "rel": "Depends on"}],
+    "artifact": {"module": "system-alpha", "coordinates": "org.example:system-alpha", "version": "x.y.z", "unreleased": false, "visibility": "public"},
+    "org": [],
+    "outside": [{"kind": "person", "name": "Consumer", "rel": "Uses"}],
+    "scanned": {"read": 0, "noCheckout": 4, "noCheckoutPublic": ["ExampleTools"]}
+  }
+}

@@ -1,0 +1,29 @@
+# Local files that live inside the linked folders
+
+# Skills Claude Code syncs itself
+skills/synced/
+# The dashboards skill's local cache of old template versions, rebuilt on demand
+skills/dashboards/verify/history/
+# The work boards' voice clips
+skills/dashboards/templates/sounds/*.mp3
+# The confidence tool's local spend data
+tools/jev/confidence/spend.jsonl
+tools/jev/confidence/spend.lock
+# Installed packages and compiled files
+node_modules/
+__pycache__/
+
+# IDE files and editor swap files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.nbproject/
+.settings/
+.project
+.classpath
+.fleet/
+*.swp
+*.swo
+*~

@@ -1,0 +1,22 @@
+{
+  "$comment": "Fixture of verify/cases-prp-wd-planned.js: a guarantee card holding a built and a planned row and item, and a planned guarantee card, laid at the head of each state template's Guarantees; {part} is the element the template ties a planned part to (system/RULES.md §5). The system template's planned DSL component is written out of its comment so its id is Planned. Made-up data.",
+  "templates": {
+    "system": {
+      "file": "templates/state/system.html",
+      "part": "repo.sys.next",
+      "dsl": {
+        "find": "^[ \\t]*// next = component \"Planned part\".*$",
+        "line": "                next = component \"Planned part\" \"What it will do, once built.\" \"proposed\" \"Internal,Planned\""
+      }
+    },
+    "supersystem": {
+      "file": "templates/state/supersystem.html",
+      "part": "sys:system-gamma"
+    }
+  },
+  "cards": "<div class=\"guarantee-card\" id=\"wd-built-card\"><h3>Fixture guarantees</h3>\n      <table class=\"gtbl\"><tbody><tr id=\"wd-built-row\"><th>sample-built</th><td id=\"wd-built-cell\">Returns a result; nothing is retried.</td></tr><tr id=\"wd-row\" data-part=\"{part}\"><th>sample-planned</th><td id=\"wd-cell\">planned — nothing built yet</td></tr></tbody></table>\n      <ul><li id=\"wd-built-item\">A built fact about the sample.</li><li id=\"wd-item\" data-part=\"{part}\">A planned part: nothing built to guarantee yet.</li></ul></div>\n    <div class=\"guarantee-card\" id=\"wd-card\" data-part=\"{part}\"><h3>Fixture planned guarantee</h3><p>Nothing built to guarantee yet.</p></div>\n    ",
+  "ids": {
+    "planned": ["wd-card", "wd-row", "wd-cell", "wd-item"],
+    "built": ["wd-built-card", "wd-built-row", "wd-built-cell", "wd-built-item"]
+  }
+}

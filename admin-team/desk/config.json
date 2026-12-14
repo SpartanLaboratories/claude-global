@@ -1,0 +1,272 @@
+{
+  "v": 3,
+  "workerActions": {
+    "setup-branch": "version-control-manager",
+    "allocate-worktree": "version-control-manager",
+    "commit": "version-control-manager",
+    "sync-branch": "version-control-manager",
+    "prepare-landing": "version-control-manager",
+    "land": "version-control-manager",
+    "file-sub-issues": "version-control-manager",
+    "file-issue": "version-control-manager",
+    "comment": "version-control-manager",
+    "label": "version-control-manager",
+    "mirror-sync": "version-control-manager",
+    "push-mirror": "version-control-manager",
+    "create-repo": "version-control-manager",
+    "repo-settings": "version-control-manager",
+    "rename-repo": "version-control-manager",
+    "archive-repo": "version-control-manager",
+    "repo-visibility": "version-control-manager",
+    "repo-security": "version-control-manager",
+    "transfer-issue": "version-control-manager",
+    "placeholder-issue": "version-control-manager",
+    "link-issues": "version-control-manager",
+    "edit-issue-body": "version-control-manager",
+    "realign-checkout": "version-control-manager",
+    "replace-clone": "version-control-manager",
+    "create-label": "version-control-manager",
+    "create-milestone": "version-control-manager",
+    "create-issue": "version-control-manager",
+    "close-issue": "version-control-manager",
+    "reopen-issue": "version-control-manager",
+    "fixture-pull-request": "version-control-manager",
+    "state-boards": "presenter",
+    "dashboards-refresh": "presenter",
+    "log-hook": "archivist"
+  },
+  "coordinatorActions": [
+    "status",
+    "cancel",
+    "policies-checkout"
+  ],
+  "permissionReasonToWorker": true,
+  "ledger": {
+    "terminal": [
+      "done",
+      "rejected",
+      "cancelled",
+      "stopped",
+      "failed",
+      "superseded",
+      "replied",
+      "needs-rework",
+      "skipped",
+      "re-applied",
+      "noted",
+      "landed"
+    ],
+    "open": [
+      "received",
+      "queued",
+      "started",
+      "progress",
+      "applied",
+      "needs-user",
+      "blocked",
+      "interrupted",
+      "built"
+    ],
+    "olderOpenDays": 3
+  },
+  "laneMembers": [
+    {
+      "pattern": "^(presenter|board-fill):",
+      "member": "presenter"
+    },
+    {
+      "pattern": "^archive-",
+      "member": "archivist"
+    },
+    {
+      "pattern": "^direction$",
+      "member": "direction-manager"
+    },
+    {
+      "pattern": "^nomenclature$",
+      "member": "communication-clarity-officer"
+    },
+    {
+      "pattern": "^graphify-(build|refresh)$",
+      "member": "graphify-manager"
+    },
+    {
+      "pattern": "^publishing$",
+      "member": "publisher"
+    },
+    {
+      "pattern": "^(unique|replies)$",
+      "member": "triage-officer"
+    },
+    {
+      "pattern": "^mirror$|^[^:]+/[^:]+$",
+      "member": "version-control-manager"
+    }
+  ],
+  "deskLanes": [
+    "board-update"
+  ],
+  "unroutedTo": "unique",
+  "publishingLane": "publishing",
+  "rotateAfter": 8,
+  "dependencyWaitMinutes": 30,
+  "procedureNever": [
+    { "re": "git\\s+push\\b.*(\\s--force|\\s-f\\b|\\s\\+\\S|\\s--delete\\b|\\s:\\S)", "why": "a force push or a remote deletion" },
+    { "re": "git\\s+push\\b.*\\s--mirror\\b", "why": "a mirror push", "unless": ["push-mirror"] },
+    { "re": "git\\s+reset\\s+--hard", "why": "a hard reset" },
+    { "re": "--no-verify|--no-gpg-sign", "why": "a skipped hook or signature" },
+    { "re": "gh\\s+repo\\s+delete", "why": "a repository delete" },
+    { "re": "(-X|--method)\\s*DELETE\\s+/?repos/[^/\\s]+/[^/\\s]+/?(\\s|$)", "why": "a repository delete" },
+    { "re": "visibility", "why": "a visibility change", "unless": ["repo-visibility"] },
+    { "re": "(^|[\\s/\"'])(\\.ssh|\\.aws|\\.gnupg|\\.netrc|\\.npmrc|\\.git-credentials)(/|\\s|$|[\"'])|credentials\\.json|TOKEN=|GH_TOKEN|GITHUB_TOKEN", "why": "a credential or token" },
+    { "re": "(curl|wget)\\b.*(\\s-T\\s|--upload-file|--data-binary\\s+@|-d\\s+@|-F\\s+\\S+=@)", "why": "an upload of a local file" }
+  ],
+  "watchBatches": 5,
+  "handoff": {
+    "direction": {
+      "atTokens": 250000
+    }
+  },
+  "rotateAtTokens": {
+    "replies": 100000
+  },
+  "laneModels": {
+    "replies": "haiku"
+  },
+  "wantedStaleMinutes": 10,
+  "waitSeconds": 150,
+  "compound": {
+    "atStart": [
+      "land",
+      "apply"
+    ],
+    "parts": {
+      "land": [
+        {
+          "key": "land",
+          "self": true
+        },
+        {
+          "key": "consider",
+          "from": "land",
+          "when": "result.releaseCandidates",
+          "member": "publisher",
+          "action": "consider",
+          "lane": "publishing",
+          "ahead": true
+        },
+        {
+          "key": "post-merge",
+          "from": "land",
+          "when": [
+            "result.merge",
+            "request.issue"
+          ],
+          "after": [
+            "consider"
+          ],
+          "member": "version-control-manager",
+          "action": "post-merge",
+          "lane": "{lane}",
+          "ahead": true,
+          "holdLane": true,
+          "carriesReply": true
+        },
+        {
+          "key": "org-work-board",
+          "from": "post-merge",
+          "when": "result.followUps.orgWorkBoard",
+          "member": "version-control-manager",
+          "action": "org-work-board",
+          "lane": "SpartanLaboratories/OrganizationPage",
+          "replaceQueued": true
+        },
+        {
+          "key": "graph",
+          "from": "post-merge",
+          "when": "result.followUps.graph",
+          "member": "graphify-manager",
+          "action": "refresh",
+          "lane": "graphify-refresh"
+        }
+      ],
+      "apply": [
+        {
+          "key": "apply",
+          "self": true
+        },
+        {
+          "key": "mirror-sync",
+          "from": "apply",
+          "when": "result.mirrorSync",
+          "member": "version-control-manager",
+          "action": "mirror-sync",
+          "lane": "mirror",
+          "request": {
+            "github": "SpartanLaboratories/.github",
+            "paths": "result.mirrorSync",
+            "issue": null,
+            "folder": null,
+            "repo": null,
+            "worktree": null
+          }
+        }
+      ]
+    }
+  },
+  "lanesPane": {
+    "lanes": [
+      "direction",
+      "nomenclature",
+      "mirror",
+      "publishing",
+      "presenter:skills",
+      "board-update",
+      "archive-hooks",
+      "archive-questions",
+      "archive-predicted",
+      "archive-sessions",
+      "graphify-build",
+      "graphify-refresh",
+      "unique",
+      "replies"
+    ],
+    "fills": "board fills",
+    "repositoryDays": 3
+  },
+  "maxFills": 3,
+  "statusLines": 10,
+  "unfillable": [
+    {
+      "pattern": "^the template (\\S+) changed since it was verified",
+      "cause": "its template is verified (verify/verify-templates.js)"
+    }
+  ],
+  "replies": {
+    "lane": "replies",
+    "cooldownSeconds": 60,
+    "lingerSeconds": 600,
+    "jobMinutes": 20,
+    "maxPrints": 3,
+    "atOnce": [
+      "needs-user",
+      "needs-rework",
+      "stopped"
+    ],
+    "noWait": [
+      "plan-board",
+      "log-hook"
+    ],
+    "words": {
+      "ack": "Accepted",
+      "received": "Received",
+      "progress": "Started",
+      "done": "Complete",
+      "rejected": "Declined",
+      "needs-user": "Waiting on the user",
+      "needs-rework": "Needs rework",
+      "stopped": "Stopped",
+      "warning": "Warning"
+    }
+  }
+}

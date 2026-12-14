@@ -1,0 +1,5 @@
+{
+  "$comment": "c4-reach sets no path in the standard fixtures: what waits on an issue is drawn from fields they already hold (unit.blockedBy on the tracking fixture, waitsOn on the work board fixtures), and nothing new is stored. Its own shapes (seven units on one half circle, the units' waits on the repository work board, a wait across two repositories on the org work board) are its own fixtures, verify/prp/c4-reach/*.json.",
+  "owner": "c4-reach",
+  "set": []
+}

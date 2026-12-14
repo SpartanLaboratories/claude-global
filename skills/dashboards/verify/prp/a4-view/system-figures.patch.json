@@ -1,0 +1,12 @@
+{
+ "owner": "a4-view",
+ "$comment": "A rendering of the system board with its figures and their stamp history, three stamps (the figures' own last): every Tile with its change and its line. Invented samples in the form of state.figures.json and state.figureStamps.json. For verify/slots.js render --patch, and read by verify/cases-prp-a4-view.js.",
+ "set": [
+  { "file": "templates/state/system.html", "block": "state", "path": "figures", "value": {"computed": {"sha": "9c8d7e6", "from": "git"}, "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}} },
+  { "file": "templates/state/system.html", "block": "state", "path": "figureStamps", "value": [
+   {"sha": "0a1b2c3", "date": "2026-01-12T10:00:00Z", "source": {"files": 11, "lines": 980}, "types": {"public": 5, "internal": 4}, "seams": 1, "dump": null, "tests": {"classes": 5, "tests": 26}},
+   {"sha": "4d5e6f7", "date": "2026-02-09T10:00:00Z", "source": {"files": 13, "lines": 1170}, "types": {"public": 6, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 6, "tests": 33}},
+   {"sha": "9c8d7e6", "date": "2026-03-02T10:00:00Z", "source": {"files": 14, "lines": 1260}, "types": {"public": 7, "internal": 5}, "seams": 2, "dump": {"lines": 96, "classes": 9, "members": 41}, "tests": {"classes": 7, "tests": 38}}
+  ] }
+ ]
+}

@@ -1,0 +1,841 @@
+{
+ "owner": "s1-gen",
+ "set": [
+  {
+   "file": "templates/state/system.html",
+   "block": "state",
+   "path": "surface",
+   "value": {
+    "computed": {
+     "sha": "sha",
+     "from": "git"
+    },
+    "referenceSite": null,
+    "modules": [
+     {
+      "module": "system-slug",
+      "explicitApi": true,
+      "version": "x.y.z",
+      "dump": {
+       "path": "system-slug/api/system-slug.api",
+       "lines": 96,
+       "classes": 9,
+       "members": 41
+      }
+     }
+    ],
+    "types": [
+     {
+      "name": "Client",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 18,
+      "ref": "system-slug/org.example.system/-client/index.html",
+      "tier": "Stable Core",
+      "tierFrom": "sentence",
+      "tierLine": 9,
+      "tierText": "**Stable Core.** Opens one session per call; closing it frees its connection.",
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Builder"
+      ],
+      "members": 14,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [
+       {
+        "member": "clientOf()",
+        "system": "system-slug"
+       }
+      ],
+      "hooks": []
+     },
+     {
+      "name": "Transport",
+      "kind": "interface",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Transport.kt",
+      "line": 22,
+      "ref": "system-slug/org.example.system/-transport/index.html",
+      "tier": "Experimental (implement)",
+      "tierFrom": "sentence",
+      "tierLine": 12,
+      "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalSystemApi::class)`; passing a transport is Stable Core.",
+      "gate": "ExperimentalSystemApi",
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Loopback"
+      ],
+      "members": 5,
+      "implementers": [
+       {
+        "name": "Transport.Loopback",
+        "nested": true,
+        "system": "system-slug",
+        "where": "dump"
+       },
+       {
+        "name": "RecordingTransport",
+        "nested": false,
+        "system": "system-slug",
+        "where": "source"
+       }
+      ],
+      "plugs": [
+       {
+        "member": "Client.Builder.setTransport",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [
+       {
+        "member": "Client.Builder.getTransport",
+        "system": "system-slug"
+       }
+      ],
+      "hooks": []
+     },
+     {
+      "name": "Handler",
+      "kind": "class",
+      "mods": "abstract",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Handler.kt",
+      "line": 15,
+      "ref": "system-slug/org.example.system/-handler/index.html",
+      "tier": "Experimental (subclass)",
+      "tierFrom": "subclass-gate",
+      "tierLine": 14,
+      "tierText": null,
+      "gate": "ExperimentalSystemApi",
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 4,
+      "implementers": [],
+      "plugs": [
+       {
+        "member": "Client.onMessage",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": [
+       {
+        "name": "handle",
+        "how": "abstract",
+        "kind": "fun",
+        "protected": false,
+        "line": 19
+       },
+       {
+        "name": "onClose",
+        "how": "open",
+        "kind": "fun",
+        "protected": true,
+        "line": 23
+       }
+      ]
+     },
+     {
+      "name": "Settings",
+      "kind": "class",
+      "mods": "data",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Settings.kt",
+      "line": 7,
+      "ref": "system-slug/org.example.system/-settings/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Companion"
+      ],
+      "members": 11,
+      "implementers": [],
+      "plugs": [
+       {
+        "member": "Client(…)",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "Probe",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Probe.kt",
+      "line": 9,
+      "ref": "system-slug/org.example.system/-probe/index.html",
+      "tier": "Experimental",
+      "tierFrom": "opt-in",
+      "tierLine": 8,
+      "tierText": null,
+      "gate": null,
+      "optIn": "ExperimentalSystemApi",
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 3,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "ExperimentalSystemApi",
+      "kind": "annotation",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/ExperimentalSystemApi.kt",
+      "line": 11,
+      "ref": "system-slug/org.example.system/-experimental-system-api/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 0,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "clientOf",
+      "kind": "fun",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 64,
+      "ref": "system-slug/org.example.system/client-of.html",
+      "tier": "Stable Core",
+      "tierFrom": "sentence",
+      "tierLine": 58,
+      "tierText": "**Stable Core.** `clientOf(settings)` builds a client with every other property at its default.",
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "RecordingTransport",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "testFixtures",
+      "file": "system-slug/src/testFixtures/kotlin/org/example/system/testing/RecordingTransport.kt",
+      "line": 9,
+      "ref": "system-slug/org.example.system.testing/-recording-transport/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [
+       "Transport"
+      ],
+      "inDump": false,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     }
+    ],
+    "functions": [
+     {
+      "name": "clientOf",
+      "kind": "fun",
+      "system": "system-slug",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 64,
+      "inDump": true
+     }
+    ],
+    "taken": [
+     {
+      "name": "Clock",
+      "kind": "interface",
+      "mods": "",
+      "system": "system-other",
+      "tier": "Supported Extension",
+      "tierFrom": "supported-extension",
+      "tierText": null,
+      "gate": null,
+      "plugs": [
+       {
+        "member": "Client.Builder.setClock",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "file": "templates/state/state.json",
+   "path": "surface",
+   "value": {
+    "computed": {
+     "sha": "sha",
+     "from": "git"
+    },
+    "referenceSite": null,
+    "modules": [
+     {
+      "module": "system-slug",
+      "explicitApi": true,
+      "version": "x.y.z",
+      "dump": {
+       "path": "system-slug/api/system-slug.api",
+       "lines": 96,
+       "classes": 9,
+       "members": 41
+      }
+     }
+    ],
+    "types": [
+     {
+      "name": "Client",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 18,
+      "ref": "system-slug/org.example.system/-client/index.html",
+      "tier": "Stable Core",
+      "tierFrom": "sentence",
+      "tierLine": 9,
+      "tierText": "**Stable Core.** Opens one session per call; closing it frees its connection.",
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Builder"
+      ],
+      "members": 14,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [
+       {
+        "member": "clientOf()",
+        "system": "system-slug"
+       }
+      ],
+      "hooks": []
+     },
+     {
+      "name": "Transport",
+      "kind": "interface",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Transport.kt",
+      "line": 22,
+      "ref": "system-slug/org.example.system/-transport/index.html",
+      "tier": "Experimental (implement)",
+      "tierFrom": "sentence",
+      "tierLine": 12,
+      "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalSystemApi::class)`; passing a transport is Stable Core.",
+      "gate": "ExperimentalSystemApi",
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Loopback"
+      ],
+      "members": 5,
+      "implementers": [
+       {
+        "name": "Transport.Loopback",
+        "nested": true,
+        "system": "system-slug",
+        "where": "dump"
+       },
+       {
+        "name": "RecordingTransport",
+        "nested": false,
+        "system": "system-slug",
+        "where": "source"
+       }
+      ],
+      "plugs": [
+       {
+        "member": "Client.Builder.setTransport",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [
+       {
+        "member": "Client.Builder.getTransport",
+        "system": "system-slug"
+       }
+      ],
+      "hooks": []
+     },
+     {
+      "name": "Handler",
+      "kind": "class",
+      "mods": "abstract",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Handler.kt",
+      "line": 15,
+      "ref": "system-slug/org.example.system/-handler/index.html",
+      "tier": "Experimental (subclass)",
+      "tierFrom": "subclass-gate",
+      "tierLine": 14,
+      "tierText": null,
+      "gate": "ExperimentalSystemApi",
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 4,
+      "implementers": [],
+      "plugs": [
+       {
+        "member": "Client.onMessage",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": [
+       {
+        "name": "handle",
+        "how": "abstract",
+        "kind": "fun",
+        "protected": false,
+        "line": 19
+       },
+       {
+        "name": "onClose",
+        "how": "open",
+        "kind": "fun",
+        "protected": true,
+        "line": 23
+       }
+      ]
+     },
+     {
+      "name": "Settings",
+      "kind": "class",
+      "mods": "data",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Settings.kt",
+      "line": 7,
+      "ref": "system-slug/org.example.system/-settings/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "Companion"
+      ],
+      "members": 11,
+      "implementers": [],
+      "plugs": [
+       {
+        "member": "Client(…)",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "Probe",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Probe.kt",
+      "line": 9,
+      "ref": "system-slug/org.example.system/-probe/index.html",
+      "tier": "Experimental",
+      "tierFrom": "opt-in",
+      "tierLine": 8,
+      "tierText": null,
+      "gate": null,
+      "optIn": "ExperimentalSystemApi",
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 3,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "ExperimentalSystemApi",
+      "kind": "annotation",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/ExperimentalSystemApi.kt",
+      "line": 11,
+      "ref": "system-slug/org.example.system/-experimental-system-api/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 0,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "clientOf",
+      "kind": "fun",
+      "mods": "",
+      "system": "system-slug",
+      "set": "main",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 64,
+      "ref": "system-slug/org.example.system/client-of.html",
+      "tier": "Stable Core",
+      "tierFrom": "sentence",
+      "tierLine": 58,
+      "tierText": "**Stable Core.** `clientOf(settings)` builds a client with every other property at its default.",
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "RecordingTransport",
+      "kind": "class",
+      "mods": "",
+      "system": "system-slug",
+      "set": "testFixtures",
+      "file": "system-slug/src/testFixtures/kotlin/org/example/system/testing/RecordingTransport.kt",
+      "line": 9,
+      "ref": "system-slug/org.example.system.testing/-recording-transport/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [
+       "Transport"
+      ],
+      "inDump": false,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     }
+    ],
+    "functions": [
+     {
+      "name": "clientOf",
+      "kind": "fun",
+      "system": "system-slug",
+      "file": "system-slug/src/main/kotlin/org/example/system/Client.kt",
+      "line": 64,
+      "inDump": true
+     }
+    ],
+    "taken": [
+     {
+      "name": "Clock",
+      "kind": "interface",
+      "mods": "",
+      "system": "system-other",
+      "tier": "Supported Extension",
+      "tierFrom": "supported-extension",
+      "tierText": null,
+      "gate": null,
+      "plugs": [
+       {
+        "member": "Client.Builder.setClock",
+        "system": "system-slug",
+        "where": "dump"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "file": "templates/state/supersystem.html",
+   "block": "state",
+   "path": "surface",
+   "value": {
+    "computed": {
+     "sha": "sha",
+     "from": "git"
+    },
+    "referenceSite": null,
+    "modules": [
+     {
+      "module": "system-alpha",
+      "explicitApi": true,
+      "version": "x.y.z",
+      "dump": {
+       "path": "system-alpha/api/system-alpha.api",
+       "lines": 64,
+       "classes": 6,
+       "members": 27
+      }
+     },
+     {
+      "module": "system-beta",
+      "explicitApi": false,
+      "version": "x.y.z",
+      "dump": null
+     }
+    ],
+    "types": [
+     {
+      "name": "Store",
+      "kind": "interface",
+      "mods": "",
+      "system": "system-alpha",
+      "set": "main",
+      "file": "system-alpha/src/main/kotlin/org/example/alpha/Store.kt",
+      "line": 12,
+      "ref": "system-alpha/org.example.alpha/-store/index.html",
+      "tier": "Supported Extension",
+      "tierFrom": "supported-extension",
+      "tierLine": 10,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": true,
+      "supers": [],
+      "inDump": true,
+      "nested": [
+       "InMemory"
+      ],
+      "members": 4,
+      "implementers": [
+       {
+        "name": "Store.InMemory",
+        "nested": true,
+        "system": "system-alpha",
+        "where": "dump"
+       }
+      ],
+      "plugs": [
+       {
+        "member": "Cache(…)",
+        "system": "system-alpha",
+        "where": "dump"
+       },
+       {
+        "member": "Relay.attach",
+        "system": "system-beta",
+        "where": "source"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "Cache",
+      "kind": "class",
+      "mods": "",
+      "system": "system-alpha",
+      "set": "main",
+      "file": "system-alpha/src/main/kotlin/org/example/alpha/Cache.kt",
+      "line": 20,
+      "ref": "system-alpha/org.example.alpha/-cache/index.html",
+      "tier": "Stable Core",
+      "tierFrom": "sentence",
+      "tierLine": 8,
+      "tierText": "**Stable Core.** Every read either hits or loads once.",
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": true,
+      "nested": [],
+      "members": 9,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "Relay",
+      "kind": "class",
+      "mods": "",
+      "system": "system-beta",
+      "set": "main",
+      "file": "system-beta/src/main/kotlin/org/example/beta/Relay.kt",
+      "line": 16,
+      "ref": "system-beta/org.example.beta/-relay/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": null,
+      "nested": [
+       "Options"
+      ],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "Listener",
+      "kind": "fun interface",
+      "mods": "",
+      "system": "system-beta",
+      "set": "main",
+      "file": "system-beta/src/main/kotlin/org/example/beta/Listener.kt",
+      "line": 5,
+      "ref": "system-beta/org.example.beta/-listener/index.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": null,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [
+       {
+        "member": "Relay.listen",
+        "system": "system-beta",
+        "where": "source"
+       }
+      ],
+      "returnedBy": [],
+      "hooks": []
+     },
+     {
+      "name": "relayOf",
+      "kind": "fun",
+      "mods": "",
+      "system": "system-beta",
+      "set": "main",
+      "file": "system-beta/src/main/kotlin/org/example/beta/Relay.kt",
+      "line": 80,
+      "ref": "system-beta/org.example.beta/relay-of.html",
+      "tier": null,
+      "tierFrom": null,
+      "tierLine": null,
+      "tierText": null,
+      "gate": null,
+      "optIn": null,
+      "supportedExtension": false,
+      "supers": [],
+      "inDump": null,
+      "nested": [],
+      "members": null,
+      "implementers": [],
+      "plugs": [],
+      "returnedBy": [],
+      "hooks": []
+     }
+    ],
+    "functions": [
+     {
+      "name": "relayOf",
+      "kind": "fun",
+      "system": "system-beta",
+      "file": "system-beta/src/main/kotlin/org/example/beta/Relay.kt",
+      "line": 80,
+      "inDump": null
+     }
+    ],
+    "taken": []
+   }
+  }
+ ]
+}

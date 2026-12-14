@@ -1,0 +1,11 @@
+{
+ "$comment": "For verify/slots.js render --patch only: the repository state board with a surface the stamp could not read (the contract's error form), so its Tab says so in one line.",
+ "set": [
+  {
+   "file": "templates/state/supersystem.html",
+   "block": "state",
+   "path": "surface",
+   "value": { "computed": { "sha": "sha", "from": null, "error": "git could not read the commit" }, "referenceSite": null, "modules": [], "types": [], "functions": [], "taken": [] }
+  }
+ ]
+}

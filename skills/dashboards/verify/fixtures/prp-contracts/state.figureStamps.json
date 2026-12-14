@@ -1,0 +1,72 @@
+{
+ "$comment": "state.json figureStamps (a system board, a supersystem board): the figures at every recorded stamp, oldest first, the current one last: the stamp line's points and the change since the previous stamp (the last two). Each point carries its commit and date and all five figures as figures has them: {sha, date, source, types, seams, dump, tests}, tests {classes, tests} or null. Kept apart from figures so that the change and the stamp line can be left out alone (PRP2 F (b) or (c)) by dropping this block and its slots: a4-gen's second slots (apply-state.js, check-board.js) write and check it, a4-view's second slots draw it; nothing else reads it. From the prototypes' data of WebTools's stamps (the commits only; the figures here are illustrative of the form, the last point the figures example's).",
+ "block": "figureStamps",
+ "example": [
+  {
+   "sha": "25678cf",
+   "date": "2026-11-06T19:46:03-06:00",
+   "source": {
+    "files": 24,
+    "lines": 2174
+   },
+   "types": {
+    "public": 19,
+    "internal": 16
+   },
+   "seams": 4,
+   "dump": {
+    "lines": 812,
+    "classes": 114,
+    "members": 508
+   },
+   "tests": {
+    "classes": 10,
+    "tests": 75
+   }
+  },
+  {
+   "sha": "45aa548",
+   "date": "2026-11-06T21:52:35-06:00",
+   "source": {
+    "files": 26,
+    "lines": 2294
+   },
+   "types": {
+    "public": 20,
+    "internal": 16
+   },
+   "seams": 5,
+   "dump": {
+    "lines": 852,
+    "classes": 117,
+    "members": 520
+   },
+   "tests": {
+    "classes": 11,
+    "tests": 81
+   }
+  },
+  {
+   "sha": "2c634f4",
+   "date": "2026-11-08T20:02:04-06:00",
+   "source": {
+    "files": 28,
+    "lines": 2414
+   },
+   "types": {
+    "public": 21,
+    "internal": 16
+   },
+   "seams": 6,
+   "dump": {
+    "lines": 892,
+    "classes": 120,
+    "members": 532
+   },
+   "tests": {
+    "classes": 12,
+    "tests": 87
+   }
+  }
+ ]
+}

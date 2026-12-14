@@ -1,0 +1,10 @@
+{
+  "$comment": "Fixture of verify/cases-prp-wd-planned.js: a built and a planned part Row and module Row of the supersystem template's roll-up (system/RULES.md §3), drawn by the template's own CSS. The browser part appends rows to the roll-up's host once the page has loaded and reads the computed style of the ids' cells; narrow names the layout under which each Row is a Card. Made-up data.",
+  "file": "templates/state/supersystem.html",
+  "narrow": "max-width:760px",
+  "rows": "<div class=\"rollup-scroll\"><table class=\"part-rows\"><tbody><tr class=\"part-row\" style=\"--sc:var(--muted)\"><td data-l=\"part\">sample-built</td><td id=\"wd-part-built-cell\" data-l=\"public surface\">3 types · 2 seams</td></tr><tr class=\"part-row planned\" style=\"--sc:var(--muted)\"><td data-l=\"part\">sample-planned</td><td id=\"wd-part-planned-cell\" class=\"none-cell\" data-l=\"public surface\">planned: nothing built yet</td></tr></tbody></table><table class=\"module-rows\"><tbody><tr class=\"module-row\" style=\"--sc:var(--muted)\"><td data-l=\"module\">sample-built-module</td><td id=\"wd-module-built-cell\" data-l=\"version\">1.0.0</td></tr><tr class=\"module-row planned\" style=\"--sc:var(--muted)\"><td data-l=\"module\">sample-planned-module</td><td id=\"wd-module-planned-cell\" class=\"none-cell\" data-l=\"public surface\">planned: nothing built yet</td></tr></tbody></table></div>",
+  "ids": {
+    "planned": ["wd-part-planned-cell", "wd-module-planned-cell"],
+    "built": ["wd-part-built-cell", "wd-module-built-cell"]
+  }
+}

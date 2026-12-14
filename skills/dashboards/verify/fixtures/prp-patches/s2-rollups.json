@@ -1,0 +1,5 @@
+{
+ "$comment": "s2-rollups sets no standard fixture path: the surface, consumers and figures blocks are the data jobs' (s1-gen, c6-gen, a4-gen, their contracts in verify/fixtures/prp-contracts/), and two patches may not set one path. The view's own data is in verify/prp/s2-rollups/, drawn by verify/cases-prp-s2-rollups.js and by the render patches beside it there.",
+ "owner": "s2-rollups",
+ "set": []
+}

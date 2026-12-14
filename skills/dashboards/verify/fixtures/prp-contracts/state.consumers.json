@@ -1,0 +1,138 @@
+{
+ "$comment": "state.json consumers (a system board, a supersystem board): who reaches the system, near to far: inside (the systems of this repository that use it, with the relationship quoted and where it was read), artifact (its published artifact: coordinates, version, audience), org (the organization's checkouts on this machine that import it, each at its own default branch's sha, the files where found; a private repository is never named: left out of the list), outside (named in the C4 model: persons and external systems). checkedAt the time base said on the board. The form of each find, as c6-gen reads them: {how: \"dependency\", file, line, coordinates, text} a build file naming the artifact; {how: \"import\", file, line, type (\"*\" for a wildcard), pkg, at?} an import of one of its public types (at: the package the type is declared in, where the import names an enclosing one); {how: \"extends\", file, line, cls, type, overrides[]} a class or object naming an imported type as its supertype, with the members it overrides. A party outside the repository that is one of the organization's repositories, named in the C4 model, carries repo (its name, as org[].repo names one): the board draws it on the organization's Orbit, dashed, \"named in the C4 model\", where no find stands for it. scanned: the organization's repositories read (read) and those with no checkout on this machine (noCheckout), a private one counted in both and never named; noCheckoutPublic names the public ones with no checkout. The repository state board holds the other form, repositoryExample: one row per system it draws with an artifact, {slug, org (the repositories with a find, a private one counted), repos (the public ones, by name), inside, outside (counts)}, which its module table's \"consumers found in the organization\" column reads, a board embedding only its own state. Written by c6-gen at the stamp (system/scripts/apply-state.js and consumerslib.js, its slot; check-board.js checks its form); drawn by c6-view. From the prototypes' data of WebTools webtools-http-budget at 5f221ce, its private repositories left out.",
+ "block": "consumers",
+ "example": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git and the sibling checkouts"
+  },
+  "checkedAt": "2026-11-21T00:00:00Z",
+  "inside": [
+   {
+    "slug": "webtools-http-facades",
+    "element": "webtools.http.facades",
+    "status": "planned",
+    "rel": "Would acquire a permit in the loader"
+   },
+   {
+    "slug": "js-commoncheck",
+    "element": "webtools.gradleBuild.httpCheck",
+    "status": "built",
+    "rel": "Compiles it for js"
+   }
+  ],
+  "artifact": {
+   "module": "webtools-http",
+   "coordinates": "io.github.spartanlaboratories:webtools-http",
+   "version": "1.0.0",
+   "unreleased": true,
+   "visibility": "internal-org"
+  },
+  "org": [
+   {
+    "repo": "ExampleConsumer",
+    "sha": "5d6e7f8",
+    "found": [
+     {
+      "how": "dependency",
+      "file": "build.gradle.kts",
+      "line": 12,
+      "coordinates": "io.github.spartanlaboratories:webtools-http:1.0.0",
+      "text": "implementation(\"io.github.spartanlaboratories:webtools-http:1.0.0\")"
+     },
+     {
+      "how": "import",
+      "file": "src/main/kotlin/app/Fetch.kt",
+      "line": 3,
+      "type": "WindowedCallBudget",
+      "pkg": "com.spartanlabs.webtools.http"
+     },
+     {
+      "how": "import",
+      "file": "src/main/kotlin/app/Fetch.kt",
+      "line": 4,
+      "type": "*",
+      "pkg": "com.spartanlabs.webtools.http"
+     },
+     {
+      "how": "extends",
+      "file": "src/main/kotlin/app/Fetch.kt",
+      "line": 9,
+      "cls": "LoggingObserver",
+      "type": "BudgetObserver",
+      "overrides": [
+       "onEvent"
+      ]
+     }
+    ]
+   },
+   {
+    "repo": "KotlinBottools",
+    "sha": "8565dce",
+    "found": []
+   },
+   {
+    "repo": "SpartanGraphics",
+    "sha": "d90f9e4",
+    "found": []
+   },
+   {
+    "repo": "SpartanUI",
+    "sha": "721762d",
+    "found": []
+   }
+  ],
+  "outside": [
+   {
+    "kind": "person",
+    "name": "Consumer",
+    "rel": "Builds WindowedCallBudget(windows) { }, acquires and settles permits (1.0.0, not released)"
+   },
+   {
+    "kind": "softwareSystem",
+    "name": "ExampleConsumer",
+    "rel": "Fetches through the call budget",
+    "repo": "ExampleConsumer"
+   }
+  ],
+  "scanned": {
+   "read": 5,
+   "noCheckout": 3,
+   "noCheckoutPublic": [
+    "ExampleTools"
+   ]
+  }
+ },
+ "repositoryExample": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git and the sibling checkouts"
+  },
+  "checkedAt": "2026-11-21T00:00:00Z",
+  "scanned": {
+   "read": 5,
+   "noCheckout": 3,
+   "noCheckoutPublic": [
+    "ExampleTools"
+   ]
+  },
+  "systems": [
+   {
+    "slug": "webtools-http-budget",
+    "org": 1,
+    "repos": [
+     "ExampleConsumer"
+    ],
+    "inside": 2,
+    "outside": 2
+   },
+   {
+    "slug": "webtools-udp",
+    "org": 0,
+    "repos": [],
+    "inside": 0,
+    "outside": 1
+   }
+  ]
+ }
+}

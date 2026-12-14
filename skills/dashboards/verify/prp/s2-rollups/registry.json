@@ -1,0 +1,187 @@
+{
+ "$comment": "docs/dashboards/systems.json of WebTools, from the state-board prototypes' data: the entries the supersystem and repository state boards draw (the Gradle build and its check modules left out), each part's paths cut to its first.",
+ "repo": "SpartanLaboratories/WebTools",
+ "systems": [
+  {
+   "slug": "webtools",
+   "name": "WebTools",
+   "kind": "repo",
+   "parent": null,
+   "status": "built",
+   "version": null,
+   "board": "index.html",
+   "paths": [
+    "."
+   ]
+  },
+  {
+   "slug": "webtools-udp",
+   "name": "webtools-udp",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "built",
+   "visibility": "public",
+   "version": "2.0.1",
+   "published": "2.0.0",
+   "board": "webtools-udp/index.html",
+   "paths": [
+    "webtools-udp/"
+   ]
+  },
+  {
+   "slug": "webtools-scraping",
+   "name": "webtools-scraping",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "archived",
+   "version": "1.0.0a",
+   "published": "1.0.0",
+   "board": null,
+   "paths": [
+    "webtools-scraping/"
+   ]
+  },
+  {
+   "slug": "webtools-browser",
+   "name": "webtools-browser",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "archived",
+   "version": "1.0.0a",
+   "published": "1.0.0",
+   "board": null,
+   "paths": [
+    "webtools-browser/"
+   ]
+  },
+  {
+   "slug": "webtools-http",
+   "name": "webtools-http",
+   "kind": "supersystem",
+   "parent": "webtools",
+   "status": "built",
+   "visibility": "internal-org",
+   "version": "1.0.0",
+   "published": null,
+   "unreleased": true,
+   "board": "webtools-http/index.html",
+   "paths": [
+    "webtools-http/"
+   ]
+  },
+  {
+   "slug": "webtools-http-core",
+   "name": "webtools-http common core",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-core/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/"
+   ]
+  },
+  {
+   "slug": "webtools-http-test-fixtures",
+   "name": "published test fixtures",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-test-fixtures/index.html",
+   "paths": [
+    "webtools-http/src/jvmTestFixtures/"
+   ]
+  },
+  {
+   "slug": "webtools-http-url-policy",
+   "name": "outbound-URL policy",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-url-policy/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/OutboundUrlPolicy.kt"
+   ]
+  },
+  {
+   "slug": "webtools-http-transport",
+   "name": "OkHttp transport",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-transport/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/TransportControlledHeaders.kt"
+   ]
+  },
+  {
+   "slug": "webtools-http-cache",
+   "name": "response cache",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-cache/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/ResponseCache.kt"
+   ]
+  },
+  {
+   "slug": "webtools-http-budget",
+   "name": "call budget",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-budget/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/CallBudget.kt"
+   ]
+  },
+  {
+   "slug": "webtools-http-facades",
+   "name": "call facades",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-http-facades/index.html",
+   "paths": [
+    "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/Endpoint.kt"
+   ]
+  },
+  {
+   "slug": "webtools-feeds",
+   "name": "webtools-feeds",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "built",
+   "visibility": "internal-org",
+   "version": "1.0.0",
+   "unreleased": true,
+   "board": "webtools-feeds/index.html",
+   "paths": [
+    "webtools-feeds/"
+   ]
+  },
+  {
+   "slug": "webtools-common",
+   "name": "webtools-common",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "planned",
+   "visibility": "internal-repo",
+   "paths": []
+  }
+ ]
+}

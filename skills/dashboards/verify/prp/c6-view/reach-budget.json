@@ -1,0 +1,36 @@
+{
+  "$comment": "A system board's state with who reaches it, in the system's form of state.json consumers (verify/fixtures/prp-contracts/state.consumers.json), for verify/cases-prp-c6-view.js. WebTools' call budget at its stamp for the C4 model's relationships and its artifact; the organization's repositories invented: one whose code reaches it with every find form, two read with nothing found, one of those also named in the C4 model, one named in the C4 model with no checkout here, one read but private (counted in scanned.read, left out of org), two with no checkout here not named.",
+  "slug": "webtools-http-budget",
+  "version": null,
+  "asIs": {"ref": "master", "sha": "5f221ce", "date": "2026-11-05"},
+  "consumers": {
+    "computed": {"sha": "5f221ce", "from": "git and the sibling checkouts"},
+    "checkedAt": "2026-11-21T09:30:00Z",
+    "inside": [
+      {"slug": "webtools-http-facades", "element": "webtools.http.facades", "status": "planned", "rel": "Would acquire a permit in the loader"},
+      {"slug": "js-commoncheck", "element": "webtools.gradleBuild.httpCheck", "status": "built", "rel": "Compiles it for js"},
+      {"slug": "js-commoncheck", "element": "webtools.gradleBuild.httpCheck", "status": "built", "rel": "Compiles its port for js"}
+    ],
+    "artifact": {"module": "webtools-http", "coordinates": "io.github.spartanlaboratories:webtools-http", "version": "1.0.0", "unreleased": true, "visibility": "internal-org"},
+    "org": [
+      {"repo": "ConsumerApp", "sha": "5d6e7f8", "found": [
+        {"how": "import", "file": "src/main/kotlin/app/Fetch.kt", "line": 3, "type": "WindowedCallBudget", "pkg": "com.spartanlabs.webtools.http"},
+        {"how": "import", "file": "src/main/kotlin/app/Fetch.kt", "line": 4, "type": "*", "pkg": "com.spartanlabs.webtools.http"},
+        {"how": "import", "file": "src/main/kotlin/app/Old.kt", "line": 5, "type": "BudgetStore", "pkg": "com.spartanlabs.webtools", "at": "com.spartanlabs.webtools.http"},
+        {"how": "dependency", "file": "build.gradle.kts", "line": 12, "coordinates": "io.github.spartanlaboratories:webtools-http:1.0.0", "text": "implementation(\"io.github.spartanlaboratories:webtools-http:1.0.0\")"},
+        {"how": "extends", "file": "src/main/kotlin/app/Fetch.kt", "line": 9, "cls": "LoggingObserver", "type": "BudgetObserver", "overrides": ["onEvent"]}
+      ]},
+      {"repo": "QuietLib", "sha": "9a8b7c6", "found": []},
+      {"repo": "OtherLib", "sha": "1b2c3d4", "found": []}
+    ],
+    "outside": [
+      {"kind": "person", "name": "Consumer", "rel": "Builds WindowedCallBudget(windows) { }, acquires and settles permits"},
+      {"kind": "person", "name": "Consumer", "rel": "Observes the budget's events"},
+      {"kind": "softwareSystem", "name": "ConsumerApp", "rel": "Fetches through the call budget", "repo": "ConsumerApp"},
+      {"kind": "softwareSystem", "name": "PlannedClient", "rel": "Will meter its calls", "repo": "PlannedClient"},
+      {"kind": "softwareSystem", "name": "QuietLib", "rel": "Would wrap the budget", "repo": "QuietLib"},
+      {"kind": "softwareSystem", "name": "Upstream API", "rel": "Its permits pace the calls to it"}
+    ],
+    "scanned": {"read": 4, "noCheckout": 3, "noCheckoutPublic": ["PlannedClient"]}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "owner": "s3-dump-view",
+  "$comment": "impact.api[].extendTier on the standard issue and tracking fixtures (verify/fixtures/prp-contracts/impact.api.extendTier.json): a tier, closed, and absent (not stated) among them, so every rendering draws both tier Badges in each of their forms.",
+  "set": [
+    { "file": "plan/examples/38-handshake-empty-name/plan.json", "path": "impact.api[0].extendTier", "value": "stable-core" },
+    { "file": "plan/examples/38-handshake-empty-name/plan.json", "path": "impact.api[2].extendTier", "value": "internal" },
+    { "file": "verify/fixtures/tracking.plan.json", "path": "impact.api[0].extendTier", "value": "experimental" },
+    { "file": "verify/fixtures/tracking.plan.json", "path": "impact.api[1].extendTier", "value": "closed" },
+    { "file": "verify/fixtures/sub-issue.plan.json", "path": "impact.api[0].extendTier", "value": "stable-core" },
+    { "file": "verify/fixtures/sub-issue.plan.json", "path": "impact.api[1].extendTier", "value": "closed" }
+  ]
+}

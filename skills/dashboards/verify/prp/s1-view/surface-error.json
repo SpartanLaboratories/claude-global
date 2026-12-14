@@ -1,0 +1,15 @@
+{
+ "$comment": "state.json surface that could not be read at the stamp: the contract's errorExample.",
+ "surface": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": null,
+   "error": "git could not read the commit"
+  },
+  "referenceSite": null,
+  "modules": [],
+  "types": [],
+  "functions": [],
+  "taken": []
+ }
+}

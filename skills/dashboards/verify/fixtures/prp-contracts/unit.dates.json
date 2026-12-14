@@ -1,0 +1,8 @@
+{
+ "$comment": "a tracking board's rows[].unit.dates: the unit's dates as the repository work board holds them (its row's created and landed.date), mirrored at every embed (a2-flow, plan/scripts/embed.js, its slot). Drawn as the tracking board's cumulative flow (a2-flow). A date not recorded is null and not drawn. From the prototypes' data of WebTools #67, a unit of #55.",
+ "block": "rows[].unit.dates",
+ "example": {
+  "created": "2026-10-22",
+  "landed": "2026-11-05"
+ }
+}

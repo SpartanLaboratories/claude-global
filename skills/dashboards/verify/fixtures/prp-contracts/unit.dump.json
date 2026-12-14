@@ -1,0 +1,29 @@
+{
+ "$comment": "a tracking board's rows[].unit.dump: each unit's dump figure, summed over its dumps, mirrored at every embed from the unit's own board's impact.dump as unit.tests is (s4-unit-dump, plan/scripts/embed.js, its slot; check.js warns on a stale mirror). dumps 0: no ABI dump in the repository; changed false: the dumps did not change; absent: not recorded (the unit has not landed, or landed before the record). Drawn in the unit's Row and inspector and as the dump growth line (s4-unit-dump). From the prototypes' data of WebTools #67, a unit of #55.",
+ "block": "rows[].unit.dump",
+ "example": {
+  "merge": "5f221ce",
+  "dumps": 1,
+  "changed": true,
+  "lines": [
+   557,
+   892
+  ],
+  "classes": [
+   77,
+   120
+  ],
+  "members": [
+   326,
+   532
+  ],
+  "added": {
+   "classes": 43,
+   "members": 206
+  },
+  "removed": {
+   "classes": 0,
+   "members": 0
+  }
+ }
+}

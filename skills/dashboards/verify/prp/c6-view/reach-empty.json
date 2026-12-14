@@ -1,0 +1,15 @@
+{
+  "$comment": "A system board's state whose reach was read and holds no party on any Orbit: no relationship into it in the C4 model, no published artifact, one repository read with nothing found, nothing outside named (verify/cases-prp-c6-view.js). Invented names.",
+  "slug": "system-slug",
+  "version": null,
+  "asIs": {"ref": "main", "sha": "1a2b3c4", "date": "2026-01-15"},
+  "consumers": {
+    "computed": {"sha": "1a2b3c4", "from": "git and the sibling checkouts"},
+    "checkedAt": "2026-01-15T09:30:00Z",
+    "inside": [],
+    "artifact": null,
+    "org": [{"repo": "QuietLib", "sha": "9a8b7c6", "found": []}],
+    "outside": [],
+    "scanned": {"read": 1, "noCheckout": 0, "noCheckoutPublic": []}
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "$comment": "plan.json impact.api[] (an issue board): each entry's tier, the tier to call it (\"call · …\"), and extendTier, the tier to implement or subclass it (\"implement · …\"), one of stable-core, supported-extension, experimental, internal, or closed (a final, sealed, enum, object or annotation type: nothing to implement); null or absent: not stated (\"not stated ?\"). Written at an enrichment through fill.js from consequences.md or the source's tier sentence; its form checked by check.js (s3-dump-view's slot); drawn by s3-dump-view as the API Card's two neutral Badges. From the prototypes' data of WebTools #67 (each type's two tiers).",
+ "block": "impact.api[].extendTier",
+ "example": [
+  {
+   "surface": "`BudgetObserver`",
+   "change": "added",
+   "tier": "stable-core",
+   "extendTier": "experimental",
+   "system": "webtools-http-budget",
+   "summary": "Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; passing an observer is Stable Core, and [None] needs no o"
+  },
+  {
+   "surface": "`BudgetSnapshot`",
+   "change": "added",
+   "tier": "stable-core",
+   "extendTier": "closed",
+   "system": "webtools-http-budget",
+   "summary": "Stable Core.** Equality is on every property; `toString()` prints the version, the stamp, the number of windows and the pause, never an encoding. @param version"
+  },
+  {
+   "surface": "`BudgetEvent`",
+   "change": "added",
+   "tier": "stable-core",
+   "extendTier": "experimental",
+   "system": "webtools-http-budget",
+   "summary": "Experimental (subclass).** Subclassing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; reading and matching an event are Stable Core, and the seve"
+  }
+ ]
+}

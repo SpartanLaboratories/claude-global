@@ -1,0 +1,51 @@
+{
+ "$comment": "state.json consumers in its repository form (the contract's repositoryExample), invented: the repository names are stand-ins, one private repository counted and never named.",
+ "consumers": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git and the sibling checkouts"
+  },
+  "checkedAt": "2026-11-21T09:30:00Z",
+  "scanned": {
+   "read": 5,
+   "noCheckout": 3,
+   "noCheckoutPublic": [
+    "ExampleTools"
+   ]
+  },
+  "systems": [
+   {
+    "slug": "webtools-udp",
+    "org": 2,
+    "repos": [
+     "ExampleConsumer"
+    ],
+    "inside": 1,
+    "outside": 2
+   },
+   {
+    "slug": "webtools-http",
+    "org": 0,
+    "repos": [],
+    "inside": 2,
+    "outside": 1
+   },
+   {
+    "slug": "webtools-http-budget",
+    "org": 1,
+    "repos": [
+     "ExampleFetcher"
+    ],
+    "inside": 2,
+    "outside": 2
+   },
+   {
+    "slug": "webtools-feeds",
+    "org": 0,
+    "repos": [],
+    "inside": 0,
+    "outside": 1
+   }
+  ]
+ }
+}

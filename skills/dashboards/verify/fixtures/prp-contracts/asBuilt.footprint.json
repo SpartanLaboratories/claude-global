@@ -1,0 +1,425 @@
+{
+ "$comment": "plan.json asBuilt.footprint (an issue board): the change's footprint at the landing, from git diff --numstat --no-renames <merge>^1 <merge> in the main checkout; each file's kind by its path (code, tests, dump, build, documents, boards) and its system by the registry's longest matching path; stored aggregated: the folder tree to four levels below the repository root (deeper files summed into their fourth-level folder; a folder's system null where its files span several, systems their number), the largest files, the rest summed. Every path through the private repositories' elision before it is written. Written by c7-footprint at landed (plan/scripts/apply-event.js, its slot); drawn by c7-footprint on As built's fourth sub-Tab. No stage links until a stage records its commit. From the prototypes' data of WebTools #67.",
+ "block": "asBuilt.footprint",
+ "example": {
+  "computed": {
+   "base": "8122af7",
+   "merge": "5f221ce",
+   "from": "git diff --numstat --no-renames"
+  },
+  "totals": {
+   "files": 151,
+   "add": 45637,
+   "del": 2769,
+   "byKind": {
+    "documents": {
+     "files": 27,
+     "add": 6527,
+     "del": 54
+    },
+    "boards": {
+     "files": 37,
+     "add": 28845,
+     "del": 2707
+    },
+    "dump": {
+     "files": 1,
+     "add": 335,
+     "del": 0
+    },
+    "code": {
+     "files": 30,
+     "add": 2419,
+     "del": 3
+    },
+    "tests": {
+     "files": 56,
+     "add": 7511,
+     "del": 5
+    }
+   }
+  },
+  "tree": [
+   {
+    "path": "docs/",
+    "files": 62,
+    "add": 35346,
+    "del": 2757,
+    "kinds": {
+     "boards": 31552,
+     "documents": 6551
+    },
+    "system": null,
+    "children": [
+     {
+      "path": "docs/plans/",
+      "files": 52,
+      "add": 33547,
+      "del": 2644,
+      "kinds": {
+       "boards": 29640,
+       "documents": 6551
+      },
+      "system": null,
+      "children": [
+       {
+        "path": "docs/plans/55-http-client-stack/",
+        "files": 49,
+        "add": 33217,
+        "del": 2512,
+        "kinds": {
+         "boards": 29178,
+         "documents": 6551
+        },
+        "system": null,
+        "children": [
+         {
+          "path": "docs/plans/55-http-client-stack/67-call-budget/",
+          "files": 10,
+          "add": 25637,
+          "del": 0,
+          "kinds": {
+           "documents": 6403,
+           "boards": 19234
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/66-response-cache/",
+          "files": 6,
+          "add": 1084,
+          "del": 127,
+          "kinds": {
+           "documents": 8,
+           "boards": 1203
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/61-build-logic/",
+          "files": 4,
+          "add": 254,
+          "del": 8,
+          "kinds": {
+           "boards": 258,
+           "documents": 4
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/63-test-support/",
+          "files": 6,
+          "add": 132,
+          "del": 114,
+          "kinds": {
+           "boards": 204,
+           "documents": 42
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/62-http-core/",
+          "files": 6,
+          "add": 86,
+          "del": 68,
+          "kinds": {
+           "boards": 132,
+           "documents": 22
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/64-url-policy/",
+          "files": 6,
+          "add": 13,
+          "del": 7,
+          "kinds": {
+           "boards": 12,
+           "documents": 8
+          },
+          "system": null
+         },
+         {
+          "path": "docs/plans/55-http-client-stack/65-okhttp-transport/",
+          "files": 6,
+          "add": 9,
+          "del": 7,
+          "kinds": {
+           "documents": 7,
+           "boards": 9
+          },
+          "system": null
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "path": "docs/dashboards/",
+      "files": 10,
+      "add": 1799,
+      "del": 113,
+      "kinds": {
+       "boards": 1912
+      },
+      "system": null,
+      "children": [
+       {
+        "path": "docs/dashboards/webtools-http-budget/",
+        "files": 3,
+        "add": 1632,
+        "del": 0,
+        "kinds": {
+         "boards": 1632
+        },
+        "system": null
+       },
+       {
+        "path": "docs/dashboards/webtools-http/",
+        "files": 3,
+        "add": 93,
+        "del": 57,
+        "kinds": {
+         "boards": 150
+        },
+        "system": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "path": "webtools-http/",
+    "files": 87,
+    "add": 10265,
+    "del": 8,
+    "kinds": {
+     "dump": 335,
+     "code": 2422,
+     "tests": 7516
+    },
+    "system": null,
+    "systems": 3,
+    "children": [
+     {
+      "path": "webtools-http/src/",
+      "files": 86,
+      "add": 9930,
+      "del": 8,
+      "kinds": {
+       "code": 2422,
+       "tests": 7516
+      },
+      "system": null,
+      "systems": 3,
+      "children": [
+       {
+        "path": "webtools-http/src/jvmTest/",
+        "files": 37,
+        "add": 4959,
+        "del": 5,
+        "kinds": {
+         "tests": 4964
+        },
+        "system": "webtools-http",
+        "children": [
+         {
+          "path": "webtools-http/src/jvmTest/kotlin/",
+          "files": 37,
+          "add": 4959,
+          "del": 5,
+          "kinds": {
+           "tests": 4964
+          },
+          "system": "webtools-http"
+         }
+        ]
+       },
+       {
+        "path": "webtools-http/src/commonTest/",
+        "files": 19,
+        "add": 2552,
+        "del": 0,
+        "kinds": {
+         "tests": 2552
+        },
+        "system": "webtools-http",
+        "children": [
+         {
+          "path": "webtools-http/src/commonTest/kotlin/",
+          "files": 19,
+          "add": 2552,
+          "del": 0,
+          "kinds": {
+           "tests": 2552
+          },
+          "system": "webtools-http"
+         }
+        ]
+       },
+       {
+        "path": "webtools-http/src/commonMain/",
+        "files": 28,
+        "add": 2264,
+        "del": 3,
+        "kinds": {
+         "code": 2267
+        },
+        "system": null,
+        "systems": 2,
+        "children": [
+         {
+          "path": "webtools-http/src/commonMain/kotlin/",
+          "files": 28,
+          "add": 2264,
+          "del": 3,
+          "kinds": {
+           "code": 2267
+          },
+          "system": null,
+          "systems": 2
+         }
+        ]
+       },
+       {
+        "path": "webtools-http/src/jvmTestFixtures/",
+        "files": 2,
+        "add": 155,
+        "del": 0,
+        "kinds": {
+         "code": 155
+        },
+        "system": "webtools-http-budget",
+        "children": [
+         {
+          "path": "webtools-http/src/jvmTestFixtures/kotlin/",
+          "files": 2,
+          "add": 155,
+          "del": 0,
+          "kinds": {
+           "code": 155
+          },
+          "system": "webtools-http-budget"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "path": "webtools-http/api/",
+      "files": 1,
+      "add": 335,
+      "del": 0,
+      "kinds": {
+       "dump": 335
+      },
+      "system": "webtools-http"
+     }
+    ]
+   }
+  ],
+  "largest": [
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/dashboard.html",
+    "add": 8207,
+    "del": 0,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/plan.js",
+    "add": 5515,
+    "del": 0,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/plan.json",
+    "add": 5512,
+    "del": 0,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/plan.md",
+    "add": 3163,
+    "del": 0,
+    "bin": false,
+    "kind": "documents",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/dashboard.html",
+    "add": 2029,
+    "del": 759,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/plan.js",
+    "add": 1960,
+    "del": 709,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/plan.json",
+    "add": 1960,
+    "del": 709,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/dashboards/webtools-http-budget/index.html",
+    "add": 1512,
+    "del": 0,
+    "bin": false,
+    "kind": "boards",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/research/retry-after-parsing.md",
+    "add": 737,
+    "del": 0,
+    "bin": false,
+    "kind": "documents",
+    "system": null
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/research/waits-and-close.md",
+    "add": 704,
+    "del": 0,
+    "bin": false,
+    "kind": "documents",
+    "system": null
+   },
+   {
+    "path": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowedCallBudget.kt",
+    "add": 622,
+    "del": 0,
+    "bin": false,
+    "kind": "code",
+    "system": "webtools-http-budget"
+   },
+   {
+    "path": "docs/plans/55-http-client-stack/67-call-budget/research/ledger-time.md",
+    "add": 598,
+    "del": 0,
+    "bin": false,
+    "kind": "documents",
+    "system": null
+   }
+  ],
+  "rest": {
+   "files": 139,
+   "add": 13118,
+   "del": 592
+  }
+ }
+}

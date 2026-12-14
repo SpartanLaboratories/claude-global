@@ -1,0 +1,11 @@
+{
+ "owner": "a4-view",
+ "$comment": "A rendering of the system board with real figures: WebTools (a public repository) webtools-http-budget at its stamps 327164f and 5f221ce, the figures of the contract's example as the generator read them with git; its paths cover no test file, so tests null (the Legend says the gap, the hand-written Tests Tile stays). For verify/slots.js render --patch, and read by verify/cases-prp-a4-view.js.",
+ "set": [
+  { "file": "templates/state/system.html", "block": "state", "path": "figures", "value": {"computed": {"sha": "5f221ce", "from": "git"}, "source": {"files": 28, "lines": 2414}, "types": {"public": 21, "internal": 16}, "seams": 6, "dump": {"lines": 892, "classes": 120, "members": 532}, "tests": null} },
+  { "file": "templates/state/system.html", "block": "state", "path": "figureStamps", "value": [
+   {"sha": "327164f", "date": "2026-11-03T23:37:48-06:00", "source": {"files": 28, "lines": 2382}, "types": {"public": 21, "internal": 16}, "seams": 6, "dump": {"lines": 892, "classes": 120, "members": 532}, "tests": null},
+   {"sha": "5f221ce", "date": "2026-11-05T17:52:25-06:00", "source": {"files": 28, "lines": 2414}, "types": {"public": 21, "internal": 16}, "seams": 6, "dump": {"lines": 892, "classes": 120, "members": 532}, "tests": null}
+  ] }
+ ]
+}

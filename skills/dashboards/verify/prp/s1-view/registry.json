@@ -1,0 +1,86 @@
+{
+ "$comment": "docs/dashboards/systems.json of the repository, the entries the fixtures name (slug, name, kind, parent, status, board), from the state-board prototypes' data.",
+ "repo": "SpartanLaboratories/WebTools",
+ "systems": [
+  {
+   "slug": "webtools",
+   "name": "WebTools",
+   "kind": "repo",
+   "parent": null,
+   "status": "built",
+   "board": "index.html"
+  },
+  {
+   "slug": "webtools-udp",
+   "name": "webtools-udp",
+   "kind": "system",
+   "parent": "webtools",
+   "status": "built",
+   "board": "webtools-udp/index.html"
+  },
+  {
+   "slug": "webtools-http",
+   "name": "webtools-http",
+   "kind": "supersystem",
+   "parent": "webtools",
+   "status": "built",
+   "board": "webtools-http/index.html"
+  },
+  {
+   "slug": "webtools-http-core",
+   "name": "webtools-http common core",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-core/index.html"
+  },
+  {
+   "slug": "webtools-http-test-fixtures",
+   "name": "published test fixtures",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-test-fixtures/index.html"
+  },
+  {
+   "slug": "webtools-http-url-policy",
+   "name": "outbound-URL policy",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-url-policy/index.html"
+  },
+  {
+   "slug": "webtools-http-transport",
+   "name": "OkHttp transport",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-transport/index.html"
+  },
+  {
+   "slug": "webtools-http-cache",
+   "name": "response cache",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-cache/index.html"
+  },
+  {
+   "slug": "webtools-http-budget",
+   "name": "call budget",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-budget/index.html"
+  },
+  {
+   "slug": "webtools-http-facades",
+   "name": "call facades",
+   "kind": "system",
+   "parent": "webtools-http",
+   "status": "built",
+   "board": "webtools-http-facades/index.html"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "$comment": "For verify/slots.js render --patch only: both state-board templates with the contract's errorExample as their surface.",
+ "set": [
+  {
+   "file": "templates/state/system.html",
+   "block": "state",
+   "path": "surface",
+   "value": {
+    "computed": {
+     "sha": "5f221ce",
+     "from": null,
+     "error": "git could not read the commit"
+    },
+    "referenceSite": null,
+    "modules": [],
+    "types": [],
+    "functions": [],
+    "taken": []
+   }
+  },
+  {
+   "file": "templates/state/supersystem.html",
+   "block": "state",
+   "path": "surface",
+   "value": {
+    "computed": {
+     "sha": "5f221ce",
+     "from": null,
+     "error": "git could not read the commit"
+    },
+    "referenceSite": null,
+    "modules": [],
+    "types": [],
+    "functions": [],
+    "taken": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "owner": "c6-gen",
+  "$comment": "Who reaches a system, as apply-state.js writes it at the stamp (system/scripts/consumerslib.js): the system board template's sample state (its state block and state.json beside it, one text) in a system's form, and the supersystem template's sample, a repository state board, in the repository form (one row per system with an artifact). Invented: the templates' own sample names (system-slug, its Consumer and its facade; system-alpha and system-beta), an organization's consumer that the C4 model also names, a quiet checkout, a private repository counted and never named, and a public one with no checkout here. The worked example's state.json is embedded in its board, which a standard fixture patch does not reach, so it keeps none.",
+  "set": [
+    {
+      "file": "templates/state/system.html",
+      "block": "state",
+      "path": "consumers",
+      "value": {"computed": {"sha": "1a2b3c4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-01-15T09:30:00Z", "inside": [{"slug": "system-other", "element": "repo.other", "status": "built", "rel": "Calls the facade"}, {"slug": "system-next", "element": "repo.next", "status": "planned", "rel": "Would wrap the facade (planned)"}], "artifact": {"module": "system-slug", "coordinates": "org.example:system-slug", "version": "x.y.z", "unreleased": false, "visibility": "public"}, "org": [{"repo": "ConsumerRepo", "sha": "5d6e7f8", "found": [{"how": "dependency", "file": "build.gradle.kts", "line": 12, "coordinates": "org.example:system-slug:x.y.z", "text": "implementation(\"org.example:system-slug:x.y.z\")"}, {"how": "import", "file": "src/main/kotlin/app/App.kt", "line": 3, "type": "Client", "pkg": "org.example.system"}, {"how": "import", "file": "src/main/kotlin/app/App.kt", "line": 4, "type": "Transport", "pkg": "org.example", "at": "org.example.system"}, {"how": "extends", "file": "src/main/kotlin/app/App.kt", "line": 9, "cls": "AppTransport", "type": "Transport", "overrides": ["execute"]}]}, {"repo": "QuietRepo", "sha": "9a8b7c6", "found": []}], "outside": [{"kind": "person", "name": "Consumer", "rel": "Calls"}, {"kind": "softwareSystem", "name": "Partner service", "rel": "Sends it requests"}, {"kind": "softwareSystem", "name": "PlannedRepo", "rel": "Will call the facade", "repo": "PlannedRepo"}], "scanned": {"read": 3, "noCheckout": 2, "noCheckoutPublic": ["PlannedRepo"]}}
+    },
+    {
+      "file": "templates/state/state.json",
+      "path": "consumers",
+      "value": {"computed": {"sha": "1a2b3c4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-01-15T09:30:00Z", "inside": [{"slug": "system-other", "element": "repo.other", "status": "built", "rel": "Calls the facade"}, {"slug": "system-next", "element": "repo.next", "status": "planned", "rel": "Would wrap the facade (planned)"}], "artifact": {"module": "system-slug", "coordinates": "org.example:system-slug", "version": "x.y.z", "unreleased": false, "visibility": "public"}, "org": [{"repo": "ConsumerRepo", "sha": "5d6e7f8", "found": [{"how": "dependency", "file": "build.gradle.kts", "line": 12, "coordinates": "org.example:system-slug:x.y.z", "text": "implementation(\"org.example:system-slug:x.y.z\")"}, {"how": "import", "file": "src/main/kotlin/app/App.kt", "line": 3, "type": "Client", "pkg": "org.example.system"}, {"how": "import", "file": "src/main/kotlin/app/App.kt", "line": 4, "type": "Transport", "pkg": "org.example", "at": "org.example.system"}, {"how": "extends", "file": "src/main/kotlin/app/App.kt", "line": 9, "cls": "AppTransport", "type": "Transport", "overrides": ["execute"]}]}, {"repo": "QuietRepo", "sha": "9a8b7c6", "found": []}], "outside": [{"kind": "person", "name": "Consumer", "rel": "Calls"}, {"kind": "softwareSystem", "name": "Partner service", "rel": "Sends it requests"}, {"kind": "softwareSystem", "name": "PlannedRepo", "rel": "Will call the facade", "repo": "PlannedRepo"}], "scanned": {"read": 3, "noCheckout": 2, "noCheckoutPublic": ["PlannedRepo"]}}
+    },
+    {
+      "file": "templates/state/supersystem.html",
+      "block": "state",
+      "path": "consumers",
+      "value": {"computed": {"sha": "1a2b3c4", "from": "git and the sibling checkouts"}, "checkedAt": "2026-01-15T09:30:00Z", "scanned": {"read": 3, "noCheckout": 2, "noCheckoutPublic": ["PlannedRepo"]}, "systems": [{"slug": "system-alpha", "org": 2, "repos": ["ConsumerRepo"], "inside": 0, "outside": 1}, {"slug": "system-beta", "org": 0, "repos": [], "inside": 2, "outside": 0}]}
+    }
+  ]
+}

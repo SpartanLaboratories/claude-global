@@ -1,0 +1,76 @@
+{
+  "$comment": "The run records' cases (verify/cases-prp-a1-data.js): each entry is laid over a copy of plan/examples/38-handshake-empty-name/plan.json (its keys replace the example's, rowStates sets the Rows' as-built states in order), then written as a board under docs/plans/<folder>/. 61, landed: every step frozen, a wait on the user between two plan visits, an outage between two Document visits, a Branch of no length, an older route id, the sizing's start unrecorded. 47, a unit complete and at its Document step (the visit running now is no record yet). 38, the example as it stands: no step times. 84, landed and backfilled: an implementation timed only by an approximate bound, a pass recorded running on a landed board, and the sizing field a closed board keeps. Invented times; no repository is named but the example's.",
+  "61": {
+    "issue": 61, "slug": "61-build-logic", "folder": "docs/plans/55-http-client-stack/61-build-logic", "title": "Build logic", "issueTitle": "Build logic", "parent": { "issue": 55, "board": "../dashboard.html" },
+    "status": "built", "sized": "2026-10-22T08:00:00Z",
+    "asBuilt": { "ref": "master", "sha": "ca57a57", "date": "2026-10-22", "pr": 74, "merge": "1e27071", "at": "2026-10-22T18:36:00Z" },
+    "wip": {
+      "step": "landed", "since": "2026-10-22T18:36:00Z", "updated": "2026-10-22T18:36:00Z", "detail": "Merged.",
+      "steps": ["sizing", "research", "plan", "branch", "implementation", "qa", "remediation", "document", "landing", "merge", "landed"],
+      "current": [], "qaMax": 3, "waitingOn": null, "resume": null,
+      "qa": [
+        { "pass": 1, "verdict": "changes-requested", "date": "2026-10-22", "at": "2026-10-22T14:30:00Z", "findings": { "documentation": 14, "test": 9, "code": 0 }, "route": "rookie-dev" },
+        { "pass": 2, "verdict": "approved", "date": "2026-10-22", "at": "2026-10-22T15:20:00Z", "findings": { "documentation": 5, "test": 1, "code": 0 } }
+      ],
+      "waits": [{ "step": "plan", "by": "halted", "since": "2026-10-22T09:40:00Z", "ended": "2026-10-22T11:00:00Z" }],
+      "outages": [{ "step": "document", "since": "2026-10-22T15:40:00Z", "ended": "2026-10-22T18:00:00Z", "reason": "the machine was off" }],
+      "history": {
+        "sizing": [{ "since": null, "ended": "2026-10-22T08:00:00Z", "endedBy": "sized", "to": "research" }],
+        "research": [{ "since": "2026-10-22T08:00:00Z", "ended": "2026-10-22T09:10:00Z", "endedBy": "research-verified", "to": "plan" }],
+        "plan": [{ "since": "2026-10-22T09:10:00Z", "ended": "2026-10-22T09:40:00Z", "endedBy": "halted", "to": "halted" }, { "since": "2026-10-22T11:00:00Z", "ended": "2026-10-22T11:30:00Z", "endedBy": "plan-accepted", "to": "branch" }],
+        "branch": [{ "since": "2026-10-22T11:30:00Z", "ended": "2026-10-22T11:30:00Z", "endedBy": "branch-cut", "to": "implementation" }],
+        "implementation": [{ "since": "2026-10-22T11:30:00Z", "ended": "2026-10-22T14:00:00Z", "endedBy": "implementation-done", "to": "qa" }],
+        "qa": [
+          { "since": "2026-10-22T14:00:00Z", "ended": "2026-10-22T14:30:00Z", "endedBy": "qa-pass", "to": "remediation", "qa": [{ "pass": 1, "verdict": "changes-requested", "route": "rookie-dev" }] },
+          { "since": "2026-10-22T15:00:00Z", "ended": "2026-10-22T15:20:00Z", "endedBy": "qa-pass", "to": "document", "qa": [{ "pass": 2, "verdict": "approved" }] }
+        ],
+        "remediation": [{ "since": "2026-10-22T14:30:00Z", "ended": "2026-10-22T15:00:00Z", "endedBy": "remediation-done", "to": "qa", "remediation": { "pass": 1, "route": "rookie-dev" }, "qa": [{ "pass": 1, "verdict": "changes-requested", "route": "rookie-dev" }] }],
+        "document": [{ "since": "2026-10-22T15:20:00Z", "ended": "2026-10-22T15:40:00Z", "endedBy": "outage", "to": "document" }, { "since": "2026-10-22T18:00:00Z", "ended": "2026-10-22T18:30:00Z", "endedBy": "land", "to": "landing" }],
+        "landing": [{ "since": "2026-10-22T18:30:00Z", "ended": "2026-10-22T18:35:00Z", "endedBy": "merged", "to": "merge" }],
+        "merge": [{ "since": "2026-10-22T18:35:00Z", "ended": "2026-10-22T18:36:00Z", "endedBy": "landed", "to": "landed" }]
+      }
+    }
+  },
+  "47": {
+    "issue": 47, "slug": "47-java-23-bytecode", "folder": "docs/plans/55-http-client-stack/47-java-23-bytecode", "title": "Java 23 bytecode", "issueTitle": "Java 23 bytecode", "parent": { "issue": 55, "board": "../dashboard.html" },
+    "status": "building", "sized": "2026-10-23T08:00:00Z",
+    "asBuilt": { "ref": "master", "sha": "ca57a57", "date": "2026-10-23" },
+    "rowStates": ["as-planned", "as-planned", "amended", "as-planned", "as-planned", "as-planned", "pending", "pending", "pending", "pending", "pending"],
+    "wip": {
+      "step": "document", "since": "2026-10-23T12:00:00Z", "updated": "2026-10-23T12:00:00Z", "detail": "Quality Review 2 approved; the documents next.",
+      "steps": ["sizing", "research", "plan", "branch", "implementation", "qa", "remediation", "document", "landing", "merge", "landed"],
+      "current": ["built"], "qaMax": 3, "waitingOn": null, "resume": null,
+      "qa": [
+        { "pass": 1, "verdict": "changes-requested", "date": "2026-10-23", "at": "2026-10-23T10:30:00Z", "findings": { "test": 2, "code": 1 }, "route": "remediation" },
+        { "pass": 2, "verdict": "approved", "date": "2026-10-23", "at": "2026-10-23T12:00:00Z", "findings": { "test": 0 } }
+      ],
+      "history": {
+        "sizing": [{ "since": "2026-10-23T07:55:00Z", "ended": "2026-10-23T08:00:00Z", "endedBy": "sized", "to": "research" }],
+        "research": [{ "since": "2026-10-23T08:00:00Z", "ended": "2026-10-23T08:30:00Z", "endedBy": "research-verified", "to": "plan" }],
+        "plan": [{ "since": "2026-10-23T08:30:00Z", "ended": "2026-10-23T09:00:00Z", "endedBy": "plan-accepted", "to": "branch" }],
+        "branch": [{ "since": "2026-10-23T09:00:00Z", "ended": "2026-10-23T09:01:00Z", "endedBy": "branch-cut", "to": "implementation" }],
+        "implementation": [{ "since": "2026-10-23T09:01:00Z", "ended": "2026-10-23T10:00:00Z", "endedBy": "implementation-done", "to": "qa" }],
+        "qa": [
+          { "since": "2026-10-23T10:00:00Z", "ended": "2026-10-23T10:30:00Z", "endedBy": "qa-pass", "to": "remediation", "qa": [{ "pass": 1, "verdict": "changes-requested", "route": "remediation" }] },
+          { "since": "2026-10-23T11:15:00Z", "ended": "2026-10-23T12:00:00Z", "endedBy": "qa-pass", "to": "document", "qa": [{ "pass": 2, "verdict": "approved" }] }
+        ],
+        "remediation": [{ "since": "2026-10-23T10:30:00Z", "ended": "2026-10-23T11:15:00Z", "endedBy": "remediation-done", "to": "qa", "remediation": { "pass": 1, "route": "remediation" }, "qa": [{ "pass": 1, "verdict": "changes-requested", "route": "remediation" }] }]
+      }
+    }
+  },
+  "38": {},
+  "84": {
+    "issue": 84, "slug": "84-backfilled", "folder": "docs/plans/84-backfilled", "title": "Backfilled", "issueTitle": "Backfilled", "level": 3,
+    "asBuilt": { "ref": "master", "sha": "ca57a57", "date": "2026-10-24", "pr": 91, "merge": "2b3c4d5",
+      "approx": [{ "step": "implementation", "since": "2026-10-24T09:00:00Z", "ended": "2026-10-24T11:00:00Z", "source": "arrival" }] },
+    "wip": {
+      "step": "landed", "since": "2026-10-24", "updated": "2026-10-24", "detail": "Merged.",
+      "steps": ["sizing", "research", "plan", "branch", "implementation", "qa", "remediation", "landing", "landed"],
+      "current": [], "qaMax": 3, "waitingOn": null, "resume": null,
+      "qa": [
+        { "pass": 1, "verdict": "approved", "date": "2026-10-24", "findings": { "documentation": 1 } },
+        { "pass": 2, "verdict": "running" }
+      ]
+    }
+  }
+}

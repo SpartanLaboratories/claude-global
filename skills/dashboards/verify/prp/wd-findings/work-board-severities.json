@@ -1,0 +1,1308 @@
+{
+  "schema": "work-board/1",
+  "repo": "SpartanLaboratories/WebTools",
+  "generated": "2026-10-22T22:58:16Z",
+  "asOf": "2026-10-22",
+  "tree": {},
+  "systems": [
+    {
+      "slug": "gradle-build",
+      "name": "Gradle build",
+      "slot": 4,
+      "top": "Gradle build",
+      "status": "built",
+      "page": "docs/dashboards/gradle-build/index.html"
+    },
+    {
+      "slug": "webtools-http-core",
+      "name": "webtools-http common core",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-test-fixtures",
+      "name": "published test fixtures",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-url-policy",
+      "name": "outbound-URL policy",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-transport",
+      "name": "OkHttp transport",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-cache",
+      "name": "response cache",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-budget",
+      "name": "call budget",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-http-facades",
+      "name": "call facades",
+      "slot": 5,
+      "top": "webtools-http",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools-feeds",
+      "name": "webtools-feeds",
+      "slot": 6,
+      "top": "webtools-feeds",
+      "status": "planned",
+      "page": null
+    },
+    {
+      "slug": "webtools",
+      "name": "WebTools",
+      "slot": 0,
+      "top": "WebTools",
+      "status": "built",
+      "page": "docs/dashboards/index.html"
+    }
+  ],
+  "groups": [
+    {
+      "key": "55",
+      "issue": 55,
+      "title": "HTTP client stack for BotTools: suspend transport, outbound-URL guard, response cache, call budget and test fakes",
+      "board": "55-http-client-stack/dashboard.html"
+    },
+    {
+      "key": "other",
+      "issue": null,
+      "title": "Other runs, oldest first",
+      "board": null
+    }
+  ],
+  "rows": [
+    {
+      "issue": 55,
+      "title": "HTTP client stack for BotTools: suspend transport, outbound-URL guard, response cache, call budget and test fakes",
+      "state": "OPEN",
+      "created": null,
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "55-http-client-stack/dashboard.html",
+      "folder": "55-http-client-stack/",
+      "branch": null,
+      "system": null,
+      "step": "implementation",
+      "detail": "Verification fixture: unit 1 landed, unit 2 complete and still in progress, unit 3 up next and blocked by #47.",
+      "since": "2026-10-22T21:58:56Z",
+      "updated": "2026-10-22T22:23:03Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "building",
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": 1,
+        "total": 11
+      },
+      "active": false,
+      "chain": {
+        "total": 11,
+        "landed": 1,
+        "dropped": 0,
+        "deferred": 0,
+        "planned": false,
+        "done": false,
+        "current": [
+          {
+            "issue": 47,
+            "slug": "java-floor",
+            "step": "implementation"
+          }
+        ],
+        "next": {
+          "issue": 62,
+          "slug": "http-core",
+          "blockedBy": [
+            {
+              "issue": 47
+            }
+          ]
+        }
+      },
+      "systemName": "Gradle build, webtools-http, webtools-feeds, WebTools",
+      "group": "55",
+      "order": 0,
+      "run": null
+    },
+    {
+      "issue": 61,
+      "title": "Build: move shared configuration into an included `build-logic` build with convention plugins and package-selected level tasks",
+      "state": "CLOSED",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 47,
+          "state": "OPEN",
+          "hold": "enables"
+        },
+        {
+          "issue": 62,
+          "state": "OPEN",
+          "hold": "enables"
+        }
+      ],
+      "board": "55-http-client-stack/61-build-logic/dashboard.html",
+      "folder": "55-http-client-stack/61-build-logic/",
+      "branch": null,
+      "system": "gradle-build",
+      "step": "landed",
+      "detail": "Merged through PR #74 as 1e27071; no version moved. The board was written after the landing, from the issue folder's documents: the run predates the dashboards service.",
+      "since": "2026-10-22T21:58:56Z",
+      "updated": "2026-10-22T22:22:20Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-10-22",
+          "findings": {
+            "documentation": 14,
+            "test": 9,
+            "code": 0
+          },
+          "note": "all remediated through amendment 1"
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-10-22",
+          "findings": {
+            "documentation": 5,
+            "test": 1,
+            "code": 0
+          },
+          "note": "passed the code review and the narrowed Level-5 pass; six minor fixes applied on the spot, no third pass"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "landed": {
+        "pr": 74,
+        "merge": "1e27071",
+        "version": "none: published output identical to 834ce4a",
+        "date": "2026-10-22"
+      },
+      "reconciliation": {
+        "state": "as-built",
+        "landed": null,
+        "total": null
+      },
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "55",
+      "order": 1,
+      "run": {
+        "visits": [
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-10-22T08:00:00Z",
+            "to": "2026-10-22T09:10:00Z",
+            "ms": 4200000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-10-22T09:10:00Z",
+            "to": "2026-10-22T09:40:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-10-22T11:00:00Z",
+            "to": "2026-10-22T11:30:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-10-22T11:30:00Z",
+            "to": "2026-10-22T11:30:00Z",
+            "ms": 0
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-10-22T11:30:00Z",
+            "to": "2026-10-22T14:00:00Z",
+            "ms": 9000000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-10-22T14:00:00Z",
+            "to": "2026-10-22T14:30:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-10-22T14:30:00Z",
+            "to": "2026-10-22T15:00:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-10-22T15:00:00Z",
+            "to": "2026-10-22T15:20:00Z",
+            "ms": 1200000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-10-22T15:20:00Z",
+            "to": "2026-10-22T15:40:00Z",
+            "ms": 1200000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-10-22T18:00:00Z",
+            "to": "2026-10-22T18:30:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-10-22T18:30:00Z",
+            "to": "2026-10-22T18:35:00Z",
+            "ms": 300000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-10-22T18:35:00Z",
+            "to": "2026-10-22T18:36:00Z",
+            "ms": 60000
+          }
+        ],
+        "activeMs": 24960000,
+        "untimed": 1,
+        "rows": 11,
+        "asBuilt": {
+          "amended": 6,
+          "as-planned": 5
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-10-22T14:30:00Z",
+            "findings": {
+              "documentation": 14,
+              "test": 9,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-10-22T15:20:00Z",
+            "findings": {
+              "documentation": 5,
+              "test": 1,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-10-22T08:00:00Z",
+        "merged": "2026-10-22T18:36:00Z"
+      }
+    },
+    {
+      "issue": 47,
+      "title": "Java 11 floor (#47)",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [
+        {
+          "issue": 61,
+          "state": "CLOSED",
+          "build": "clear",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 62,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": "55-http-client-stack/47-java-floor/dashboard.html",
+      "folder": "55-http-client-stack/47-java-floor/",
+      "branch": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "Verification fixture: unit 1 landed, unit 2 complete and still in progress, unit 3 up next and blocked by #47.",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested"
+        },
+        {
+          "pass": 2,
+          "verdict": "approved"
+        }
+      ],
+      "qaMax": 3,
+      "status": "landed",
+      "landed": {
+        "pr": 90,
+        "merge": "2b3c4d5",
+        "version": "none",
+        "date": "2026-10-23"
+      },
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "55",
+      "order": 2,
+      "run": {
+        "visits": [
+          {
+            "step": "sizing",
+            "label": "Sizing",
+            "family": "planning",
+            "shade": 0,
+            "from": "2026-10-23T07:55:00Z",
+            "to": "2026-10-23T08:00:00Z",
+            "ms": 300000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-10-23T08:00:00Z",
+            "to": "2026-10-23T08:30:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-10-23T08:30:00Z",
+            "to": "2026-10-23T09:00:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-10-23T09:00:00Z",
+            "to": "2026-10-23T09:01:00Z",
+            "ms": 60000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-10-23T09:01:00Z",
+            "to": "2026-10-23T10:00:00Z",
+            "ms": 3540000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-10-23T10:00:00Z",
+            "to": "2026-10-23T10:30:00Z",
+            "ms": 1800000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-10-23T10:30:00Z",
+            "to": "2026-10-23T11:15:00Z",
+            "ms": 2700000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-10-23T11:15:00Z",
+            "to": "2026-10-23T12:00:00Z",
+            "ms": 2700000
+          }
+        ],
+        "activeMs": 14700000,
+        "untimed": 0,
+        "rows": 11,
+        "asBuilt": {
+          "as-planned": 5,
+          "amended": 1,
+          "pending": 5
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-10-23T10:30:00Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "remediation",
+            "severity": {
+              "minor": 1,
+              "other": 2
+            }
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-10-23T12:00:00Z",
+            "findings": {
+              "test": 0
+            },
+            "route": null
+          },
+          {
+            "pass": 3,
+            "verdict": "running",
+            "at": null,
+            "findings": null,
+            "route": null
+          }
+        ],
+        "sized": "2026-10-23T08:00:00Z",
+        "merged": "2026-10-23T12:30:00Z"
+      }
+    },
+    {
+      "issue": 62,
+      "title": "webtools-http common core",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [
+        {
+          "issue": 61,
+          "state": "CLOSED",
+          "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 47,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": "55-http-client-stack/62-http-core/dashboard.html",
+      "folder": "55-http-client-stack/62-http-core/",
+      "branch": null,
+      "system": "webtools-http-core",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "landed",
+      "landed": {
+        "pr": 91,
+        "merge": "3c4d5e6",
+        "version": "none",
+        "date": "2026-10-25"
+      },
+      "reconciliation": null,
+      "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 47
+        }
+      ],
+      "systemName": "webtools-http common core",
+      "group": "55",
+      "order": 3,
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 0,
+        "rows": 9,
+        "asBuilt": {
+          "as-planned": 8,
+          "dropped": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-10-25T10:00:00Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": null,
+        "merged": "2026-10-25T10:00:00Z"
+      }
+    },
+    {
+      "issue": 63,
+      "title": "Published test fixtures",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [
+        {
+          "issue": 62,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 9,
+          "repo": "SpartanLaboratories/KotlinBottools",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-10-01T00:00:00Z",
+          "build": "pre-built",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [],
+      "board": "55-http-client-stack/63-test-support/dashboard.html",
+      "folder": "55-http-client-stack/63-test-support/",
+      "branch": null,
+      "system": "webtools-http-test-fixtures",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "landed",
+      "landed": {
+        "pr": 92,
+        "merge": "4d5e6f7",
+        "version": "none",
+        "date": "2026-10-26"
+      },
+      "reconciliation": null,
+      "active": false,
+      "systemName": "published test fixtures",
+      "group": "55",
+      "order": 4
+    },
+    {
+      "issue": 64,
+      "title": "Outbound-URL policy",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-http-url-policy",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "outbound-URL policy",
+      "group": "55",
+      "order": 5,
+      "run": null
+    },
+    {
+      "issue": 65,
+      "title": "OkHttp transport",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-http-transport",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "OkHttp transport",
+      "group": "55",
+      "order": 6,
+      "run": null
+    },
+    {
+      "issue": 66,
+      "title": "Response cache",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-http-cache",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "response cache",
+      "group": "55",
+      "order": 7,
+      "run": null
+    },
+    {
+      "issue": 67,
+      "title": "Call budget",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-http-budget",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "call budget",
+      "group": "55",
+      "order": 8,
+      "run": null
+    },
+    {
+      "issue": 68,
+      "title": "Call facades",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-http-facades",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "call facades",
+      "group": "55",
+      "order": 9,
+      "run": null
+    },
+    {
+      "issue": 69,
+      "title": "webtools-feeds",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools-feeds",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "webtools-feeds",
+      "group": "55",
+      "order": 10,
+      "run": null
+    },
+    {
+      "issue": 70,
+      "title": "HTTP-stack documentation",
+      "state": "OPEN",
+      "created": null,
+      "parent": 55,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "webtools",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "WebTools",
+      "group": "55",
+      "order": 11,
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 5,
+          "repo": "square/okhttp",
+          "state": "OPEN",
+          "build": null,
+          "locality": "external-square",
+          "why": "the issue belongs to no tracking issue and its dependency is still open"
+        }
+      ],
+      "blocks": [],
+      "board": "80-docs-update/dashboard.html",
+      "folder": "80-docs-update/",
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": {
+        "pr": 93,
+        "merge": "5e6f7a8",
+        "version": "none",
+        "date": "2026-11-05"
+      },
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 80,
+      "title": "Docs: a boardless issue nothing refers to yet",
+      "state": "OPEN",
+      "created": "2026-10-20",
+      "branch": null,
+      "status": "landed",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "order": 0,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-03T19:38:03Z",
+            "to": "2026-11-03T19:54:16Z",
+            "ms": 973000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-03T21:13:42Z",
+            "to": "2026-11-03T21:15:02Z",
+            "ms": 80000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-11-03T21:15:02Z",
+            "to": "2026-11-03T21:54:23Z",
+            "ms": 2361000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-04T00:27:31Z",
+            "to": "2026-11-04T01:18:42Z",
+            "ms": 3071000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 4",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-11-04T01:34:03Z",
+            "to": "2026-11-04T01:34:03Z",
+            "ms": 0
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-11-04T01:34:03Z",
+            "to": "2026-11-04T01:35:42Z",
+            "ms": 99000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-11-04T01:35:42Z",
+            "to": "2026-11-04T04:00:38Z",
+            "ms": 8696000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-04T04:00:38Z",
+            "to": "2026-11-04T04:27:56Z",
+            "ms": 1638000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-04T04:27:56Z",
+            "to": "2026-11-04T04:44:36Z",
+            "ms": 1000000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-11-04T04:44:36Z",
+            "to": "2026-11-04T05:16:24Z",
+            "ms": 1908000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-11-04T05:16:24Z",
+            "to": "2026-11-04T05:31:02Z",
+            "ms": 878000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-04T05:31:02Z",
+            "to": "2026-11-04T05:36:00Z",
+            "ms": 298000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-11-05T22:43:07Z",
+            "to": "2026-11-05T23:50:52Z",
+            "ms": 4065000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-11-05T23:50:52Z",
+            "to": "2026-11-05T23:52:10Z",
+            "ms": 78000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-11-05T23:52:10Z",
+            "to": "2026-11-05T23:52:26Z",
+            "ms": 16000
+          }
+        ],
+        "activeMs": 25161000,
+        "untimed": 1,
+        "rows": 19,
+        "asBuilt": {
+          "as-planned": 14,
+          "amended": 5
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-11-04T04:27:56Z",
+            "findings": {
+              "test": 2,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-11-04T05:16:24Z",
+            "findings": {
+              "test": 4,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-11-03T19:38:03Z",
+        "merged": "2026-11-05T23:52:26Z"
+      }
+    },
+    {
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 3,
+          "repo": "SpartanLabsGaming/MyGameTools",
+          "state": "OPEN",
+          "build": null,
+          "locality": null,
+          "why": "the issue belongs to no tracking issue and its dependency is still open; SpartanLabsGaming/MyGameTools is in SpartanLabsGaming, which is neither SpartanLaboratories own organization nor its parent organization: no locality rule fits"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 81,
+      "title": "Build: a boardless issue with a branch",
+      "state": "OPEN",
+      "created": "2026-10-21",
+      "branch": "fix/81-port-lock",
+      "status": "in-progress",
+      "tracker": {
+        "branch": "fix/81-port-lock",
+        "pr": null
+      },
+      "order": 1,
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 82,
+      "title": "Build: a boardless issue with an open pull request",
+      "state": "OPEN",
+      "created": "2026-10-22",
+      "branch": "docs/issue-82-readme",
+      "status": "in-progress",
+      "tracker": {
+        "branch": "docs/issue-82-readme",
+        "pr": {
+          "number": 91,
+          "state": "OPEN"
+        }
+      },
+      "order": 2,
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 83,
+      "title": "Docs: a boardless issue merged, awaiting close",
+      "state": "OPEN",
+      "created": "2026-10-23",
+      "branch": null,
+      "status": "merged",
+      "tracker": {
+        "branch": null,
+        "pr": {
+          "number": 92,
+          "state": "MERGED"
+        }
+      },
+      "order": 3,
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 84,
+      "title": "Docs: a boardless issue closed",
+      "state": "CLOSED",
+      "created": "2026-10-24",
+      "branch": null,
+      "status": "landed",
+      "tracker": {
+        "branch": null,
+        "pr": {
+          "number": 93,
+          "state": "MERGED"
+        }
+      },
+      "order": 4,
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 85,
+      "title": "Docs: a boardless issue closed as not planned",
+      "state": "CLOSED",
+      "created": "2026-10-24",
+      "branch": null,
+      "status": "not-planned",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "order": 5,
+      "stateReason": "NOT_PLANNED",
+      "run": null
+    },
+    {
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "system": "gradle-build",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "qaMax": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Gradle build",
+      "group": "other",
+      "issue": 86,
+      "title": "Docs: a boardless issue closed as a duplicate of another",
+      "state": "CLOSED",
+      "created": "2026-10-25",
+      "branch": null,
+      "status": "duplicate",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "order": 6,
+      "stateReason": "DUPLICATE",
+      "run": null
+    }
+  ],
+  "roadmap": [
+    {
+      "issue": 55,
+      "title": "HTTP client stack for BotTools: suspend transport, outbound-URL guard, response cache, call budget and test fakes",
+      "state": "OPEN",
+      "board": "55-http-client-stack/dashboard.html",
+      "items": [
+        {
+          "issue": 61,
+          "title": "Build: move shared configuration into an included `build-logic` build with convention plugins and package-selected level tasks",
+          "state": "CLOSED"
+        },
+        {
+          "issue": 47,
+          "title": "Java 11 floor (#47)",
+          "state": "OPEN"
+        },
+        {
+          "issue": 62,
+          "title": "webtools-http common core",
+          "state": "OPEN"
+        },
+        {
+          "issue": 63,
+          "title": "Published test fixtures",
+          "state": "OPEN"
+        },
+        {
+          "issue": 64,
+          "title": "Outbound-URL policy",
+          "state": "OPEN"
+        },
+        {
+          "issue": 65,
+          "title": "OkHttp transport",
+          "state": "OPEN"
+        },
+        {
+          "issue": 66,
+          "title": "Response cache",
+          "state": "OPEN"
+        },
+        {
+          "issue": 67,
+          "title": "Call budget",
+          "state": "OPEN"
+        },
+        {
+          "issue": 68,
+          "title": "Call facades",
+          "state": "OPEN"
+        },
+        {
+          "issue": 69,
+          "title": "webtools-feeds",
+          "state": "OPEN"
+        },
+        {
+          "issue": 70,
+          "title": "HTTP-stack documentation",
+          "state": "OPEN"
+        }
+      ]
+    }
+  ],
+  "unscheduled": [],
+  "$comment": "Verification fixture (verify/cases-prp-wd-review-cells.js): verify/prp/a1-ledger/work-board.json with a severity count added to the first Quality Review of #47's run record."
+}

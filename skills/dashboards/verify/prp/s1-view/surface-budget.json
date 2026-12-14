@@ -1,0 +1,1004 @@
+{
+ "$comment": "state.json surface of a system board with an ABI dump: WebTools webtools-http-budget at 5f221ce, from the state-board prototypes' data, in the contract's form (verify/fixtures/prp-contracts/state.surface.json), the seams of other systems it takes among them.",
+ "surface": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git"
+  },
+  "referenceSite": null,
+  "modules": [
+   {
+    "module": "webtools-http",
+    "explicitApi": true,
+    "version": null,
+    "dump": {
+     "path": "webtools-http/api/webtools-http.api",
+     "lines": 892,
+     "classes": 120,
+     "members": 532
+    }
+   }
+  ],
+  "types": [
+   {
+    "name": "BudgetEvent",
+    "kind": "class",
+    "mods": "abstract",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/BudgetEvent.kt",
+    "line": 14,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-budget-event/index.html",
+    "tier": "Experimental (subclass)",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Experimental (subclass).** Subclassing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; reading and matching an event are Stable Core, and the seven leaves are final. The set grows in feature releases: match the leaves you care about and keep an `else`. No leaf prints a header value, a body, a credential or a store exception's message. Equality is identity.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Granted",
+     "HardStop",
+     "Paused",
+     "Reconciled",
+     "Refused",
+     "Restored",
+     "StoreFailed"
+    ],
+    "members": 36,
+    "implementers": [
+     {
+      "name": "BudgetEvent.Granted",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.HardStop",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.Paused",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.Reconciled",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.Refused",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.Restored",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "BudgetEvent.StoreFailed",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "plugs": [
+     {
+      "member": "BudgetObserver.onEvent",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "BudgetObserver.None.onEvent",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "BudgetObserver",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/BudgetObserver.kt",
+    "line": 14,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-budget-observer/index.html",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierLine": 6,
+    "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; passing an observer is Stable Core, and [None] needs no opt-in. Events of one call arrive in order; events of concurrent calls may interleave, and each describes itself. The callback runs after the budget's lock is released, on the thread of the call that produced the event, so it may call back into the budget (through `runBlocking` or a launch, as [onEvent] is not suspend); it should return quickly. An exception it throws, a `CancellationException` included, is caught and logged and never fails a grant; an `Error` propagates.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "None"
+    ],
+    "members": 4,
+    "implementers": [
+     {
+      "name": "BudgetObserver.None",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "RecordingBudgetObserver",
+      "nested": false,
+      "system": "webtools-http-budget",
+      "where": "source"
+     }
+    ],
+    "plugs": [
+     {
+      "member": "WindowedCallBudget.Builder.setObserver",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "WindowedCallBudget.Builder.getObserver",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "BudgetSnapshot",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/BudgetSnapshot.kt",
+    "line": 17,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-budget-snapshot/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 7,
+    "tierText": "**Stable Core.** Equality is on every property; `toString()` prints the version, the stamp, the number of windows and the pause, never an encoding.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Companion"
+    ],
+    "members": 12,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "BudgetStore.save",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "InMemoryBudgetStore.save",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "BudgetStore",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/BudgetStore.kt",
+    "line": 16,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-budget-store/index.html",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; [InMemoryBudgetStore] needs none. An implementation **must be cancellable**: the budget bounds each call with `withTimeoutOrNull`, which cannot interrupt a thread that blocks, so a blocking store (JDBC, a file write) moves its blocking call to a dispatcher built for it and suspends on it. A store is last-writer-wins: it must not be shared between processes that count the same windows. [save] replaces what [load] returns.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 2,
+    "implementers": [
+     {
+      "name": "InMemoryBudgetStore",
+      "nested": false,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "FakeBudgetStore",
+      "nested": false,
+      "system": "webtools-http-budget",
+      "where": "source"
+     }
+    ],
+    "plugs": [
+     {
+      "member": "WindowedCallBudget.Builder.setStore",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "WindowedCallBudget.Builder.getStore",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "BudgetUtilisation",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/BudgetUtilisation.kt",
+    "line": 17,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-budget-utilisation/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Stable Core.** Public constructor so an implementer of the port can build one. Equality is on the three properties; `toString()` prints them.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 7,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "CallBudget",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/CallBudget.kt",
+    "line": 50,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-call-budget/index.html",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierLine": 46,
+    "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; calling the port, passing it, and the supplied `WindowedCallBudget` and [Unlimited] are Stable Core.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [
+     "AutoCloseable"
+    ],
+    "inDump": true,
+    "nested": [
+     "DefaultImpls",
+     "Unlimited"
+    ],
+    "members": 12,
+    "implementers": [
+     {
+      "name": "CallBudget.Unlimited",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "name": "WindowedCallBudget",
+      "nested": false,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "plugs": [
+     {
+      "member": "withPermit()",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "InMemoryBudgetStore",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/InMemoryBudgetStore.kt",
+    "line": 12,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-in-memory-budget-store/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Stable Core.** Thread-safe; it survives nothing, so it is the default and the worked example of the seam. [load] returns the last saved snapshot or [BudgetSnapshot.Empty]; `toString()` is `InMemoryBudgetStore`.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [
+     "BudgetStore"
+    ],
+    "inDump": true,
+    "nested": [],
+    "members": 4,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "Lane",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/Lane.kt",
+    "line": 12,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-lane/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 7,
+    "tierText": "**Stable Core.** Equality is on [name], case-sensitively; [Interactive] and [Tracker] are ordinary lanes, not a closed set.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Companion"
+    ],
+    "members": 8,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "BudgetEvent.Granted(…)",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "BudgetEvent.Refused(…)",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "CallBudget.acquire",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "CallBudget.Unlimited.acquire",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "WindowedCallBudget.acquire",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     },
+     {
+      "member": "withPermit()",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "BudgetEvent.Granted.getLane",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "BudgetEvent.Refused.getLane",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "Permit.getLane",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "PauseSource",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/PauseSource.kt",
+    "line": 12,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-pause-source/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 6,
+    "tierText": "**Stable Core.** An open constants class: the constants in the companion are the only instances, two sources are equal when their [name]s are equal, and `toString()` is the name. This set may gain constants in a feature release; a `when` over it keeps an `else`.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Companion"
+    ],
+    "members": 9,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "BudgetEvent.Paused(…)",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "BudgetEvent.Paused.getSource",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "Permit",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/Permit.kt",
+    "line": 13,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-permit/index.html",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierLine": 7,
+    "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; calling [complete] and [release] is Stable Core. `complete` means the request was sent; `release` means it never was and refunds the units. Both are idempotent, run under `NonCancellable` (so they take effect from a cancelled coroutine), and a `complete` after a `release`, or the reverse, is ignored.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "DefaultImpls"
+    ],
+    "members": 6,
+    "implementers": [
+     {
+      "name": "UnlimitedPermit",
+      "nested": false,
+      "system": "webtools-http-budget",
+      "where": "source"
+     }
+    ],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "RateSignals",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateSignals.kt",
+    "line": 14,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-rate-signals/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 10,
+    "tierText": "**Stable Core.** A signal that is not [throttled] never pauses the budget (its readings still raise local counts); a reading for a window the budget does not have is ignored. [RateSignals.None] changes nothing. Equality is on the three properties; `toString()` prints the window names only.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Builder",
+     "Companion"
+    ],
+    "members": 13,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "Permit.complete",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "RateSignals()",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "RateSignals (defaults)()",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "RateSignalsReader.read",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "RateSignalsReader.Standard.read",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "RateSignals",
+    "kind": "fun",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateSignals.kt",
+    "line": 76,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-rate-signals.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 70,
+    "tierText": "**Stable Core.**",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": null,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "RateSignalsReader",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateSignalsReader.kt",
+    "line": 14,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-rate-signals-reader/index.html",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Experimental (implement).** Implementing needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; calling it and passing it are Stable Core, and [Standard] needs no opt-in. An implementation never throws for bad input: it returns [RateSignals.None] (or the part it could read). It must be safe for concurrent calls.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Standard"
+    ],
+    "members": 4,
+    "implementers": [
+     {
+      "name": "RateSignalsReader.Standard",
+      "nested": true,
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "RateWindow",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateWindow.kt",
+    "line": 15,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-rate-window/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 13,
+    "tierText": "**Stable Core.** Equality is on every property; `toString()` prints them.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Builder"
+    ],
+    "members": 13,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [
+     {
+      "member": "RateWindow()",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "RateWindow (defaults)()",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "RateWindow",
+    "kind": "fun",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateWindow.kt",
+    "line": 72,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-rate-window.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 63,
+    "tierText": "**Stable Core.**",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": null,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "RetryAfter",
+    "kind": "object",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RetryAfter.kt",
+    "line": 17,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-retry-after/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 10,
+    "tierText": "**Stable Core.** The grammar is RFC 9110's with three liberties: day and month names and `GMT` in any ASCII case; SP and HTAB around the value trimmed; a weekday that disagrees with the date ignored. Other zones (`UTC`, `+0000`), unpadded days, a four-digit RFC 850 year, signs, fractions, units and non-ASCII digits are rejected. A number saturates at 253,402,300,799 seconds (the instant 9999-12-31T23:59:59Z, the largest delay a date can express), so a huge value is a very long wait and `now + delay` cannot overflow. A date in the past is [Duration.ZERO]; the result is never negative. The pause a value causes is capped elsewhere, by `maxPause`. A failure's message is constant and never echoes the value.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 3,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "StoreOperation",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/StoreOperation.kt",
+    "line": 11,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-store-operation/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 6,
+    "tierText": "**Stable Core.** An open constants class, as [PauseSource] is: equality by [name], `toString()` the name; it may gain constants in a feature release, so a `when` over it keeps an `else`.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [
+     "Companion"
+    ],
+    "members": 7,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "BudgetEvent.StoreFailed(…)",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [
+     {
+      "member": "BudgetEvent.StoreFailed.getOperation",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "WindowReading",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowReading.kt",
+    "line": 15,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-window-reading/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 9,
+    "tierText": "**Stable Core.** Equality is on both properties; `toString()` prints them.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 7,
+    "implementers": [],
+    "plugs": [
+     {
+      "member": "RateSignals.Builder.reading",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "WindowSnapshot",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowSnapshot.kt",
+    "line": 14,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-window-snapshot/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 7,
+    "tierText": "**Stable Core.** Equality is on the three properties; `toString()` prints the name and the numbers only.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 7,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "WindowUtilisation",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowUtilisation.kt",
+    "line": 26,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-window-utilisation/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 11,
+    "tierText": "**Stable Core.** Public constructor so an implementer of the port can build one. Equality is on every property; `toString()` prints them.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": 15,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "WindowedCallBudget",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowedCallBudget.kt",
+    "line": 104,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-windowed-call-budget/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 39,
+    "tierText": "**Stable Core**, usable without any opt-in.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [
+     "CallBudget"
+    ],
+    "inDump": true,
+    "nested": [
+     "Builder"
+    ],
+    "members": 30,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [
+     {
+      "member": "WindowedCallBudget()",
+      "system": "webtools-http-budget"
+     },
+     {
+      "member": "WindowedCallBudget (defaults)()",
+      "system": "webtools-http-budget"
+     }
+    ],
+    "hooks": []
+   },
+   {
+    "name": "WindowedCallBudget",
+    "kind": "fun",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowedCallBudget.kt",
+    "line": 616,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-windowed-call-budget.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 608,
+    "tierText": "**Stable Core.** `WindowedCallBudget(listOf(RateWindow(\"minute\", 60, 1.minutes) { margin = 10 })) { maxQueued = 200 }`; without the lambda every property has its default. The caller closes the budget; the budget never closes its `store` or `observer`.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": null,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "withPermit",
+    "kind": "fun",
+    "mods": "suspend",
+    "system": "webtools-http-budget",
+    "set": "commonMain",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WithPermit.kt",
+    "line": 23,
+    "ref": "webtools-http/com.spartanlabs.webtools.http/-with-permit.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 12,
+    "tierText": "**Stable Core.** Not `inline`: a public inline function would put its body in every caller; the cost of a call through here is one lambda.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [],
+    "inDump": true,
+    "nested": [],
+    "members": null,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "FakeBudgetStore",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "jvmTestFixtures",
+    "file": "webtools-http/src/jvmTestFixtures/kotlin/com/spartanlabs/webtools/http/testing/FakeBudgetStore.kt",
+    "line": 21,
+    "ref": "webtools-http/com.spartanlabs.webtools.http.testing/-fake-budget-store/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 13,
+    "tierText": "**Stable Core, source compatibility only.** Thread-safe: one lock guards the state and is never held across a suspension. A delay is `kotlinx.coroutines.delay` in the caller's context, so it is virtual when the budget runs on the test scheduler, and a call the budget abandons at `storeTimeout` is cancelled in its delay and changes nothing (the store is cancellable, as the port requires).",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [
+     "BudgetStore"
+    ],
+    "inDump": false,
+    "nested": [],
+    "members": 0,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   },
+   {
+    "name": "RecordingBudgetObserver",
+    "kind": "class",
+    "mods": "",
+    "system": "webtools-http-budget",
+    "set": "jvmTestFixtures",
+    "file": "webtools-http/src/jvmTestFixtures/kotlin/com/spartanlabs/webtools/http/testing/RecordingBudgetObserver.kt",
+    "line": 20,
+    "ref": "webtools-http/com.spartanlabs.webtools.http.testing/-recording-budget-observer/index.html",
+    "tier": "Stable Core",
+    "tierFrom": "sentence",
+    "tierLine": 12,
+    "tierText": "**Stable Core, source compatibility only.** Thread-safe: events from concurrent calls are appended to a copy-on-write list. [onEach], when given, runs for every event after it is recorded, on the thread of the call that produced it, so a test can make the observer call back into the budget. `toString()` prints the event count.",
+    "gate": null,
+    "optIn": null,
+    "supportedExtension": false,
+    "supers": [
+     "BudgetObserver"
+    ],
+    "inDump": false,
+    "nested": [],
+    "members": 0,
+    "implementers": [],
+    "plugs": [],
+    "returnedBy": [],
+    "hooks": []
+   }
+  ],
+  "functions": [
+   {
+    "name": "RateSignals",
+    "kind": "fun",
+    "system": "webtools-http-budget",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateSignals.kt",
+    "line": 76,
+    "inDump": true
+   },
+   {
+    "name": "RateWindow",
+    "kind": "fun",
+    "system": "webtools-http-budget",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/RateWindow.kt",
+    "line": 72,
+    "inDump": true
+   },
+   {
+    "name": "WindowedCallBudget",
+    "kind": "fun",
+    "system": "webtools-http-budget",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WindowedCallBudget.kt",
+    "line": 616,
+    "inDump": true
+   },
+   {
+    "name": "withPermit",
+    "kind": "fun",
+    "system": "webtools-http-budget",
+    "file": "webtools-http/src/commonMain/kotlin/com/spartanlabs/webtools/http/WithPermit.kt",
+    "line": 23,
+    "inDump": true
+   }
+  ],
+  "taken": [
+   {
+    "name": "WallClock",
+    "kind": "interface",
+    "mods": "",
+    "system": "webtools-http-core",
+    "tier": "Experimental (implement)",
+    "tierFrom": "sentence",
+    "tierText": "**Experimental (implement).** Implementing or delegating to this interface needs `@OptIn(ExperimentalForInheritanceWebToolsApi::class)`; calling it and passing it are Stable Core, and the supplied [WallClock.System] needs no opt-in. An implementation must be safe for concurrent calls and cheap. Its reading may step backwards when the system clock is adjusted; a caller that needs a monotonic reading uses `kotlin.time.TimeSource`.",
+    "gate": "ExperimentalForInheritanceWebToolsApi",
+    "plugs": [
+     {
+      "member": "WindowedCallBudget.Builder.setWallClock",
+      "system": "webtools-http-budget",
+      "where": "dump"
+     }
+    ]
+   }
+  ]
+ }
+}

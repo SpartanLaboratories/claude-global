@@ -1,0 +1,28 @@
+{
+ "$comment": "state.json figures in its repository form (the contract's repositoryExample); webtools-udp's from the prototypes' hand-checked counts, its tests illustrative of the form.",
+ "figures": {
+  "computed": {
+   "sha": "5f221ce",
+   "from": "git"
+  },
+  "systems": [
+   {
+    "slug": "webtools-udp",
+    "source": {
+     "files": 36,
+     "lines": 5337
+    },
+    "types": {
+     "public": 18,
+     "internal": 25
+    },
+    "seams": 4,
+    "dump": null,
+    "tests": {
+     "classes": 92,
+     "tests": 640
+    }
+   }
+  ]
+ }
+}

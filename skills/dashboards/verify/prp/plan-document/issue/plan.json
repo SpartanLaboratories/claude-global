@@ -1,0 +1,80 @@
+{
+  "$comment": "The plan document views' cases (verify/cases-prp-plan-document.js): an invented issue board's data, only what the views read: its kind and folder, and its Rows' decided statements with their as-built answers and departures. One statement at the paragraph its excerpt quotes, one in a list, one whose quoted paragraph is not in the plan (its section only), one pointing at another document, one at a section the plan does not have, one not answered yet; a private repository's name in a statement, for the elision.",
+  "schema": "plan-board/1",
+  "repo": "acme/widgets",
+  "issue": 7,
+  "slug": "7-gauge-reset",
+  "folder": "docs/plans/7-gauge-reset",
+  "kind": "issue",
+  "title": "Gauge reset",
+  "status": "built",
+  "rows": [
+    {
+      "id": "reset",
+      "name": "Reset clears the reading",
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`Gauge.reset()` sets the reading to zero.",
+            "ref": "plan.md#2-design",
+            "excerpt": { "ref": "plan.md#2-design", "heading": "2. Design", "paragraph": "Reset clears the reading. `Gauge.reset()` sets the reading to zero and drops the cached sample; see the research.", "hash": "000000000001" }
+          },
+          {
+            "text": "The reset stops the sampler, clears the reading and starts it again.",
+            "ref": "plan.md#21-order-of-the-reset",
+            "excerpt": { "ref": "plan.md#21-order-of-the-reset", "heading": "2.1 Order of the reset", "paragraph": "Stop the sampler. · Clear the reading to `0`. · Start the sampler again.", "hash": "000000000002" }
+          }
+        ]
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          { "text": "Built: the reset writes zero once.", "state": "as-planned" },
+          { "text": "Built in that order; the sampler restarts on its own thread.", "state": "amended" }
+        ],
+        "changes": [
+          { "what": "The sampler restarts on its own thread.", "why": "The review found a race on restart.", "when": "Stage B" }
+        ]
+      }
+    },
+    {
+      "id": "cache",
+      "name": "The sample cache goes",
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The sample cache is removed.",
+            "ref": "plan.md#2-design",
+            "excerpt": { "ref": "plan.md#2-design", "heading": "2. Design", "paragraph": "A paragraph this plan does not hold.", "hash": "000000000003" }
+          },
+          { "text": "Nothing else reads the cache.", "ref": "final-implementation.md#code" },
+          { "text": "Old readings are dropped, as acme/VaultKeeper drops them.", "ref": "plan.md#9-gone" }
+        ]
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "statements": [
+          { "text": "The cache stays, emptied at each reset: a second reader was found.", "state": "deviated" },
+          { "text": "Built as decided.", "state": "as-planned" },
+          { "text": "Dropped at the reset rather than on read.", "state": "amended" }
+        ],
+        "changes": [
+          { "what": "The cache is kept and emptied instead of removed.", "why": "The display reads it between resets.", "when": "Stage A" }
+        ]
+      }
+    },
+    {
+      "id": "tests",
+      "name": "Tests",
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          { "text": "Two test sets cover the reset.", "ref": "plan.md#4-tests" }
+        ]
+      },
+      "asBuilt": { "state": "pending" }
+    }
+  ]
+}

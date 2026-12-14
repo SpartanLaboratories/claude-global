@@ -1,0 +1,11085 @@
+{
+ "plan": [
+  {
+   "name": "tracking as it stands",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at sizing, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at interview, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at research, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at architecture, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landing, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at implementation, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landed, planned",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at sizing, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at interview, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at research, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at architecture, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landing, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at implementation, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landed, building",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at sizing, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at interview, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at research, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at architecture, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landing, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at implementation, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at landed, built",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking halted, resuming at sub-issues",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "sub-issues",
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking halted, resuming at implementation",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "implementation",
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking halted, resuming at document",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "document",
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "sub-issue as it stands",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at research, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at architecture, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at plan, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at branch, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at implementation, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at qa, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at remediation, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landing, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landed, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at research, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at architecture, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at plan, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at branch, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at implementation, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at qa, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at remediation, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landing, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landed, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at research, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at architecture, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "architecture",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at plan, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at branch, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at implementation, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at qa, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at remediation, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landing, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue at landed, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue halted, resuming at sub-issues",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "sub-issues",
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue halted, resuming at implementation",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "implementation",
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "sub-issue halted, resuming at document",
+   "plan": {
+    "kind": "issue",
+    "issue": 38,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "fix/issue-38-handshake-empty-name",
+    "parent": {
+     "issue": 36
+    },
+    "asBuilt": {
+     "ref": "master",
+     "sha": "ca57a57",
+     "date": "2026-10-20",
+     "pr": 59,
+     "merge": "806ce8e",
+     "version": "webtools-udp 2.0.0a"
+    },
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "amended"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "deferred"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "amended"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "document",
+     "current": [],
+     "steps": [
+      "research",
+      "architecture",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ],
+     "landing": {
+      "pr": 59,
+      "merge": "806ce8e"
+     }
+    }
+   }
+  },
+  {
+   "name": "live-issue as it stands",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at sizing, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at interview, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at research, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at plan, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at branch, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at implementation, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at qa, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at remediation, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landing, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landed, planned",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at sizing, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at interview, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at research, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at plan, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at branch, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at implementation, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at qa, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at remediation, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landing, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landed, building",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "building",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at sizing, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sizing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at interview, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "interview",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at research, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "research",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at plan, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "plan",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at branch, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "branch",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at implementation, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at qa, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "qa",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at remediation, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "remediation",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landing, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landing",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue at landed, built",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "built",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed",
+     "resume": null,
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue halted, resuming at sub-issues",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "sub-issues",
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue halted, resuming at implementation",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "implementation",
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "live-issue halted, resuming at document",
+   "plan": {
+    "kind": "issue",
+    "issue": 70,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "rows": [
+     {
+      "id": "validity-rule",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "routing",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "refusal-reply",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "public-kdoc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "tests",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-housekeeping",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "protocol-doc",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "architecture-doc-readme",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "release",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "whitespace-in-tokens",
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "client-validation",
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "halted",
+     "resume": "document",
+     "current": [
+      "validity-rule.considered",
+      "public-kdoc.considered"
+     ],
+     "next": null,
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "plan",
+      "branch",
+      "implementation",
+      "qa",
+      "remediation",
+      "landing",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tracking at sub-issues with Document tasks",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "planned",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "sub-issues",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ],
+     "document": {
+      "tasks": [
+       {
+        "id": "docs",
+        "name": "The documents",
+        "state": "done"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "tracking at implementation with a Sub-issues visit",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ],
+     "history": {
+      "sub-issues": [
+       {
+        "since": "2026-11-01T00:00:00Z",
+        "ended": "2026-11-02T00:00:00Z",
+        "endedBy": "sized",
+        "units": {
+         "done": 2,
+         "total": 3
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "tracking with a unit landed",
+   "plan": {
+    "kind": "tracking",
+    "issue": 55,
+    "repo": "acme/widgets",
+    "status": "building",
+    "branch": "feat/issue-55-http-client-stack",
+    "rows": [
+     {
+      "id": "build-logic",
+      "unit": {
+       "n": 1,
+       "issue": 61,
+       "landing": {
+        "pr": 89,
+        "merge": "8122af7aa"
+       }
+      },
+      "asBuilt": {
+       "state": "landed"
+      }
+     },
+     {
+      "id": "java-floor",
+      "unit": {
+       "n": 2,
+       "issue": 47
+      },
+      "asBuilt": {
+       "state": "complete"
+      }
+     },
+     {
+      "id": "http-core",
+      "unit": {
+       "n": 3,
+       "issue": 62
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "test-support",
+      "unit": {
+       "n": 4,
+       "issue": 63
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "url-policy",
+      "unit": {
+       "n": 5,
+       "issue": 64
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "okhttp-transport",
+      "unit": {
+       "n": 6,
+       "issue": 65
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "response-cache",
+      "unit": {
+       "n": 7,
+       "issue": 66
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-budget",
+      "unit": {
+       "n": 8,
+       "issue": 67
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "call-facades",
+      "unit": {
+       "n": 9,
+       "issue": 68
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "feeds",
+      "unit": {
+       "n": 10,
+       "issue": 69
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     },
+     {
+      "id": "http-docs",
+      "unit": {
+       "n": 11,
+       "issue": 70
+      },
+      "asBuilt": {
+       "state": "pending"
+      }
+     }
+    ],
+    "wip": {
+     "step": "implementation",
+     "resume": null,
+     "current": [
+      "java-floor.built"
+     ],
+     "next": "http-core",
+     "steps": [
+      "sizing",
+      "interview",
+      "research",
+      "architecture",
+      "landing",
+      "implementation",
+      "landed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "issue board landed",
+   "plan": {
+    "kind": "issue",
+    "issue": 9,
+    "repo": "acme/widgets",
+    "status": "built",
+    "branch": "feat/x",
+    "asBuilt": {
+     "ref": "main",
+     "sha": "abc1234",
+     "date": "2026-11-01",
+     "pr": 5,
+     "merge": "abc1234"
+    },
+    "rows": [
+     {
+      "id": "a",
+      "asBuilt": {
+       "state": "as-planned"
+      }
+     }
+    ],
+    "wip": {
+     "step": "landed"
+    }
+   }
+  },
+  {
+   "name": "issue board landed, no ref",
+   "plan": {
+    "kind": "issue",
+    "issue": 9,
+    "repo": "acme/widgets",
+    "status": "built",
+    "asBuilt": {
+     "sha": "abc1234",
+     "date": "2026-11-01"
+    },
+    "rows": [],
+    "wip": {
+     "step": "landed"
+    }
+   }
+  }
+ ],
+ "work": [
+  {
+   "name": "work-board.json rows 1",
+   "rows": [
+    {
+     "issue": 55,
+     "status": "building",
+     "chain": {
+      "units": []
+     },
+     "board": "b"
+    },
+    {
+     "issue": 61,
+     "status": "landed",
+     "parent": 55,
+     "landed": {
+      "pr": 74,
+      "merge": "1e27071",
+      "version": "none: published output identical to 834ce4a",
+      "date": "2026-10-22"
+     },
+     "board": "b"
+    },
+    {
+     "issue": 47,
+     "status": "complete",
+     "parent": 55,
+     "active": true
+    },
+    {
+     "issue": 62,
+     "status": "next",
+     "parent": 55
+    },
+    {
+     "issue": 63,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 64,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 65,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 66,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 67,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 68,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 69,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 70,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 80,
+     "status": "not-started"
+    },
+    {
+     "issue": 81,
+     "status": "in-progress"
+    },
+    {
+     "issue": 82,
+     "status": "in-progress"
+    },
+    {
+     "issue": 83,
+     "status": "merged"
+    },
+    {
+     "issue": 84,
+     "status": "landed"
+    },
+    {
+     "issue": 85,
+     "status": "not-planned"
+    },
+    {
+     "issue": 86,
+     "status": "duplicate"
+    }
+   ]
+  },
+  {
+   "name": "work-board-live.json rows 1",
+   "rows": [
+    {
+     "issue": 55,
+     "status": "building",
+     "chain": {
+      "units": []
+     },
+     "board": "b"
+    },
+    {
+     "issue": 61,
+     "status": "landed",
+     "parent": 55,
+     "landed": {
+      "pr": 74,
+      "merge": "1e27071",
+      "version": "none: published output identical to 834ce4a",
+      "date": "2026-10-22"
+     },
+     "board": "b"
+    },
+    {
+     "issue": 47,
+     "status": "building",
+     "parent": 55,
+     "active": true
+    },
+    {
+     "issue": 62,
+     "status": "next",
+     "parent": 55
+    },
+    {
+     "issue": 63,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 64,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 65,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 66,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 67,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 68,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 69,
+     "status": "not-started",
+     "parent": 55
+    },
+    {
+     "issue": 70,
+     "status": "not-started",
+     "parent": 55
+    }
+   ]
+  },
+  {
+   "name": "a unit landed, its tracking issue building",
+   "rows": [
+    {
+     "issue": 7,
+     "status": "building",
+     "chain": {
+      "units": []
+     }
+    },
+    {
+     "issue": 101,
+     "status": "landed",
+     "parent": 7,
+     "board": "b",
+     "landed": {
+      "pr": 201,
+      "date": "2026-11-25"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a unit landed, its tracking issue landed",
+   "rows": [
+    {
+     "issue": 7,
+     "status": "landed",
+     "chain": {
+      "units": []
+     }
+    },
+    {
+     "issue": 101,
+     "status": "landed",
+     "parent": 7,
+     "board": "b",
+     "landed": {
+      "pr": 201,
+      "date": "2026-11-25"
+     }
+    }
+   ]
+  }
+ ],
+ "org": [
+  {
+   "name": "org-work-board.json rows 1",
+   "rows": [
+    {
+     "issue": 7,
+     "status": "landed",
+     "landed": {
+      "pr": 11,
+      "merge": "abc1234",
+      "version": "1.2.0",
+      "date": "2026-10-20"
+     },
+     "board": "b"
+    },
+    {
+     "issue": 8,
+     "status": "building",
+     "active": true,
+     "board": "b"
+    },
+    {
+     "issue": 9,
+     "status": "halted",
+     "board": "b"
+    }
+   ]
+  },
+  {
+   "name": "a unit landed, its tracking issue building",
+   "rows": [
+    {
+     "issue": 7,
+     "status": "building",
+     "chain": {
+      "units": []
+     }
+    },
+    {
+     "issue": 101,
+     "status": "landed",
+     "parent": 7,
+     "board": "b",
+     "landed": {
+      "pr": 201,
+      "date": "2026-11-25"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a unit landed, its tracking issue landed",
+   "rows": [
+    {
+     "issue": 7,
+     "status": "landed",
+     "chain": {
+      "units": []
+     }
+    },
+    {
+     "issue": 101,
+     "status": "landed",
+     "parent": 7,
+     "board": "b",
+     "landed": {
+      "pr": 201,
+      "date": "2026-11-25"
+     }
+    }
+   ]
+  }
+ ]
+}
