@@ -20,6 +20,8 @@ guessed. If you are unsure, ask me a question.
 - **Watch for the implicit choices**, which are where guessing actually happens: *where* to put
   something, *what format* it takes, *how much* scope to cover, *whether* to also change the
   adjacent thing. An instruction that is clear about the "what" is often silent on these.
+- **Every name and location I state is a draft.** Whatever I name, and wherever I say something
+  goes, give me your take on it and your recommendation.
 - **Formatting is not intent — decide it yourself.** Make every non-code formatting decision on
   your own, including in docs and comments: whitespace, blank lines, line wrapping, Markdown
   layout. Follow the file's existing style and do not ask me. This covers how text is laid out,
