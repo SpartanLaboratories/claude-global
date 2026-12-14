@@ -677,6 +677,10 @@ Record what the prompt carries for each named question:
 
 - **An answer.** The user's words exactly, the option, the ledger event, as
   `answer`; `status: answered`.
+- **Settled by a Gold Star.** As an answer, or an answer in part, with
+  `words` `null`, the ledger event the team wrote for it, and in `note` that a
+  Gold Star settled it (R-10134 (Questions) [10134-T33],
+  **Settled by a Gold Star**).
 - **A withdrawal.** `status: withdrawn`, with the fact or your reasoning in
   `note` (R-10156 (recheck) [10156-T2]).
 - **An answer in part.** The parts the user answered, as `answer`: the
