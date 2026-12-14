@@ -14,6 +14,8 @@ groups; there is no version.
   [`SpartanLaboratories/.github`](https://github.com/SpartanLaboratories/.github).
 - Every name and location the user states is a draft: a session gives its take on it and a
   recommendation (`CLAUDE.md`, Never Guess Intent).
+- The term SPD names the organization repository's three rulesets, S, P and D, together; its one
+  long form is "SPD ruleset" (`nomenclature/vocabulary.md`, The rulesets).
 
 ### Changed
 
