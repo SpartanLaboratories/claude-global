@@ -433,6 +433,9 @@ function stateChecks() {
       const e = R && Array.isArray(R.systems) ? R.systems.find(x => x.slug === s.slug) : null;
       if (R && !e) problems.push(`STATE UNKNOWN SYSTEM: the state names ${JSON.stringify(s.slug)}, which docs/dashboards/systems.json does not list`);
       else if (e) { const d = L.stateVsRegistry(s, e, kind, R.systems); d.forEach(([f, a, b]) => problems.push(`STATE DISAGREES WITH REGISTRY: ${f} is ${JSON.stringify(a)} on the board and ${JSON.stringify(b)} in systems.json`)); if (!d.length) notes.push(`state: ${s.slug} at ${(s.asIs || {}).ref} @ ${(s.asIs || {}).sha}, as systems.json has it`); }
+      /* the standard's latest release, read at the stamp (system/RULES.md §7; systemtypes.js): an intended record the board draws with no
+         reading of it, or a failed one, is warned on (the board draws intended with a gap) */
+      if (R && Array.isArray(R.systems)) require(path.join(__dirname, "systemtypes.js")).releaseWarnings(s, kind, R.systems).forEach(x => notes.push(x));
     }
   }
   /* Built or planned is the code's (system/RULES.md §7, §10): every system the board draws whose code paths the registry records, its
