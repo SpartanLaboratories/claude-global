@@ -6,10 +6,11 @@
 // Three registry fields of a system (never of the repository's own entry), each taken from its parent system where it records none, as
 // visibility is: systemType, one node of TYPES (any node, not only a leaf); propertySheet, {key: value} for the properties its type's
 // property sheet lists (CARDS, each named as PROPERTIES gives); adoption, only on a system whose type is under Traditional: {state,
-// standard?, justification?, additions?}, each addition {what, augmentationClass, ref?}. The state recorded is one of RECORDED; delinquent
-// is never recorded: the board works it out (adoptionShown()) from the standard repository's latest release, which apply-state.js reads
-// at each stamp into the board's state.json (standardReleases; releasesBlock()). The names the fields had before (RENAMED) are refused,
-// never read.
+// standard?, justification?, additions?}, standard {repo, artifact, version} (version optional on intended), each addition {what,
+// augmentationClass, ref?}. The state recorded is one of RECORDED; delinquent is never recorded: the board works it out (adoptionShown())
+// from the latest stable release of the standard system itself (the release whose tag names its artifact), which apply-state.js reads at
+// each stamp into the board's state.json (standardReleases; releasesBlock()). The names the fields had before (RENAMED) are refused, never
+// read.
 "use strict";
 
 /* the tree: id, the name its term gives it, its parent's id */
@@ -44,6 +45,8 @@ const AUGMENTATION_CLASSES = ["unconsidered", "planned", "partial", "excluded"];
 const RENAMED = { systemTypeFacts: "propertySheet", classifier: "augmentationClass", format: "dataFormat", api: "apiStyle" };
 const renamed = k => `${k} is the old name of ${RENAMED[k]}: record it as ${RENAMED[k]}`;
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+/* a standard system's artifact: the name its release tags carry before the version (<artifact>-<version>, as the organization tags a release) */
+const ARTIFACT_RE = /^[A-Za-z0-9_.-]+$/;
 
 const byId = id => TYPES.find(t => t.id === id) || null;
 /* the type's path from the top, [Traditional, Common, Networking] as nodes; [] for an id not in the tree */
@@ -61,24 +64,45 @@ const stable = v => { const m = /^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.ex
 /* the version a release's tag names, after any module prefix and a leading v ("v1.2.0" is 1.2.0, "webtools-udp-2.0.1a" is 2.0.1a); null
    for a tag that names no version ("nightly") */
 const releaseVersion = tag => { const m = /^(?:.*?[-_/@])?[vV]?(\d+\.\d+(?:\.\d+)?[a-z]?(?:[-+][0-9A-Za-z.+-]*)?)$/.exec(String(tag == null ? "" : tag).trim()); return m ? m[1] : null; };
-/* The standard's latest release, as the stamp read it (state.json standardReleases): the board's own
-   reading of the standard repository a record names, {tag} (tag null: the repository publishes no release) or {error} (not read), or
-   null where the board holds none for it. Read only for an intended record: no other state is worked out from it. */
+/* the version a release's tag names as a release of the standard system with this artifact, or null where it is not one: "<artifact>-
+   <version>" (a leading v after the dash taken, the artifact matched whatever its case), or a bare "<version>" / "v<version>", which a
+   repository with one version for all its modules tags, and so names every system in it (system/RULES.md §7) */
+const VERSION_SRC = "[vV]?(\\d+\\.\\d+(?:\\.\\d+)?[a-z]?(?:[-+][0-9A-Za-z.+-]*)?)";
+function tagVersion(tag, artifact) {
+  const t = String(tag == null ? "" : tag).trim(), whole = new RegExp(`^${VERSION_SRC}$`), bare = whole.exec(t);
+  if (bare) return bare[1];
+  const a = String(artifact == null ? "" : artifact).trim();
+  if (!a || t.length <= a.length + 1 || t.slice(0, a.length + 1).toLowerCase() !== `${a.toLowerCase()}-`) return null;
+  const m = whole.exec(t.slice(a.length + 1)); return m ? m[1] : null;
+}
+/* The standard system's latest stable release among a repository's releases, each {tag, draft, prerelease, at}: a stable release is a
+   published GitHub release that is no draft and no pre-release; of those whose tag names the system
+   (tagVersion()), the one published last (GitHub's own order where two share a time). Its tag, or null where none is. */
+function pickRelease(list, artifact) {
+  const ok = (Array.isArray(list) ? list : []).map((r, i) => ({ r, i })).filter(({ r }) => r && typeof r === "object" && r.draft !== true && r.prerelease !== true && typeof r.tag === "string" && tagVersion(r.tag, artifact) != null);
+  const at = r => { const t = Date.parse(r.at); return isNaN(t) ? -Infinity : t; };
+  ok.sort((x, y) => at(y.r) - at(x.r) || x.i - y.i);
+  return ok.length ? ok[0].r.tag : null;
+}
+/* The standard system's latest stable release, as the stamp read it (state.json standardReleases): the board's own reading of the
+   standard system a record names (its repo, then its artifact), {tag} (tag null: the system has published no stable release) or {error}
+   (not read), or null where the board holds none for it. Read only for an intended record: no other state is worked out from it. */
 function releaseOf(releases, a) {
   const repos = releases && typeof releases === "object" && releases.repos && typeof releases.repos === "object" ? releases.repos : null;
-  const r = repos && a && a.standard && typeof a.standard === "object" ? repos[a.standard.repo] : null;
+  const sys = repos && a && a.standard && typeof a.standard === "object" ? repos[a.standard.repo] : null;
+  const r = sys && typeof sys === "object" && !Array.isArray(sys) && typeof a.standard.artifact === "string" && Object.prototype.hasOwnProperty.call(sys, a.standard.artifact) ? sys[a.standard.artifact] : null;
   return r && typeof r === "object" && !Array.isArray(r) ? r : null;
 }
-/* where an intended record stands on its standard's latest release: "stable" (a release at 1.0 or above: delinquent), "below" (a
-   release below 1.0 or a pre-release, or none published: intended), or "unread" (no reading, a failed one, or a tag that names no
-   version: intended, drawn with a gap, never delinquent on a guess) */
+/* where an intended record stands on its standard system's latest stable release: "stable" (a release at 1.0 or above: delinquent),
+   "below" (a release below 1.0 or with a pre-release suffix, or none published: intended), or "unread" (no reading, a failed one, or a
+   tag that names no version: intended, drawn with a gap, never delinquent on a guess) */
 function releaseStanding(rel) {
   if (!rel || typeof rel.error === "string" || !Object.prototype.hasOwnProperty.call(rel, "tag")) return "unread";
   if (rel.tag === null) return "below";
   const v = releaseVersion(rel.tag); return v == null ? "unread" : stable(v) ? "stable" : "below";
 }
-/* the state the board shows: the recorded one, but intended toward a standard whose latest release, as the stamp read it, is at 1.0 or
-   above is delinquent (not adopted, no reason given); the version the record names decides nothing here */
+/* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release, as the stamp read it,
+   is at 1.0 or above is delinquent (not adopted, no reason given); the version the record names decides nothing here */
 function adoptionShown(a, releases) {
   if (!a || typeof a !== "object" || !RECORDED.includes(a.state)) return null;
   if (a.state === "intended" && a.standard && releaseStanding(releaseOf(releases, a)) === "stable") return "delinquent";
@@ -88,12 +112,16 @@ function adoptionShown(a, releases) {
 function adoptionProblems(a) {
   const p = [], str = v => typeof v === "string" && !!v.trim();
   if (!a || typeof a !== "object" || Array.isArray(a)) return ["adoption is not an object"];
-  if (a.state === "delinquent") return ["adoption.state delinquent is never recorded: the board works it out (an intended standard at a stable version)"];
+  if (a.state === "delinquent") return ["adoption.state delinquent is never recorded: the board works it out (an intended standard system whose latest stable release is at 1.0 or above)"];
   if (!RECORDED.includes(a.state)) return [`adoption.state ${JSON.stringify(a.state)} is not one of ${RECORDED.join(", ")}`];
-  const needs = a.state !== "unstandardized";
-  if (needs && (!a.standard || typeof a.standard !== "object")) p.push(`adoption.standard is missing: ${a.state} names the standard system ({repo, version})`);
+  const needs = a.state !== "unstandardized", intended = a.state === "intended";
+  if (needs && (!a.standard || typeof a.standard !== "object")) p.push(`adoption.standard is missing: ${a.state} names the standard system ({repo, artifact, version${intended ? "?" : ""}})`);
   if (!needs && a.standard != null) p.push("adoption.standard is recorded on unstandardized, where no standard system exists");
-  if (a.standard && typeof a.standard === "object") { if (!REPO_RE.test(String(a.standard.repo || ""))) p.push(`adoption.standard.repo ${JSON.stringify(a.standard.repo)} is not owner/repo`); if (!str(a.standard.version)) p.push("adoption.standard.version is not a string"); }
+  if (a.standard && typeof a.standard === "object") {
+    if (!REPO_RE.test(String(a.standard.repo || ""))) p.push(`adoption.standard.repo ${JSON.stringify(a.standard.repo)} is not owner/repo`);
+    if (typeof a.standard.artifact !== "string" || !ARTIFACT_RE.test(a.standard.artifact)) p.push(`adoption.standard.artifact ${JSON.stringify(a.standard.artifact)} does not name the standard system: its artifact, as its release tags carry it before the version`);
+    /* the version is optional on intended, required on every other state that names a standard */
+    if (intended ? a.standard.version != null && !str(a.standard.version) : !str(a.standard.version)) p.push(`adoption.standard.version is not a string${intended ? " (optional on intended: leave it out)" : ""}`); }
   if (a.state === "declined" && !str(a.justification)) p.push("adoption.justification is missing: declined gives its justification");
   if (a.state !== "declined" && a.justification != null) p.push(`adoption.justification is recorded on ${a.state}: only declined gives one`);
   if (a.state === "augmented") {
@@ -147,13 +175,13 @@ function stateFields(all, e) {
   const o = {}; ["systemType", "propertySheet", "adoption"].forEach(f => { const v = inherited(all, e, f); if (v != null) o[f] = JSON.parse(JSON.stringify(v)); });
   return o;
 }
-/* ---------- the standard's latest release, read at the stamp (apply-state.js; system/RULES.md §2, §7, §10) ----------
-   The standard repositories whose latest release a board reads: a system board, its own record's (inherited resolved); a supersystem or
-   repository state board, every live system's it draws in its Adoption state card. Only an intended record's: no other state is worked
-   out from the release. */
-function releaseRepos(all, e) {
-  const of = a => a && typeof a === "object" && a.state === "intended" && a.standard && typeof a.standard === "object" && REPO_RE.test(String(a.standard.repo || "")) ? a.standard.repo : null;
-  return [...new Set(adoptionsDrawn(all, e).map(([, a]) => of(a)).filter(Boolean))].sort();
+/* ---------- the standard system's latest stable release, read at the stamp (apply-state.js; system/RULES.md §2, §7, §10) ----------
+   The standard systems whose latest stable release a board reads, each {repo, artifact}: a system board, its own record's (inherited
+   resolved); a supersystem or repository state board, every live system's it draws in its Adoption state card. Only an intended record's:
+   no other state is worked out from the release. A record that does not name its system in its form reads none (REGISTRY INVALID). */
+function releaseSystems(all, e) {
+  const of = a => a && typeof a === "object" && a.state === "intended" && a.standard && typeof a.standard === "object" && REPO_RE.test(String(a.standard.repo || "")) && typeof a.standard.artifact === "string" && ARTIFACT_RE.test(a.standard.artifact) ? `${a.standard.repo} ${a.standard.artifact}` : null;
+  return [...new Set(adoptionsDrawn(all, e).map(([, a]) => of(a)).filter(Boolean))].sort().map(k => { const [repo, artifact] = k.split(" "); return { repo, artifact }; });
 }
 /* What a supersystem or repository state board's Adoption state card draws (system/RULES.md §5; the
    template's stAdoptionRows(), the same rule): me, the board's supersystem (null on the repository state board); rows, the live systems
@@ -176,31 +204,33 @@ function gh(a) {
   const cp = require("child_process"), bin = ghBin(), via = /\.js$/i.test(bin);
   return cp.spawnSync(via ? process.execPath : bin, via ? [bin, ...a] : a, { encoding: "utf8", windowsHide: true, timeout: 30000, maxBuffer: 16 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
 }
-/* one standard repository's latest release, as GitHub gives it (the latest release that is not a draft and not marked a pre-release):
-   {tag}, tag null where the repository exists and publishes no release, or {error, why}: error the reason as a board may say it (no
-   path, no command output), why the whole reason for the summary. A verification reads no live GitHub: DASHBOARDS_GH names a stand-in. */
-function readRelease(repo) {
+/* one standard repository's releases, as GitHub lists them, each {tag, draft, prerelease, at} (at: when it was published), or {error,
+   why}: error the reason as a board may say it (no path, no command output), why the whole reason for the summary. A repository that
+   exists and publishes none gives an empty list. A verification reads no live GitHub: DASHBOARDS_GH names a stand-in. */
+function readReleases(repo) {
   if (process.env.DASHBOARDS_VERIFY === "1" && !process.env.DASHBOARDS_GH) return { error: "GitHub could not be read", why: "the verification reads no live GitHub: set DASHBOARDS_GH to a stand-in gh" };
-  const r = gh(["api", `repos/${repo}/releases/latest`]);
-  if (r.status === 0) { let d = null; try { d = JSON.parse(r.stdout); } catch (x) { /* said below */ }
-    return d && typeof d.tag_name === "string" && d.tag_name.trim() ? { tag: d.tag_name.trim() } : { error: "GitHub's answer could not be read", why: `gh api repos/${repo}/releases/latest: no tag_name in its answer` }; }
+  const r = gh(["api", `repos/${repo}/releases?per_page=100`, "--paginate", "--jq", ".[] | {tag: .tag_name, draft, prerelease, at: (.published_at // .created_at)}"]);
+  if (r.status === 0) { const list = []; let bad = false;
+    String(r.stdout || "").split(/\r?\n/).filter(l => l.trim()).forEach(l => { try { const d = JSON.parse(l); if (d && typeof d === "object" && typeof d.tag === "string" && d.tag.trim()) list.push({ tag: d.tag.trim(), draft: d.draft === true, prerelease: d.prerelease === true, at: typeof d.at === "string" ? d.at : null }); else bad = true; } catch (x) { bad = true; } });
+    return bad ? { error: "GitHub's answer could not be read", why: `gh api repos/${repo}/releases: a release with no tag_name, or a line that is not JSON` } : { releases: list }; }
   const err = ((r.stderr || "") + (r.error ? " " + r.error.message : "")).trim();
-  if (/HTTP 404/.test(err)) { const x = gh(["api", `repos/${repo}`, "--jq", ".full_name"]);
-    if (x.status === 0) return { tag: null };
-    return { error: "the standard repository could not be read", why: `gh api repos/${repo}: ${((x.stderr || "") + (x.error ? " " + x.error.message : "")).trim() || "failed"}` }; }
-  return { error: "GitHub could not be read", why: `gh api repos/${repo}/releases/latest: ${err || "failed"}` };
+  if (/HTTP 404/.test(err)) return { error: "the standard repository could not be read", why: `gh api repos/${repo}/releases: ${err}` };
+  return { error: "GitHub could not be read", why: `gh api repos/${repo}/releases: ${err || "failed"}` };
 }
-/* The board's standardReleases block at a stamp: {checkedAt, repos: {owner/repo: {tag} | {error}}}, or null where it reads no standard.
-   The same reading as the block it held keeps that block's checkedAt, so the same stamp twice writes nothing. Never fails the stamp: a
-   reading that fails is recorded in its error form, the board draws the recorded intended with a gap, and a warning says why.
-   read: a stand-in for readRelease (the verify cases), now: the time to record. */
-function releasesBlock(repos, old, o) {
-  const opt = o || {}, read = opt.read || readRelease, notes = [], memo = opt.memo || releasesBlock.memo;
-  if (!repos.length) return { block: null, notes };
-  const out = {};
-  repos.forEach(repo => { if (!memo.has(repo)) memo.set(repo, read(repo)); const r = memo.get(repo);
-    if (r && typeof r.error === "string") { out[repo] = { error: r.error }; notes.push(`warning: STANDARD RELEASE NOT READ: the latest release of ${repo}: ${r.why || r.error}; the board draws the recorded intended with a gap, never delinquent; the next stamp reads it again`); }
-    else out[repo] = { tag: r && typeof r.tag === "string" ? r.tag : null }; });
+/* The board's standardReleases block at a stamp: {checkedAt, repos: {owner/repo: {artifact: {tag} | {error}}}}, or null where it reads no
+   standard. Each repository is listed once for the whole stamp, and each standard system's latest stable release picked from it
+   (pickRelease()). The same reading as the block it held keeps that block's checkedAt, so the same stamp twice writes nothing. Never fails
+   the stamp: a reading that fails is recorded in its error form, the board draws the recorded intended with a gap, and a warning says why.
+   systems: releaseSystems()'s list; read: a stand-in for readReleases (the verify cases); now: the time to record. */
+function releasesBlock(systems, old, o) {
+  const opt = o || {}, read = opt.read || readReleases, notes = [], memo = opt.memo || releasesBlock.memo;
+  if (!systems.length) return { block: null, notes };
+  const out = {}, warned = new Set();
+  systems.forEach(({ repo, artifact }) => { if (!memo.has(repo)) memo.set(repo, read(repo)); const r = memo.get(repo);
+    out[repo] = out[repo] || {};
+    if (r && typeof r.error === "string") { out[repo][artifact] = { error: r.error };
+      if (!warned.has(repo)) { warned.add(repo); notes.push(`warning: STANDARD RELEASE NOT READ: the releases of ${repo}: ${r.why || r.error}; the board draws the recorded intended with a gap, never delinquent; the next stamp reads it again`); } }
+    else out[repo][artifact] = { tag: pickRelease(r && r.releases, artifact) }; });
   const was = old && typeof old === "object" && old.repos && JSON.stringify(old.repos) === JSON.stringify(out) && typeof old.checkedAt === "string" && !isNaN(Date.parse(old.checkedAt)) ? old.checkedAt : null;
   const at = was || new Date(opt.now != null ? opt.now : Date.now()).toISOString().replace(/\.\d{3}Z$/, "Z");
   return { block: { checkedAt: at, repos: out }, notes };
@@ -212,21 +242,24 @@ function releasesProblems(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return ["standardReleases is not an object"];
   if (typeof b.checkedAt !== "string" || isNaN(Date.parse(b.checkedAt))) p.push("standardReleases.checkedAt is not an ISO time");
   if (!b.repos || typeof b.repos !== "object" || Array.isArray(b.repos)) p.push("standardReleases.repos is not an object");
-  else Object.entries(b.repos).forEach(([k, v]) => { const at = `standardReleases.repos[${JSON.stringify(k)}]`;
-    if (!REPO_RE.test(k)) p.push(`${at}: the key is not owner/repo`);
-    if (!v || typeof v !== "object" || Array.isArray(v)) { p.push(`${at} is not an object`); return; }
-    const keys = Object.keys(v).sort().join();
-    if (keys === "tag") { if (v.tag !== null && (typeof v.tag !== "string" || !v.tag.trim())) p.push(`${at}.tag is neither a non-empty string nor null`); }
-    else if (keys === "error") { if (typeof v.error !== "string" || !v.error.trim()) p.push(`${at}.error is not a non-empty string`); }
-    else p.push(`${at} is neither {tag} nor {error}`); });
+  else Object.entries(b.repos).forEach(([k, sys]) => { const at0 = `standardReleases.repos[${JSON.stringify(k)}]`;
+    if (!REPO_RE.test(k)) p.push(`${at0}: the key is not owner/repo`);
+    if (!sys || typeof sys !== "object" || Array.isArray(sys) || !Object.keys(sys).length) { p.push(`${at0} is not an object of the standard systems read, by artifact`); return; }
+    Object.entries(sys).forEach(([art, v]) => { const at = `${at0}[${JSON.stringify(art)}]`;
+      if (!ARTIFACT_RE.test(art)) p.push(`${at}: the key is not an artifact`);
+      if (!v || typeof v !== "object" || Array.isArray(v)) { p.push(`${at} is not an object`); return; }
+      const keys = Object.keys(v).sort().join();
+      if (keys === "tag") { if (v.tag !== null && (typeof v.tag !== "string" || !v.tag.trim())) p.push(`${at}.tag is neither a non-empty string nor null`); }
+      else if (keys === "error") { if (typeof v.error !== "string" || !v.error.trim()) p.push(`${at}.error is not a non-empty string`); }
+      else p.push(`${at} is neither {tag} nor {error}`); }); });
   return p;
 }
-/* the warnings on a board's state: an intended record it draws with no reading of its standard's latest release, or a failed one
-   (check-board.js); kind the board's ("system", else a supersystem or repository state board), all the registry */
+/* the warnings on a board's state: an intended record it draws with no reading of its standard system's latest stable release, or a
+   failed one (check-board.js); kind the board's ("system", else a supersystem or repository state board), all the registry */
 function releaseWarnings(s, kind, all) {
   const recs = kind === "system" ? [[s.slug, s.adoption]] : adoptionsDrawn(all, (all || []).find(x => x && x.slug === s.slug) || null);
-  const miss = recs.filter(([, a]) => a && typeof a === "object" && a.state === "intended" && a.standard && releaseStanding(releaseOf(s.standardReleases, a)) === "unread").map(([slug, a]) => `${slug} (${a.standard.repo})`);
-  return miss.length ? [`warning: STANDARD RELEASE NOT READ: ${miss.join(", ")}: no reading of the standard's latest release at the board's stamp, or one that failed or names no version: the board draws the recorded intended with a gap, never delinquent; the next stamp reads it again`] : [];
+  const miss = recs.filter(([, a]) => a && typeof a === "object" && a.state === "intended" && a.standard && releaseStanding(releaseOf(s.standardReleases, a)) === "unread").map(([slug, a]) => `${slug} (${a.standard.repo}${typeof a.standard.artifact === "string" ? ` ${a.standard.artifact}` : ""})`);
+  return miss.length ? [`warning: STANDARD RELEASE NOT READ: ${miss.join(", ")}: no reading of the standard system's latest stable release at the board's stamp, or one that failed or names no version: the board draws the recorded intended with a gap, never delinquent; the next stamp reads it again`] : [];
 }
 /* the problems of a state.json copy (statelib.js stateProblems()) */
 function stateProblems(s) {
@@ -238,4 +271,4 @@ function stateProblems(s) {
   if (s.adoption != null) adoptionProblems(s.adoption).forEach(x => p.push(x));
   return p;
 }
-module.exports = { TYPES, CARDS, PROPERTIES, propName, propKey, STATES, RECORDED, AUGMENTATION_CLASSES, RENAMED, byId, typePath, underTraditional, inherited, stable, releaseVersion, releaseOf, releaseStanding, adoptionShown, adoptionProblems, registryProblems, registryWarnings, stateFields, adoptionRows, adoptionsDrawn, releaseRepos, readRelease, releasesBlock, releasesProblems, releaseWarnings, stateProblems };
+module.exports = { TYPES, CARDS, PROPERTIES, propName, propKey, STATES, RECORDED, AUGMENTATION_CLASSES, RENAMED, byId, typePath, underTraditional, inherited, stable, releaseVersion, tagVersion, pickRelease, releaseOf, releaseStanding, adoptionShown, adoptionProblems, registryProblems, registryWarnings, stateFields, adoptionRows, adoptionsDrawn, releaseSystems, readReleases, releasesBlock, releasesProblems, releaseWarnings, stateProblems };
