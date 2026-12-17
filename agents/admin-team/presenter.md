@@ -203,11 +203,11 @@ sha, and check them as step 5 does; the executor commits the result (the admin
 team's brief, Board-file conflicts).
 
 **A work-board rebuild after a sync.** When the team gives you generated
-work-board files the executor restored to `HEAD` because git refused a
-`prepare-landing` sync or a `sync-branch` over them, rebuild them in the
-worktree from the merged state (`embed.js`, `board.js`, `org-board.js`), check
-them as step 5 does, and leave them uncommitted for the run's document-landing
-commit (the admin team's brief, Board-file conflicts).
+work-board files the executor restored to `HEAD`, or deleted as untracked,
+because git refused a `prepare-landing` sync or a `sync-branch` over them,
+rebuild them in the worktree from the merged state (`embed.js`, `board.js`,
+`org-board.js`), check them as step 5 does, and leave them uncommitted for the
+run's document-landing commit (the admin team's brief, Board-file conflicts).
 
 ### Post-merge-refresh mode
 {"name":"Post-merge-refresh mode","code":"G-A-AT-PRE-I-3","id":10078}
