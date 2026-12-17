@@ -1562,9 +1562,10 @@ renderState();
    The same block in the system and the supersystem templates, its values those of system/scripts/systemtypes.js (verify/cases-system-types.js
    holds them equal); the terms are R-151 (Systems — the system types and the adoption state). A system's type is one node of the tree, drawn
    as its path from the top. A system of a Traditional type has an adoption state, each drawn with its glyph in the neutral ramp, delinquent
-   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard's latest release, as
-   the stamp read it into state.json (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading, a failed one or a tag
-   that names no version, it draws intended with a gap, never delinquent. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
+   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard system's latest
+   stable release (the latest GitHub release, no draft and no pre-release, whose tag names the record's artifact), as the stamp read it into
+   state.json (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading, a failed one or a tag that names no version,
+   it draws intended with a gap, never delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
    addition's augmentation class is a neutral Badge, a planned one dashed; its ref links where the standard records it. */
 const ST_TYPES=[{id:"traditional",name:"Traditional",parent:null},{id:"novel",name:"Novel",parent:null},{id:"meta",name:"Meta",parent:"traditional"},{id:"build",name:"Build",parent:"meta"},{id:"failure",name:"Failure",parent:"meta"},{id:"logging",name:"Logging",parent:"meta"},{id:"testing",name:"Testing",parent:"meta"},{id:"primitive",name:"Primitive",parent:"traditional"},{id:"common",name:"Common",parent:"traditional"},{id:"networking",name:"Networking",parent:"common"}];
 const ST_CARDS={networking:["dataFormat","apiStyle","protocol"]};
@@ -1579,23 +1580,32 @@ const stEsc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").r
 const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[5]&&m[5].startsWith("-")); };
 /* the version a release's tag names, after any module prefix and a leading v (webtools-udp-2.0.1a: 2.0.1a); null for a tag that names none */
 const stReleaseVersion=tag=>{ const m=/^(?:.*?[-_/@])?[vV]?(\d+\.\d+(?:\.\d+)?[a-z]?(?:[-+][0-9A-Za-z.+-]*)?)$/.exec(String(tag==null?"":tag).trim()); return m?m[1]:null; };
-/* the standard's latest release as the board's stamp read it (state.json standardReleases): {tag} (null: none published), {error}, or null */
-const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, r=rs&&a&&a.standard&&typeof a.standard==="object"?rs[a.standard.repo]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
+/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag}
+   (null: none published), {error}, or null */
+const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null, sys=rs&&sd?rs[sd.repo]:null;
+  const r=sys&&typeof sys==="object"&&!Array.isArray(sys)&&typeof sd.artifact==="string"&&Object.prototype.hasOwnProperty.call(sys,sd.artifact)?sys[sd.artifact]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
 /* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, a tag naming no version) */
 const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; const v=stReleaseVersion(r.tag); return v==null?"unread":stStable(v)?"stable":"below"; };
-/* the state the board shows: the recorded one, but intended toward a standard whose latest release is at 1.0 or above is delinquent */
+/* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release is at 1.0 or above is delinquent */
 const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStanding(stReleaseOf(a))==="stable"?"delinquent":a.state; };
-/* what an intended or delinquent record was worked out from: the standard's latest release, or a gap where the stamp did not read it */
+/* what an intended or delinquent record was worked out from: the standard system's latest stable release, or a gap where the stamp did not read it */
 const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.tag==="string"?stReleaseVersion(r.tag):null;
-  if(st==="stable") return ` <small>recorded intended; the standard's latest release, ${stEsc(v)}, is at 1.0 or above</small>`;
-  if(st==="below") return r.tag===null?` <small>the standard has published no release</small>`:` <small>the standard's latest release: ${stEsc(v)}</small>`;
-  return r&&typeof r.tag==="string"?` <span class="gap">the standard's latest release, ${stEsc(r.tag)}, names no version</span>`:` <span class="gap">the standard's latest release not read at the stamp</span>`; };
+  if(st==="stable") return ` <small>recorded intended; the standard's latest stable release, ${stEsc(v)}, is at 1.0 or above</small>`;
+  if(st==="below") return r.tag===null?` <small>the standard has published no stable release</small>`:` <small>the standard's latest stable release: ${stEsc(v)}</small>`;
+  return r&&typeof r.tag==="string"?` <span class="gap">the standard's latest stable release, ${stEsc(r.tag)}, names no version</span>`:` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
+/* when the stamp read the latest stable releases of the standard systems a card's intended records name (state.json standardReleases
+   checkedAt), said as the consumers reading says its own; "" where none of them was read */
+const stReleaseRead=recs=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, t=B&&typeof B==="object"&&typeof B.checkedAt==="string"&&!isNaN(Date.parse(B.checkedAt))?B.checkedAt:null; if(!t) return "";
+  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; const r=stReleaseOf(a); return !!r&&Object.prototype.hasOwnProperty.call(r,"tag"); }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
+  return `<p class="st-read"><small>${n===1?"the standard's latest stable release":"the standards' latest stable releases"} read ${typeof when==="function"?when(t):stEsc(t)}</small></p>`; };
 const stStateHtml=k=>{ const S=ST_STATES.find(x=>x.k===k); return S?`<span class="st-state${S.warn?" warn":""}"><i aria-hidden="true">${S.g}</i> ${S.k}</span>`:""; };
-const stStandard=a=>a&&a.standard&&typeof a.standard==="object"?`<code>${stEsc(String(a.standard.repo||"").split("/").pop())}</code> ${stEsc(a.standard.version)}`:"";
+/* the standard system as a record names it: its artifact (the repository's name where none is recorded), then its version where one is */
+const stStandard=a=>{ const sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null; if(!sd) return "";
+  const nm=typeof sd.artifact==="string"&&sd.artifact.trim()?sd.artifact:String(sd.repo||"").split("/").pop(); return `<code>${stEsc(nm)}</code>${typeof sd.version==="string"&&sd.version.trim()?` ${stEsc(sd.version)}`:""}`; };
 /* a ref: owner/repo#n opens that issue, an https URL itself; anything else is said as written */
 const stRef=(r,words)=>{ const s=String(r==null?"":r).trim(), m=/^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(s), url=m?`https://github.com/${m[1]}/issues/${m[2]}`:/^https:\/\//.test(s)?s:null;
   return url?`<a href="${stEsc(url)}" target="_blank" rel="noopener">${stEsc(words)}</a>`:`<code>${stEsc(s)}</code>`; };
-/* an adoption record drawn: its state and the standard with its version, then the justification or the additions; "" when none is in its form */
+/* an adoption record drawn: its state and the standard system with its version, then the justification or the additions; "" when none is in its form */
 function stAdoptionHtml(a,full){ const k=stShown(a); if(!k) return "";
   let h=`<p>${stStateHtml(k)}${a.standard?` · ${stStandard(a)}`:""}${a.state==="intended"&&a.standard?stReleaseNote(a):""}</p>`;
   if(a.state==="declined"&&a.justification) h+=full?`<p>${stEsc(a.justification)}</p>`:"";
@@ -1604,7 +1614,7 @@ function stAdoptionHtml(a,full){ const k=stShown(a); if(!k) return "";
   return h; }
 /* the Guarantees' Legend entries for what the block drew in the section */
 function stLegend(sec){ if(!sec) return []; const shown=[...new Set([...sec.querySelectorAll(".st-state")].map(e=>e.textContent.trim().split(/\s+/).pop()))];
-  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended record whose standard's latest release, read at the stamp, is at 1.0 or above":""}</span>`:"",
+  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended record whose standard system's latest stable release, read at the stamp, is at 1.0 or above":""}</span>`:"",
     sec.querySelector(".st-cls")?`<span><span class="badge st-cls">augmentation class</span> an addition's augmentation class: where the standard system stands on it, not the repository's own code${sec.querySelector(".st-cls.planned")?"; dashed: planned":""}</span>`:""]; }
 /* ---------- System types and adoption states: end ---------- */
 
@@ -1620,7 +1630,7 @@ function renderTypes(){ const S=STATE||{}, chips=document.querySelector("header 
   if(!stType(S.systemType)) return;
   const card=ST_CARDS[S.systemType], f=S.propertySheet&&typeof S.propertySheet==="object"?S.propertySheet:{};
   if(card) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-type-card"><h3>${stEsc(stType(S.systemType).name)} property sheet</h3><dl class="st-facts">${card.map(k=>`<dt>${stEsc(ST_PROPERTIES[k]||k)}</dt><dd>${typeof f[k]==="string"&&f[k].trim()?stEsc(f[k]):'<span class="gap">not recorded</span>'}</dd>`).join("")}</dl></div>`);
-  if(stTraditional(S.systemType)) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state</h3>${stAdoptionHtml(S.adoption,true)||'<p><span class="gap">no adoption state recorded</span></p>'}</div>`); }
+  if(stTraditional(S.systemType)) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state</h3>${stAdoptionHtml(S.adoption,true)||'<p><span class="gap">no adoption state recorded</span></p>'}${stReleaseRead([S.adoption])}</div>`); }
 renderTypes();
 
 /* ---------- The Guarantees' and the Context's legends (GUIDANCE.md §2) ----------
