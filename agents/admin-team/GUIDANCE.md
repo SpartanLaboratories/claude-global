@@ -648,8 +648,8 @@ retried without looking (R-1251 (A reply) [1251-T1]).
   added entries, which the executor merges (R-1221 (Executor mode: a request from the admin team) [1221-T8], Conflicts at a sync).
   Generated board files the base also changed that merged cleanly are the team's too:
   `presenter` regenerates them inside the merge (Board-file
-  conflicts), and uncommitted ones that make git refuse the merge are dropped before it and
-  rebuilt after it (Board-file conflicts). Any other `CHANGELOG.md` conflict and every
+  conflicts), and uncommitted ones that make git refuse the merge, tracked or untracked, are
+  dropped before it and rebuilt after it (Board-file conflicts). Any other `CHANGELOG.md` conflict and every
   `README.md` conflict is `needs-rework` with `result.conflicts` naming the files: the merge
   stays open, the run fixes the markers in its own files and resends, and the executor
   finishes the merge. A clean sync
@@ -1145,8 +1145,8 @@ real time; every other presenter job runs in its repository's
   result; work-board files the base also changed that merged cleanly
   (R-10123 (Landing) [10123-T5]) are regenerated the same way. When git refuses a
   `prepare-landing` sync or a `sync-branch` because the merge would overwrite
-  work-board files left uncommitted in the run's worktree, the executor drops
-  them before the merge
+  work-board files left uncommitted in the run's worktree, tracked or untracked, the executor
+  drops them before the merge
   (R-1221 (Executor mode: a request from the admin team) [1221-T11], Conflicts at a sync), and
   `presenter` rebuilds them from the merged state after it, uncommitted, for the
   run's document-landing commit. A conflict in

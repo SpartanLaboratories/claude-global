@@ -5,6 +5,17 @@ skill or a setting. Wording and formatting add no entry. Entries go under a head
 the day the change lands, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 groups; there is no version.
 
+## 2026-12-16
+
+### Changed
+
+- A `prepare-landing` sync or a `sync-branch` that git refuses because the merge would overwrite
+  untracked generated work-board files no longer stops: as with ones left with uncommitted
+  changes, the executor saves a copy of each, deletes them and merges, and the Presenter rebuilds
+  them from the merged state (`agents/admin-team/version-control-manager.md`,
+  **Conflicts at a sync**; `agents/admin-team/GUIDANCE.md`, **Synced at `prepare-landing`** and
+  **Board-file conflicts**).
+
 ## 2026-12-14
 
 ### Added
