@@ -43,8 +43,8 @@
 // §7); the facts decide only what has no code paths — (the boards draw a part planned from its DSL element's Planned tag, or from its
 // system's registry status: nothing in a board is edited by hand); restamps each DSL's as-is line; re-embeds state.json, workspace.dsl and
 // systems.json into every board that carries them; runs check-board.js --auto --no-browser on every board it wrote. Reads git (HEAD, the
-// commit time) and never writes it; reads GitHub (gh, read only) for the latest release of each standard repository an intended adoption
-// state names (state.json standardReleases; DASHBOARDS_GH names a stand-in gh). Every file is written through a temporary file and a rename, and on any failure every file it wrote
+// commit time) and never writes it; reads GitHub (gh, read only) for the releases of each standard repository an intended adoption
+// state names, to pick its standard system's latest stable release (state.json standardReleases; DASHBOARDS_GH names a stand-in gh). Every file is written through a temporary file and a rename, and on any failure every file it wrote
 // is put back: exit 1, nothing changed. Exit 0 when applied, when already applied (the same request twice changes nothing), and when
 // there is nothing to apply (an event that moves no code, a repository with no docs/dashboards/systems.json); exit 2 on a usage error.
 "use strict";
@@ -329,13 +329,13 @@ async function main() {
         /* the system type, its property sheet and the adoption state (system/RULES.md §2, §7): the registry's, inherited values resolved, as colour
            is; a copy under the property sheet's old name (systemTypeFacts) is dropped, the registry's propertySheet written in its place */
         { const T = require("./systemtypes.js"), want = T.stateFields(R.systems, e); ["systemType", "propertySheet", "adoption"].forEach(k => { if (want[k] !== undefined) s[k] = want[k]; else delete s[k]; }); delete s.systemTypeFacts; } }
-      /* the standard's latest release (system/RULES.md §7; systemtypes.js releasesBlock()): read from
-         GitHub at each stamp for every intended record the board draws, so the board works delinquent out from the standard as released,
-         never from the version a record names; one reading per standard repository for the whole stamp. A reading that fails is recorded
-         in its error form and warned on, and the stamp goes on; a board that draws no intended record holds none */
+      /* the standard system's latest stable release (system/RULES.md §7; systemtypes.js releasesBlock()): read from GitHub at each stamp
+         for every intended record the board draws, so the board works delinquent out from the standard system as released, never from the
+         version a record names; one reading per standard repository for the whole stamp. A reading that fails is recorded in its error
+         form and warned on, and the stamp goes on; a board that draws no intended record holds none */
       if (e.kind === "system" || e.kind === "supersystem" || e.kind === "repo") {
-        const T = require("./systemtypes.js"), RB = T.releasesBlock(T.releaseRepos(R.systems, e), s.standardReleases);
-        if (RB.block) { if (JSON.stringify(RB.block) !== JSON.stringify(s.standardReleases)) S.applied.push(`${rel}: the standard's latest release read (${Object.entries(RB.block.repos).map(([k, v]) => `${k} ${v.error ? "not read" : v.tag === null ? "none published" : v.tag}`).join(", ")})`); s.standardReleases = RB.block; }
+        const T = require("./systemtypes.js"), RB = T.releasesBlock(T.releaseSystems(R.systems, e), s.standardReleases);
+        if (RB.block) { if (JSON.stringify(RB.block) !== JSON.stringify(s.standardReleases)) S.applied.push(`${rel}: the standard systems' latest stable releases read (${Object.entries(RB.block.repos).flatMap(([k, sys]) => Object.entries(sys).map(([a, v]) => `${k} ${a} ${v.error ? "not read" : v.tag === null ? "none published" : v.tag}`)).join(", ")})`); s.standardReleases = RB.block; }
         else if (s.standardReleases !== undefined) { delete s.standardReleases; S.notes.push(`${rel}: its standard releases dropped: it draws no intended adoption state`); }
         RB.notes.forEach(n => S.notes.push(n.replace(/^(warning: [A-Z ]+: )/, `$1${rel}: `)));
       }
