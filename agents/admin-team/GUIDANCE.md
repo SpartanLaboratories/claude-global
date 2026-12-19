@@ -492,6 +492,19 @@ commits, head and versions in its block's `json:` line. `reports/` and
 `reports.jsonl` are local to this machine and never mirrored, like the
 ledger.
 
+Three command forms are no slip, and a member reports none of them
+(R-147 (Status block) [147-T12], **The block**): a read-only command or a later
+stage of its pipe with no `timeout` of its own, the Bash tool's own time
+limit serving; an empty or no-op inline `node -e` or `node -p`; and a
+read-only `sed -n` or an `echo` to the screen where a brief lists the
+commands a job may run on its own. A brief you or a handler write asks no
+`timeout` of a read-only command or its pipe stages, though it may still
+ask one of a command that writes or of a long run; and where it lists the
+commands a job may run on its own, it lists `sed -n` and `echo`. None of
+them is an encounter of "A member's job goes outside the limits its
+prompt set on how commands are run" (`p89`). Every other limit a brief
+sets stands as it is written.
+
 ## Service: version control
 {"name":"Service: version control","code":"G-A-AT-VC","id":1241}
 

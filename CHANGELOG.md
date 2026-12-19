@@ -5,6 +5,21 @@ skill or a setting. Wording and formatting add no entry. Entries go under a head
 the day the change lands, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 groups; there is no version.
 
+## 2026-12-19
+
+### Changed
+
+- Three ways an admin team member runs a command no longer go outside its job's limits: a
+  read-only command, or a later stage of its pipe, with no `timeout` of its own (the Bash tool's
+  own time limit serves; a command that writes, or a long run, keeps any timeout its brief sets);
+  an empty or no-op inline `node -e` or `node -p`; and a read-only `sed -n` or an `echo` to the
+  screen, which now stand on any list of the commands a job may run on its own. A member no
+  longer reports them, the Coordinator's briefs no longer ask for them, and the Archivist no
+  longer counts them as encounters of "A member's job goes outside the limits its prompt set on
+  how commands are run"; every other limit a brief sets stands (`shared/status-block.md`, **The
+  block**; `agents/admin-team/LANE-WORKER.md`, **Each job**; `agents/admin-team/GUIDANCE.md`,
+  **Member reports**; `agents/admin-team/archivist.md`, **log-encounter**).
+
 ## 2026-12-16
 
 ### Changed
