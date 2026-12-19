@@ -834,6 +834,14 @@ R-10157 (log-predicted) [10157-T2] does, with this encounter counted on it,
 and is an encounter as well of the entry for an issue the list does not hold.
 Reply with each entry's id and its count.
 
+A read-only command or pipe stage run with no `timeout` of its own, an
+empty or no-op inline `node -e` or `node -p`, and a read-only `sed -n` or
+an `echo` to the screen where the prompt lists the commands a job may run
+(R-147 (Status block) [147-T13], **The block**) are no encounter of "A
+member's job goes outside the limits its prompt set on how commands are
+run" (`p89`), whatever the member's prompt said of them: count none, and
+say so in your reply when the prompt carries one.
+
 ### log-resolution
 {"name":"log-resolution","code":"G-A-AT-ARC-M-10","id":10159}
 

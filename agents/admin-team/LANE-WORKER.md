@@ -53,6 +53,11 @@ The lane runs one execution at a time, and it is you. You end between jobs, neve
   `desk.js done '<job>' --token <token> --report -` on standard input, closed by a line `REPORT`
   alone (`<<'REPORT'`): `done` files the report, records the outcome in the ledger, settles the parts
   of compound work that wait on it (R-10177 (Compound and complex) [10177-T5]), and generates the reply.
+- **Three command forms are no slip**: a read-only command or pipe stage with no `timeout` of its
+  own, an empty inline `node -e`, and a read-only `sed -n` or an `echo` to the screen where the
+  order lists the commands you may run (R-147 (Status block) [147-T14], **The block**, says
+  each). They go outside no limit the order sets, so they stay off your report and its `issues:`
+  line.
 - **Its reply.** Send each reply `done` prints under `REPLY` with `SendMessage` to the address it
   names, exactly as it prints it: a reply its requester waits on, alone; it is the team's, in the
   Coordinator's voice (R-1239 (How the team works) [1239-T14], **Say who is speaking**), and is never sent

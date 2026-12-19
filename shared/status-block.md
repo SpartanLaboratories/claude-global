@@ -22,6 +22,20 @@ issues: <each issue the team predicted that you met, each hook or term you need,
 json: <one line of JSON: the fields your job's prompt names, and nothing else>
 ```
 
+Three ways of running a command go outside no limit your prompt sets, whatever it says, so they
+go on no line of the block and in no report:
+
+- **A read-only command with no `timeout` of its own**, or a later stage of its pipe with none:
+  the Bash tool's own time limit serves. A command that writes, or a long run such as a build, a
+  test run or a script that writes, keeps any timeout your prompt sets.
+- **An empty or no-op inline `node -e` or `node -p`** (`node -e ""`, `node -e 0`, `node -e 1`),
+  alone or as a stage of a pipe, where your prompt bars inline `node`. An inline `node` that does
+  anything stays under that bar.
+- **A read-only `sed -n` (never `-i`), or an `echo` to the screen**, where your prompt lists the
+  commands a job may run on its own: both are on that list.
+
+Every other limit your prompt sets on how you run commands stands as it is written.
+
 The `json:` line is the block's machine-read part: the desk reads it to record the outcome and to
 build the reply a request gets. Give exactly the fields your job's prompt names, with the values
 your full report holds; a field you have no value for is left out, never guessed.
