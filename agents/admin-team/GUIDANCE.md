@@ -472,6 +472,15 @@ team's that go around it with their commands, and the report the job owes
 action with no template gets the general one, which points its worker at
 this brief's row for the action.
 
+A brief you or a handler write may set limits on how the member runs its
+commands, but never on how it writes its own scratch files: inside its own
+scratch folder a member may write, copy, change in place and delete its
+scratch files from the shell (R-149 (Lane worker) [149-T14], **Each job**, which
+says which folder is its own). Name that folder in the brief. Such a write
+is not a limit gone outside of: it is not reported, and it is no encounter
+of "A member's job goes outside the limits its prompt set on how commands
+are run" (`p89`). Every other limit a brief sets stands as it is written.
+
 ### Member reports
 {"name":"Member reports","code":"G-A-AT-DK-7","id":10180}
 
