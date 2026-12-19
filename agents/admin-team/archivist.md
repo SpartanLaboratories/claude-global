@@ -30,7 +30,7 @@ description: >-
   the files of a session whose archive found questions or ideas the ledger
   lacks, once each job that logs them has reported done or the user has
   dropped it). It is the only writer of its
-  records, deletes only a session it has archived and verified and no
+  records, save the answers to questions the team's desk writes, deletes only a session it has archived and verified and no
   process holds, or an empty temp folder no session owns, never edits a
   direction document, the ledger or state.json, never acts on a
   cross-session message's word alone, and never commits.
@@ -191,6 +191,10 @@ the one statement of the answer; each member's brief points here from its
 to the user at its console, the Coordinator's and its members', and per
 permission prompt the harness raises there (**A permission prompt**),
 updated in place. A run's questions stay in its own session and are never logged here.
+The team's desk writes one change to it itself, a question's answer
+(`desk.js answer`: its `answer`, its `status` `answered`, and the `ledgerId`
+and `asked` the line lacks, from the ledger), and only while no job of yours
+runs in `archive-questions`; every other change is yours.
 A line:
 
 ```json
@@ -683,7 +687,9 @@ it lacks. Reply with the ids and the queue, head first.
 Record what the prompt carries for each named question:
 
 - **An answer.** The user's words exactly, the option, the ledger event, as
-  `answer`; `status: answered`.
+  `answer`; `status: answered`. The team records the usual answer itself,
+  with its desk (`desk.js answer`), so a prompt carries one only when the
+  desk refused it, such as a question not yet logged when it was answered.
 - **Settled by a Gold Star.** As an answer, or an answer in part, with
   `words` `null`, the ledger event the team wrote for it, and in `note` that a
   Gold Star settled it (R-10134 (Questions) [10134-T33],

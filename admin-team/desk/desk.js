@@ -36,6 +36,18 @@
 //   node desk.js reply <request id> --state <s> [--comment c] [--result json] [--reason r] [--waiting-on w] [--blocks]
 //                                             records a state of a request the Coordinator works itself (a status, a
 //                                             cancel, a policies-checkout, a needs-user it tells) and prints its reply
+//   node desk.js answer <q-<n> | ledger id> --words <w> [--option <key>[,<key>...]] [--by <who>] [--decision <d>]
+//                                             records the user's answer to a question put at the console: appends its
+//                                             user-decision (`id` the question's ledger id, `log` its log id, `via:
+//                                             "answer"`) and writes, on its line in questions.jsonl, `answer` {ts, words,
+//                                             option, ledger}, `status: answered`, and the `ledgerId` and `asked` the line
+//                                             lacks, from the ledger's question-asked lines; --option is one key, or one
+//                                             per part in a question of several parts (written in part order); --by
+//                                             defaults to the user at the console. An answer in part, an option the
+//                                             question lacks, a question not open, not logged or never put is refused
+//                                             (exit 5), nothing written: the Archivist's close-question. While an
+//                                             archive-questions job runs, it waits (exit 4, nothing written). Run again
+//                                             after a call cut off, it writes no second user-decision
 //   node desk.js startup                      after a restart: ends cut-off workers, queues cut-off jobs again
 //   node desk.js watch [<member>] [--reported]   the eight-job batches per member, each worker's context at its end
 // A lane worker's commands (R-149 (Lane worker)):
@@ -124,8 +136,8 @@
 //
 // What it never does: it sends no message (a script cannot; the Coordinator, a lane worker or the Triage Officer sends
 // the replies it prints, as printed), composes no reply's wording but from the request and its recorded state, spawns
-// no agent, asks the user nothing, writes no direction document, no Archivist record and
-// no file in a project repository save what apply-event.js itself writes. A request it cannot route by its rules waits
+// no agent, asks the user nothing, writes no direction document, no Archivist record save a question's answer
+// (answer), and no file in a project repository save what apply-event.js itself writes. A request it cannot route by its rules waits
 // in the Triage Officer's lane (its settings' unroutedTo) for its placing, or, with none set, is listed FOR THE
 // COORDINATOR; recorded on arrival either way.
 'use strict';
@@ -2055,6 +2067,102 @@ function append() {
   withLock(() => { for (const e of list) { const { ts, ...rest } = e; emit(Object.assign(rest, { via: 'append' })); } flush(); });   // the clock, never a typed time
   say('appended ' + list.length);
 }
+// ---------------------------------------------------------------------------------------------------------------
+// A question's answer (desk.js answer): the user's answer to a question put at the console, recorded at once, in the
+// ledger and in the Archivist's question log, so no Archivist job copies the words, the ledger line, the question's
+// ledger id and the time it was put by hand. The usual answer only: one option of each part, or the words alone on a
+// question with no options. Anything else (an answer in part, an option the question does not have, a question not
+// open or not yet logged) is refused, written nowhere, and goes to the Archivist's close-question as before.
+// ---------------------------------------------------------------------------------------------------------------
+const QUESTIONS = path.join(TEAM, 'questions.jsonl');
+// The question log's lines as the file holds them, each with its record, a byte-order mark at its start kept aside;
+// a line that does not parse has record null and is written back as it was.
+function readQuestionLog() {
+  if (!fs.existsSync(QUESTIONS)) die('no question log at ' + QUESTIONS);
+  let text = fs.readFileSync(QUESTIONS, 'utf8'); const bom = text.startsWith('\uFEFF') ? '\uFEFF' : ''; if (bom) text = text.slice(1);
+  const raw = text.split('\n');
+  const lines = raw.map(l => { const body = l.replace(/\r$/, ''); let record = null; if (body.trim()) try { record = JSON.parse(body); } catch (e) { /* kept as it is */ } return { raw: l, cr: l.endsWith('\r'), record }; });
+  return { bom, lines };
+}
+// The question the user answered, named by its log id (q-<n>) or its ledger id (the id of its question-asked line).
+function questionNamed(name, lines, L) {
+  const asked = L.filter(e => e.event === 'question-asked');
+  const recs = lines.filter(x => x.record && x.record.id);
+  let hit = recs.find(x => x.record.id === name) || recs.find(x => x.record.ledgerId === name);
+  if (!hit) { const a = asked.filter(e => e.id === name && e.log).pop(); if (a) hit = recs.find(x => x.record.id === a.log); }
+  return hit || null;
+}
+function answerCmd(name) {
+  const usage = 'answer <q-<n> | its ledger id> --words <the user\'s words> [--option <key>[,<key>...]] [--by <who>] [--decision <d>]';
+  if (!name || typeof opts.words !== 'string' || !opts.words.trim()) die(usage);
+  const toArchivist = why => die(why + ': nothing written; it is the Archivist\'s (close-question)', 5);
+  let out = null;
+  withLock(() => {
+    const L = readLedger(); const D = derive(L);
+    // the Archivist's question jobs are its log's one writer while one runs
+    const running = D.running['archive-questions'];
+    if (running) die(`an Archivist job runs in archive-questions (${running.id}) and may be writing the question log; run answer again once it ends`, 4);
+    const log = readQuestionLog();
+    const hit = questionNamed(name, log.lines, L);
+    if (!hit) toArchivist(`no question ${name} in the question log`);
+    const q = hit.record;
+    if (q.status !== 'open') toArchivist(`${q.id} is ${q.status}, not open`);
+    // the times it was put, from the ledger's question-asked lines for it, and its ledger id
+    const askedLines = L.filter(e => e.event === 'question-asked' && ((q.ledgerId && e.id === q.ledgerId) || e.log === q.id || (!q.ledgerId && e.id === name && name !== q.id)));
+    const ledgerId = q.ledgerId || (askedLines.length ? askedLines[askedLines.length - 1].id : null);
+    if (!ledgerId) toArchivist(`${q.id} has no ledger id and the ledger has no question-asked line for it`);
+    const otherIds = new Set(askedLines.map(e => e.id).filter(i => i !== ledgerId));
+    if (otherIds.size) toArchivist(`${q.id} was put under more than one ledger id (${[ledgerId, ...otherIds].join(', ')})`);
+    // the log's own times when it has any (its puts were recorded there); else the ledger's
+    const logged = Array.isArray(q.asked) ? q.asked.filter(Boolean) : [];
+    const asked = logged.length ? logged : [...new Set(askedLines.map(e => e.ts).filter(Boolean))].sort();
+    if (!asked.length) toArchivist(`${q.id} has never been put`);
+    // the option, or one of each part's, in part order
+    const options = Array.isArray(q.options) ? q.options : [];
+    const keys = opts.option && opts.option !== true ? String(opts.option).split(',').map(s => s.trim()).filter(Boolean) : [];
+    let option = null;
+    if (!options.length) { if (keys.length) toArchivist(`${q.id} has no options, and ${keys.join(', ')} was given`); }
+    else {
+      if (!keys.length) toArchivist(`${q.id} has options and none was given (--option)`);
+      const byKey = new Map(options.map(o => [o.key, o]));
+      const unknown = keys.filter(k => !byKey.has(k));
+      if (unknown.length) toArchivist(`${unknown.join(', ')} is not an option of ${q.id} (${options.map(o => o.key).join(', ')})`);
+      const parts = [...new Set(options.map(o => o.part).filter(p => p != null))];
+      if (parts.length) {
+        const of = keys.map(k => byKey.get(k).part);
+        const missing = parts.filter(p => !of.includes(p));
+        const twice = parts.filter(p => of.filter(x => x === p).length > 1);
+        if (missing.length) toArchivist(`an answer in part: part ${missing.join(', ')} of ${q.id} has no option`);
+        if (twice.length) toArchivist(`part ${twice.join(', ')} of ${q.id} was given more than one option`);
+        option = parts.slice().sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true })).map(p => keys[of.indexOf(p)]);
+      } else {
+        if (keys.length > 1) toArchivist(`${keys.join(', ')} is more than one option of ${q.id}`);
+        option = keys[0];
+      }
+    }
+    const words = opts.words;
+    const by = opts.by && opts.by !== true ? String(opts.by) : 'the user at the console';
+    // the ledger's user-decision: written once, a call run again after one that ended before the log was written
+    // finding it and writing no second
+    const since = asked[asked.length - 1];
+    let line = L.filter(e => e.event === 'user-decision' && e.id === ledgerId && e.via === 'answer' && e.words === words && String(e.ts || '') >= since).pop();
+    if (!line) {
+      line = { ts: nowIso(), event: 'user-decision', id: ledgerId, log: q.id, by, words, option };
+      if (opts.decision && opts.decision !== true) line.decision = String(opts.decision);
+      line.via = 'answer';
+      pending.push(line); flush();
+    }
+    // the question's line in the log, updated in place: its answer, its ledger id and the times it was put
+    const rec = Object.assign({}, q, { ledgerId, asked, status: 'answered', answer: { ts: line.ts, words, option, ledger: ledgerId } });
+    hit.raw = JSON.stringify(rec) + (hit.cr ? '\r' : '');
+    writeWhole(QUESTIONS, log.bom + log.lines.map(x => x.raw).join('\n'));
+    out = { q: rec, line, filled: [!q.ledgerId && 'ledgerId', !logged.length && 'asked'].filter(Boolean) };
+  });
+  const r = out.q;
+  say(`ANSWERED ${r.id} (${r.ledgerId}): ${r.answer.option == null ? 'no option' : 'option ' + [].concat(r.answer.option).join(', ')}; ledger user-decision at ${out.line.ts}; asked ${r.asked.join(', ')}` +
+    (out.filled.length ? '; filled ' + out.filled.join(' and ') + ' from the ledger' : ''));
+  if ((r.blocks || []).some(b => b && b.kind === 'request')) say('note it blocks ' + r.blocks.filter(b => b && b.kind === 'request').map(b => b.ref).join(', ') + ': record what the answer settles there (desk.js reply)');
+}
 // A step the team raises itself (landing, merge, landed, unit-landed, reseed, seed, state-boards, document-landing,
 // sub-issues-filed, backfill-start, run-restarted): the event file written here, apply-event.js run on it, and a
 // board-event line recorded, so no one writes an event file by hand. Never with --arrived: a team-raised event takes
@@ -2283,6 +2391,7 @@ try {
   else if (cmd === 'lanes') lanesCmd();
   else if (cmd === 'raise') raise(pos[1]);
   else if (cmd === 'append') append();
+  else if (cmd === 'answer') answerCmd(pos[1]);
   else if (cmd === 'state') state();
   else if (cmd === 'open') openCmd();
   else if (cmd === 'fills') fillsTurn(true).forEach(l => say(l));
@@ -2291,7 +2400,7 @@ try {
   else if (cmd === 'hold') holdCmd();
   else if (cmd === 'release') releaseCmd();
   else if (cmd === 'holds') holdsCmd();
-  else die('commands: turn, intake, started, report, full-report, prompt, reply, claim, next, wait-dependency, done, handback, wait, handoff, worker-done, priority, parts, replies, enqueue, raise, lane, lanes, append, state, open, fills, find, startup, watch, hold, release, holds');
+  else die('commands: turn, intake, started, report, full-report, prompt, reply, claim, next, wait-dependency, done, handback, wait, handoff, worker-done, priority, parts, replies, enqueue, raise, lane, lanes, append, answer, state, open, fills, find, startup, watch, hold, release, holds');
   // a ledger write made outside the lock still rebuilds the lanes pane, under it
   if (lanesDirty && !DRY) withLock(() => {});
 } catch (e) { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); }

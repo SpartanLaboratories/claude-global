@@ -35,7 +35,7 @@ when this repository started).
 | `admin-team/`   | real folder          | The admin team session's folder. Real files in it: the session's settings file (`settings.json`), launcher (`launch.cmd`), predicted-issues tracker (`predicted-issues.md`), the register of the rules here (`rule-files.json`), the question export script (`export-questions.js`), the console agenda's reader (`agenda.js`), the counts of repeated work its mechanization check reads (`repeats.js`), and the tests of those two (`test/agenda.test.js`, `test/repeats.test.js`) |
 | `admin-team/graphify/`   | junction    | The git-hook installer (`graphify-hooks.py`), the template of the board files' graphify ignore (`graphifyignore`) and the usage totals script (`graphify-totals.js`) |
 | `admin-team/confidence/` | junction    | The confidence evaluator (`evaluate.js`) and its tests          |
-| `admin-team/desk/`       | junction    | The team's scripts (`desk.js`, `ledger.js`, `state-rebuild.js`, `config.json` and the request prompts in `prompts/`) |
+| `admin-team/desk/`       | junction    | The team's scripts (`desk.js`, `ledger.js`, `state-rebuild.js`, `config.json` and the request prompts in `prompts/`) and the tests of `desk.js answer` (`test/answer.test.js`) |
 | `admin-team/archivist/`  | junction    | The Archivist's scripts: the question log's reader (`questions.js`), the session scripts (`sessions.js`, `extract-session.js`, `scratch-copy.js`, `delete-session.js`, `archive.js`, `lib.js`) and their tests (`test/`) |
 | `restore.ps1`   | not in `~/.claude/`  | The restore script that makes the junctions and copies the real files on a new machine (Restoring on a new machine, below) |
 

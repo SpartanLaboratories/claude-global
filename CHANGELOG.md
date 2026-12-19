@@ -5,6 +5,19 @@ skill or a setting. Wording and formatting add no entry. Entries go under a head
 the day the change lands, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 groups; there is no version.
 
+## 2026-12-19
+
+### Added
+
+- `desk.js answer <question> --option <key> --words "<the user's words>"` records the user's
+  answer to a question put at the console: it appends the answer's `user-decision` and writes
+  the answer on the question's line in `questions.jsonl`, with the question's ledger id and the
+  time it was put where the line lacks them. An answer in part, an option the question does not
+  have, and a question not open, not logged or never put are refused, nothing written, and stay
+  the Archivist's **close-question** (`admin-team/desk/desk.js`; `agents/admin-team/GUIDANCE.md`,
+  Questions, **Answered, or put off** and **Ledger**; `agents/admin-team/archivist.md`, The
+  questions and **close-question**).
+
 ## 2026-12-16
 
 ### Changed
