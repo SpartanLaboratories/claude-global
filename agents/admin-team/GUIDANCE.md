@@ -301,7 +301,7 @@ lanes pane from the ledger and rebuilds
 `state.json`. Every write it makes to the ledger, `lanes.json` and
 `state.json` is under one lock, since you, the lane workers and the
 Triage Officer all write them: write them only through it
-(`desk.js append`, `desk.js lane`, `desk.js state`). It decides nothing a
+(`desk.js append`, `desk.js answer`, `desk.js lane`, `desk.js state`). It decides nothing a
 rule of this brief leaves to judgement. It generates every reply
 (R-1251 (A reply) [1251-T3]): a state of a request you work yourself (a `status`, a
 `cancel`, a `policies-checkout`, a `needs-user` you tell its requester) you
@@ -1527,8 +1527,9 @@ R-127 (Archivist) [127-T1]): the user's **idea hooks**, in
 console, in `~/.claude/admin-team/questions.jsonl`, the **predicted issues**,
 in `~/.claude/admin-team/predicted-issues.md`, and the **archive** of the
 team's own past sessions, in `~/.claude/admin-team/archive/`. The records are
-written only by the Archivist, and are local to this machine and never
-mirrored, save the predicted issues, which the public mirror carries
+written only by the Archivist, save a question's answer, which the desk
+writes (`desk.js answer`, **Answered, or put off**), and are local to this
+machine and never mirrored, save the predicted issues, which the public mirror carries
 (R-10135 (Predicted issues) [10135-T2]). The protocol's one action here is
 `log-hook`; the service's other jobs come from you and from the user at this
 console, and a request from another session for one of them asks for an action
@@ -1921,9 +1922,20 @@ no group names (R-1240 (Request groups) [1240-T4]).
   member that finds the question moot says so. Give the draft, as written,
   to the Archivist in the window's next **recheck** job, which completes the
   question from it, or withdraws it.
-- **Answered, or put off.** When the user answers a question, have the
-  Archivist record it (**close-question**) with the user's words and the
-  ledger event. When the user answers one in part, have the Archivist record
+- **Answered, or put off.** When the user answers a question, record it
+  with the desk: `desk.js answer <its log id or ledger id> --option <key>
+  --words "<the user's words, exactly>"` (in a question of several parts,
+  one option of each part, `--option 1a,2b`; on a question with no options,
+  no `--option`). It appends the answer's `user-decision` and writes the
+  answer on the question's line in the log, with the question's ledger id
+  and the time it was put where the line lacks them, so no Archivist job
+  copies them. The desk refuses, writing nothing, what is not such an
+  answer: an option the question does not have, an answer in part, a
+  question not open, not yet logged or never put. Have the Archivist record
+  that (**close-question**) with the user's words and the ledger event you
+  append for it, and a withdrawal and a question put off likewise. While an
+  Archivist job runs in `archive-questions`, the desk waits: run it again
+  once that job ends. When the user answers one in part, have the Archivist record
   the parts answered and log the rest as a new question (**close-question**),
   and have the new one rechecked (**recheck**) before you put it. When the
   user puts one off, ask the user then what to do with it, and have the
@@ -1966,7 +1978,9 @@ no group names (R-1240 (Request groups) [1240-T4]).
   asked for by name. The question is put before
   the Archivist logs it, so the join between the line and the log is the
   log entry's `ledgerId`, not `log`. Append the user's answer as a
-  `user-decision` or `user-direction` naming the question's ledger id.
+  `user-decision` or `user-direction` naming the question's ledger id; an
+  answer `desk.js answer` records it appends itself, with `log` the
+  question's log id and `via` `answer`.
   Append `agenda-item` for each of the agenda's items that is not a
   question: `{ts, event, id, step, kind, …}`, with `id` its ledger id,
   `step` `3` to `6`, and `kind` `hook-started` (with `hook` and `jobs`),
