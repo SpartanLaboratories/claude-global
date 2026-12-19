@@ -5,6 +5,19 @@ skill or a setting. Wording and formatting add no entry. Entries go under a head
 the day the change lands, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 groups; there is no version.
 
+## 2026-12-19
+
+### Changed
+
+- An admin team member may write, copy, change in place and delete its own scratch files from the
+  shell (a redirection, a heredoc that creates a file, `cp`, `sed -i`, `rm -f` and the like),
+  inside its own scratch folder, whatever its job's brief says of how files are written. Such a
+  write is no longer reported, and the Archivist no longer counts it as an encounter of "A
+  member's job goes outside the limits its prompt set on how commands are run"; every other limit
+  a brief sets on how commands run stands (`agents/admin-team/LANE-WORKER.md`, **Each job**;
+  `agents/admin-team/GUIDANCE.md`, **Work orders**; `agents/admin-team/archivist.md`,
+  **log-encounter**; `shared/status-block.md`; the desk's work order templates).
+
 ## 2026-12-16
 
 ### Changed

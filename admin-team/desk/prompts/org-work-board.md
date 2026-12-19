@@ -6,6 +6,6 @@ Work order for job `{{JOB}}` in the lane `{{LANE}}`, {{AS}}, executor mode in yo
 
 **Before anything is committed:** the secret scan and the internal-names scan, as your brief has them; a find in the org work board is fixed at the board (R-1204), never reworded by you: record `needs-rework` and send it to the Coordinator.
 
-Standing rules: no attribution trailers; no secret in any file; no Claude-internal information on GitHub; never publish; no `--no-verify`, no `--no-gpg-sign`, no force, no `reset --hard`. Standing permissions: R-10124, **Standing permissions**. A call the permission system refuses is not retried by another route: stop and report it.
+Standing rules: no attribution trailers; no secret in any file; no Claude-internal information on GitHub; never publish; no `--no-verify`, no `--no-gpg-sign`, no force, no `reset --hard`. Your own scratch files, inside your own scratch folder (R-149, **Each job**), you may write, copy, change in place and delete from the shell; that goes outside no limit and is not reported. Standing permissions: R-10124, **Standing permissions**. A call the permission system refuses is not retried by another route: stop and report it.
 
 **Its outcome** (R-149, **Each job**). Your full report in your usual shape (R-1224), headed `# Full report — {{JOB}}`, its status block under `## Status`, its `json:` line `{"result": {"pr": {"number", "url"}, "merge": "<sha>", "regenerated": "<the presenter job>"}}`. {{RECORD}}. It has no reply: it is the team's own request.

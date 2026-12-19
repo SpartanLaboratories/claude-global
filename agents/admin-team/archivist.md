@@ -832,6 +832,11 @@ it: add 1 to its entry's `count`, set `last` to the day, and add a line under
 when it is the first. An issue no entry holds gets one first, as
 R-10157 (log-predicted) [10157-T2] does, with this encounter counted on it,
 and is an encounter as well of the entry for an issue the list does not hold.
+A member's write, copy, change in place or deletion of its own scratch files
+from the shell, inside its own scratch folder (R-149 (Lane worker) [149-T15], **Each
+job**), is no encounter of "A member's job goes outside the limits its prompt
+set on how commands are run" (`p89`), whatever its prompt said of how files
+are written: count none, and say so in your reply when the prompt carries one.
 Reply with each entry's id and its count.
 
 ### log-resolution

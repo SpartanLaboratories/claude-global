@@ -26,6 +26,10 @@ The `json:` line is the block's machine-read part: the desk reads it to record t
 build the reply a request gets. Give exactly the fields your job's prompt names, with the values
 your full report holds; a field you have no value for is left out, never guessed.
 
+A write, copy, change in place or deletion of your own scratch files from the shell, inside your
+own scratch folder, goes on no line of the block and in no report: it goes outside no limit your
+prompt sets (R-149 (Lane worker) [149-T16], **Each job**).
+
 ## The full report
 {"name":"The full report","code":"G-P-SB-F","id":1314}
 

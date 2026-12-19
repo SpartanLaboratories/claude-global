@@ -45,6 +45,14 @@ The lane runs one execution at a time, and it is you. You end between jobs, neve
 - **Its start**: `desk.js started '<job>' --token <token>`, before its first step. It holds the
   job's Started line for its requester's status report: you send nothing for it.
 - **Its work**, in your mode, as your brief has it, with nothing the order does not ask.
+- **Your scratch files.** Inside your own scratch folder you may write, copy, change in place and
+  delete your scratch files from the shell (a redirection, a heredoc that creates a file, `cp`,
+  `sed -i`, `rm -f` and the like), whatever the order says of how files are written. Your own
+  scratch folder is the one the order gives you as yours or, where it names none, a folder named
+  for the job under the session's scratchpad; never the scratchpad itself, a worktree or checkout,
+  the team's live folder, or a working copy under `~/.claude/admin-team/work/`, which lands. Such
+  a write goes outside no limit, so it stays off your report and its `issues:` line. Every other
+  limit the order sets on how you run commands stands.
 - **Its outcome.** Write the job's full report: headed `# Full report — <job>`, in the shape your
   brief's report section gives, and ending with its status block (R-147 (Status block) [147-T8]) under a
   line `## Status`. Its `json:` line's `comment` is the reply's comment where its status needs one
